@@ -26,10 +26,11 @@ import { inpaintAsync } from './photo/inpaintClient';
 import { traceAsync } from './smart/vectorize';
 import { artboardToSvg, healBlend, healBlendTs, softProofPixels, softProofPixelsTs } from '@poulpe/core';
 import { getPerformanceSettings, renderStats, setPerformanceSettings } from './perf';
-import { editor, ui } from './store';
+import { editor, ui, watchNarrowLibrary } from './store';
 import './styles.css';
 
 document.documentElement.lang = getLang();
+watchNarrowLibrary();
 
 // La taille des textes dépend des polices : elle est recalculée après chaque modification.
 // Les lignes des tableaux suivent ensuite la hauteur de leur texte.

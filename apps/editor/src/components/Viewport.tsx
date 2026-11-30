@@ -38,10 +38,12 @@ export function Viewport() {
     controller = c;
     const area = canvasRef.current!.parentElement!;
     let fitted = false;
+    // Tant que la vue est celle de l'ajustement automatique (quel qu'en soit l'appelant : ouverture, nouveau
+    // document…), un panneau qui change la largeur de la zone (Bibliothèque, Studio) la recentre.
     const fit = () => {
       const r = area.getBoundingClientRect();
       c.resize(r.width, r.height);
-      if (!fitted && r.width > 0) {
+      if (r.width > 0 && (!fitted || ui.get().view === c.autoView)) {
         fitted = true;
         c.zoomToFit();
       }
