@@ -15,7 +15,7 @@ import {
 import { dropFiles, hasFiles } from '../dropFiles';
 import { addElement, type ElementKind } from '../libraryActions';
 import { ELEMENT_MIME } from '../panels/Library';
-import { editor, ui, useEditor, useUi, type View } from '../store';
+import { editor, ui, useEditor, useUi } from '../store';
 import { CanvasMenu } from './CanvasMenu';
 import { textEditKey } from '../tools/text/keys';
 import { renderDpr } from '../uiScale';
@@ -38,16 +38,14 @@ export function Viewport() {
     controller = c;
     const area = canvasRef.current!.parentElement!;
     let fitted = false;
-    // Vue posée par l'ajustement automatique : tant qu'on n'y a pas touché, un panneau qui change la
-    // largeur de la zone (Bibliothèque rangée, Studio redimensionné) la recentre.
-    let autoView: View | null = null;
+    // Tant que la vue est celle de l'ajustement automatique (quel qu'en soit l'appelant : ouverture, nouveau
+    // document…), un panneau qui change la largeur de la zone (Bibliothèque, Studio) la recentre.
     const fit = () => {
       const r = area.getBoundingClientRect();
       c.resize(r.width, r.height);
-      if (r.width > 0 && (!fitted || ui.get().view === autoView)) {
+      if (r.width > 0 && (!fitted || ui.get().view === c.autoView)) {
         fitted = true;
         c.zoomToFit();
-        autoView = ui.get().view;
       }
       drawRulers();
     };

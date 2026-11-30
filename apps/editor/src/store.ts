@@ -405,12 +405,9 @@ export const ui = new Store<UiState>({
 /** La Bibliothèque a été rangée par la fenêtre étroite, pas par un choix de la personne. */
 let libraryAutoClosed = false;
 
-export function setSettings(patch: Partial<Settings>): void {
-  const settings = { ...ui.get().settings, ...patch };
-  // Un choix explicite de la Bibliothèque reprend la main ; sinon le rangement automatique n'est pas enregistré.
-  if ('library' in patch) libraryAutoClosed = false;
-  ui.set({ settings });
+function persistSettings(settings: Settings): void {
   try {
+    // Rangée par la fenêtre étroite, la Bibliothèque reste « ouverte » dans le réglage enregistré.
     const saved = libraryAutoClosed ? { ...settings, library: true } : settings;
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
   } catch {
@@ -418,12 +415,34 @@ export function setSettings(patch: Partial<Settings>): void {
   }
 }
 
+export function setSettings(patch: Partial<Settings>): void {
+  const settings = { ...ui.get().settings, ...patch };
+  // Un choix explicite de la Bibliothèque reprend la main sur le rangement automatique.
+  if ('library' in patch) libraryAutoClosed = false;
+  ui.set({ settings });
+  persistSettings(settings);
+}
+
+/** Ce que la personne veut pour la Bibliothèque, même si la fenêtre étroite la range pour l'instant. */
+export function libraryChoice(): boolean {
+  return libraryAutoClosed || ui.get().settings.library;
+}
+
+/** Applique un choix (espace de travail) : en fenêtre étroite il est gardé, mais la Bibliothèque reste rangée. */
+export function setLibraryChoice(want: boolean): void {
+  const narrow = window.innerWidth < NARROW_PX;
+  libraryAutoClosed = want && narrow;
+  const settings = { ...ui.get().settings, library: want && !narrow };
+  ui.set({ settings });
+  persistSettings(settings);
+}
+
 /** Sous cette largeur, la Bibliothèque laisserait trop peu de place au document : elle se range seule. */
 export const NARROW_PX = 1150;
 
 /**
  * Range la Bibliothèque quand la fenêtre est étroite, et la rouvre quand elle s'élargit, sans toucher
- * au réglage enregistré (`setSettings` le garde tel quel dans le stockage local). À appeler une fois, avant le premier rendu.
+ * au réglage enregistré. À appeler une fois, avant le premier rendu.
  */
 export function watchNarrowLibrary(): void {
   let wasNarrow = false;

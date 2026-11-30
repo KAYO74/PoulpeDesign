@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { setPersona } from './photo/persona';
 import { DEFAULT_PANELS, panels, type PanelLayout } from './panels/panelLayout';
 import {
+  libraryChoice,
+  setLibraryChoice,
   setSettings,
   ui,
   type Persona,
@@ -125,8 +127,8 @@ export function applyWorkspace(id: string): void {
   const builtinPanels = state.active ? state.builtinPanels : clonePanels(panels.get());
   set({ active: null, builtinPanels });
   setPersona(ws.base, ws.tools);
+  setLibraryChoice(ws.library);
   setSettings({
-    library: ws.library,
     toolsSide: ws.toolsSide,
     toolsColumns: ws.toolsColumns ?? 'auto',
     toolsLayout: ws.toolsLayout ?? 'all',
@@ -176,7 +178,7 @@ export function createWorkspace(draft: WorkspaceDraft): string {
   const ws: Workspace = {
     id,
     ...draft,
-    library: s.library,
+    library: libraryChoice(),
     toolsSide: s.toolsSide,
     toolsLayout: s.toolsLayout,
     toolsLocked: s.toolsLocked,
@@ -220,7 +222,7 @@ ui.subscribe(() => {
   }
   const s = ui.get().settings;
   if (
-    s.library !== ws.library ||
+    libraryChoice() !== ws.library ||
     s.toolsSide !== ws.toolsSide ||
     s.studioSide !== ws.studioSide ||
     s.toolsColumns !== (ws.toolsColumns ?? 'auto') ||
@@ -228,7 +230,7 @@ ui.subscribe(() => {
     s.toolsLocked !== (ws.toolsLocked ?? false)
   )
     update(ws.id, {
-      library: s.library,
+      library: libraryChoice(),
       toolsSide: s.toolsSide,
       studioSide: s.studioSide,
       toolsColumns: s.toolsColumns,

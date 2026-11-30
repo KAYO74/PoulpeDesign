@@ -17,7 +17,7 @@ import {
 import { ImageCache, RenderCache, clearLayoutCache } from '@poulpe/render';
 import { cpuThreads } from '../preferences';
 import { onPerformanceSettings, setRenderStatsSource } from '../perf';
-import { editor, ui, type ToolId, type UiState } from '../store';
+import { editor, ui, type ToolId, type UiState, type View } from '../store';
 import type { SnapGuide } from './snapping';
 import { PathTools } from './pathTools';
 import { WorkerPainter, renderWorkerCount } from './parallel';
@@ -296,6 +296,9 @@ export class CanvasController {
     ui.set({ view: { zoom: z, panX: sx - w.x * z, panY: sy - w.y * z } });
   }
 
+  /** Dernière vue posée par `zoomToFit` : tant qu'elle n'a pas bougé, la vue suit la taille de la zone. */
+  autoView: View | null = null;
+
   zoomToFit = (): void => {
     const doc = editor.doc;
     const ab = findArtboard(doc, editor.getState().activeArtboardId);
@@ -321,6 +324,7 @@ export class CanvasController {
         panY: (this.height - (maxY - minY) * z) / 2 - minY * z,
       },
     });
+    this.autoView = ui.get().view;
   };
 
   // ————— Sélection et cadre —————
