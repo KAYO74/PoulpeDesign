@@ -402,14 +402,46 @@ export const ui = new Store<UiState>({
   helpTab: 'start',
 });
 
+/** La Bibliothèque a été rangée par la fenêtre étroite, pas par un choix de la personne. */
+let libraryAutoClosed = false;
+
 export function setSettings(patch: Partial<Settings>): void {
   const settings = { ...ui.get().settings, ...patch };
+  // Un choix explicite de la Bibliothèque reprend la main ; sinon le rangement automatique n'est pas enregistré.
+  if ('library' in patch) libraryAutoClosed = false;
   ui.set({ settings });
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    const saved = libraryAutoClosed ? { ...settings, library: true } : settings;
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
   } catch {
     /* stockage indisponible */
   }
+}
+
+/** Sous cette largeur, la Bibliothèque laisserait trop peu de place au document : elle se range seule. */
+export const NARROW_PX = 1150;
+
+/**
+ * Range la Bibliothèque quand la fenêtre est étroite, et la rouvre quand elle s'élargit, sans toucher
+ * au réglage enregistré (`setSettings` le garde tel quel dans le stockage local). À appeler une fois, avant le premier rendu.
+ */
+export function watchNarrowLibrary(): void {
+  let wasNarrow = false;
+  const sync = (first: boolean) => {
+    const narrow = window.innerWidth < NARROW_PX;
+    if (narrow === wasNarrow && !first) return;
+    wasNarrow = narrow;
+    const s = ui.get().settings;
+    if (narrow && s.library) {
+      libraryAutoClosed = true;
+      ui.set({ settings: { ...s, library: false } });
+    } else if (!narrow && libraryAutoClosed) {
+      libraryAutoClosed = false;
+      if (!s.library) ui.set({ settings: { ...s, library: true } });
+    }
+  };
+  sync(true);
+  window.addEventListener('resize', () => sync(false));
 }
 
 export function pushRecentColor(color: string): void {
