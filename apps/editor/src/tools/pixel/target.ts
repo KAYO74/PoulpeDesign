@@ -12,7 +12,7 @@ import {
   makeCanvas,
   maskSize,
   newPixelLayer,
-  selectedImage,
+  pickedImage,
 } from '../../photo/pixels';
 import { selectionIn } from '../../photo/selection';
 import { editor, toast, ui } from '../../store';
@@ -98,7 +98,7 @@ export function pixelTarget(
       }
     }
   }
-  let node: ImageNode | null = selectedImage();
+  let node: ImageNode | null = pickedImage();
   if (!node) {
     node = imageAt(p);
     if (node) editor.select([node.id]);
