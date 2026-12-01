@@ -131,6 +131,8 @@ export type Dialog =
   | 'fusion'
   | 'panorama'
   | 'filter'
+  | 'envelope'
+  | 'repeat'
   | 'liveFilter'
   | 'raw'
   | 'photoExport'
@@ -180,6 +182,8 @@ export interface Settings {
   keyPreset: import('./toolKeyPresets').KeyPreset;
   studioSide: Side;
   rulers: boolean;
+  /** Barre d'actions rapides sous la sélection. */
+  selectionBar: boolean;
   grid: boolean;
   /** Grille carrée, ou isométrique (lignes à 30°, comme la grille isométrique d'Illustrator). */
   gridIso: boolean;
@@ -303,6 +307,7 @@ function loadSettings(): Settings {
     keyPreset: 'affinity',
     studioSide: 'right',
     rulers: true,
+    selectionBar: true,
     grid: false,
     gridIso: false,
     snapping: true,
