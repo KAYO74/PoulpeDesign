@@ -40,6 +40,7 @@ import { AiPane } from './AiPreferences';
 import { renderStats, type RenderStats } from '../perf';
 import { ACCENT_PRESETS } from '../accentColor';
 import { UI_SCALES, uiScaleAvailable } from '../uiScale';
+import { simpleCursorsOn } from '../canvas/cursors';
 import {
   nativeEngineInfo,
   rustEngineStatus,
@@ -574,6 +575,11 @@ function DisplayPane() {
           label={t('selbar.pref')}
           checked={s.selectionBar}
           onChange={(v) => setSettings({ selectionBar: v })}
+        />
+        <Check
+          label={t('cursors.simple')}
+          checked={simpleCursorsOn(s)}
+          onChange={(v) => setSettings({ simpleCursors: v })}
         />
         <Check label={t('view.grid')} checked={s.grid} onChange={(v) => setSettings({ grid: v })} />
         <Check

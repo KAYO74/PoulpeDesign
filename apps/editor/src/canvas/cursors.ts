@@ -1,5 +1,6 @@
-import type { ToolId } from '../store';
 import { ICON_PATHS, type IconName } from '../components/Icon';
+import { isDesktop } from '../io';
+import { ui, type Settings, type ToolId } from '../store';
 
 /*
  * Curseurs des outils sur le document, dessinés à partir des icônes de Poulpe : une flèche pleine
@@ -56,12 +57,35 @@ function eyedropper(): string {
   return svgCursor(outlined(ICON_PATHS.eyedropper, 'translate(1 1) scale(1.4)', 1.4), 24, 4, 20, 'crosshair');
 }
 
-const cache = new Map<ToolId, string>();
+const cache = new Map<string, string>();
+
+/**
+ * Curseurs du système plutôt que dessinés : sur l'appli de bureau (WebKit), un curseur en image est
+ * parfois mis à l'échelle sans son point chaud, et le clic part à côté de la pointe. Par défaut, simples
+ * sur le bureau, dessinés dans le navigateur ; réglable dans Préférences.
+ */
+export function simpleCursorsOn(s: Pick<Settings, 'simpleCursors'>): boolean {
+  return s.simpleCursors ?? isDesktop();
+}
+
+const SIMPLE: Partial<Record<ToolId, string>> = {
+  hand: 'grab',
+  zoom: 'zoom-in',
+  text: 'text',
+  frameText: 'crosshair',
+};
 
 /** Curseur CSS d'un outil sur le canevas. */
 export function cursorFor(tool: ToolId): string {
-  let c = cache.get(tool);
+  const simple = simpleCursorsOn(ui.get().settings);
+  const key = `${simple ? 's' : 'd'}:${tool}`;
+  let c = cache.get(key);
   if (c) return c;
+  if (simple) {
+    c = tool === 'select' || tool === 'direct' ? 'default' : (SIMPLE[tool] ?? 'crosshair');
+    cache.set(key, c);
+    return c;
+  }
   switch (tool) {
     case 'select':
       c = arrow(false);
@@ -84,6 +108,6 @@ export function cursorFor(tool: ToolId): string {
     default:
       c = tool in ICON_PATHS ? crosshairWith(tool as IconName) : 'crosshair';
   }
-  cache.set(tool, c);
+  cache.set(key, c);
   return c;
 }

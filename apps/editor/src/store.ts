@@ -191,6 +191,8 @@ export interface Settings {
   rulers: boolean;
   /** Barre d'actions rapides sous la sélection. */
   selectionBar: boolean;
+  /** Curseurs du système (flèche, croix) au lieu des curseurs dessinés ; absent : automatique (appli de bureau). */
+  simpleCursors?: boolean;
   grid: boolean;
   /** Grille carrée, ou isométrique (lignes à 30°, comme la grille isométrique d'Illustrator). */
   gridIso: boolean;
