@@ -71,3 +71,18 @@ test('les filtres artistiques sont aussi dans le sous-menu et en filtre en direc
   await dialog.getByRole('button', { name: 'Annuler' }).click();
   await expect(dialog).toBeHidden();
 });
+
+test('Annuler dans la fenêtre du filtre retire aussi l’aperçu de la photo', async ({ page }) => {
+  const canvas = page.getByTestId('canvas');
+  const before = await canvas.screenshot();
+  await page.getByRole('button', { name: 'Filtres' }).click();
+  await page.getByRole('menuitem', { name: 'Galerie de filtres…' }).click();
+  await page.getByTestId('fgal-wave').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  // Aperçu en direct : le canevas change (la fenêtre assombrit pareil dans les deux captures).
+  await expect.poll(async () => !(await canvas.screenshot()).equals(before)).toBe(true);
+  await dialog.getByRole('button', { name: 'Annuler' }).click();
+  await expect(dialog).toBeHidden();
+  await expect.poll(async () => (await canvas.screenshot()).equals(before)).toBe(true);
+});
