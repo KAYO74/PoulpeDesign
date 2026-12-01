@@ -17,6 +17,7 @@ import { addElement, type ElementKind } from '../libraryActions';
 import { ELEMENT_MIME } from '../panels/Library';
 import { editor, ui, useEditor, useUi } from '../store';
 import { CanvasMenu } from './CanvasMenu';
+import { SelectionBar } from './SelectionBar';
 import { textEditKey } from '../tools/text/keys';
 import { renderDpr } from '../uiScale';
 
@@ -130,6 +131,7 @@ export function Viewport() {
       <div className="canvas-area">
         <canvas ref={canvasRef} className="main-canvas" data-testid="canvas" tabIndex={-1} />
         <TextEditor />
+        <SelectionBar />
       </div>
       <CanvasMenu />
     </div>
