@@ -84,6 +84,26 @@ test('vue tournée : glisser un objet le déplace du bon vecteur du document', a
   expect(Math.abs(n.y - r.cy)).toBeLessThan(5);
 });
 
+test('vue tournée à 30° : un rectangle tracé d’un coin à l’autre du document a la taille attendue', async ({
+  page,
+}) => {
+  await page.evaluate(() => (window as any).poulpe.ui.set({ viewRotation: 30 }));
+  await page.keyboard.press('u');
+  // Les coins sont visés dans les axes du document (le rectangle suit la page, pas l'écran).
+  const a = await clientOf(page, 300, 250);
+  const b = await clientOf(page, 420, 330);
+  await page.mouse.move(...a);
+  await page.mouse.down();
+  await page.mouse.move(...b, { steps: 6 });
+  await page.mouse.up();
+  const n = await page.evaluate(() => {
+    const k = (window as any).poulpe.editor.doc.artboards[0].children[0];
+    return { w: k.width, h: k.height };
+  });
+  expect(n.w).toBeCloseTo(120, -1);
+  expect(n.h).toBeCloseTo(80, -1);
+});
+
 test('outil Rotation de la vue : glisser tourne, Maj aimante, double-clic remet droit', async ({ page }) => {
   await page.evaluate(() => (window as any).poulpe.ui.set({ tool: 'rotateView' }));
   const box = (await page.getByTestId('canvas').boundingBox())!;
