@@ -15,6 +15,7 @@ import { measureText } from '@poulpe/render';
 import type { CanvasController } from '../../canvas/controller';
 import { editedTextId, textSelection } from '../../canvas/textEdit';
 import { t } from '../../i18n';
+import { simpleCursorsOn } from '../../canvas/cursors';
 import { editor, ui, type ToolId } from '../../store';
 import type { ToolDelegate } from '../types';
 import { nudgeTracking, selectedTexts } from './actions';
@@ -243,7 +244,7 @@ export function textDelegate(c: CanvasController): ToolDelegate {
     },
 
     cursor(tool: ToolId) {
-      return tool === 'text' && hover ? PATH_CURSOR : null;
+      return tool === 'text' && hover && !simpleCursorsOn(ui.get().settings) ? PATH_CURSOR : null;
     },
   };
 }
