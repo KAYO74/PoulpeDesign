@@ -13,6 +13,23 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.11.0',
+    fr: [
+      'Intelligence artificielle sur votre ordinateur : sélection d’objet d’un clic, agrandir l’image, flou d’objectif par profondeur.',
+      'Mise à l’échelle d’après le contenu (Édition) et réduction du bruit.',
+      'Développer, panorama et recherche des coutures plus rapides grâce à Rust.',
+      'Petits écrans : plus de débordement, la Bibliothèque se range seule.',
+      'Photo ouverte : filtres et réglages actifs tout de suite, et indicateurs sur la pipette, les ciseaux et le remplissage.',
+    ],
+    en: [
+      'On-device AI: one-click object selection, upscale, depth-based lens blur.',
+      'Content-aware scale (Edit) and noise reduction.',
+      'Develop, panorama and seam search are faster thanks to Rust.',
+      'Small screens: no more overflow, the Library tucks itself away.',
+      'Opened photo: filters and adjustments active right away, plus hints on the eyedropper, scissors and fill.',
+    ],
+  },
+  {
     version: '1.10.0',
     fr: [
       'Onglet Développer façon Lightroom : réglages de la photo au même endroit.',
