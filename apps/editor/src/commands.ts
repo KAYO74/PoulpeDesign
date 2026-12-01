@@ -800,7 +800,7 @@ export const LAYOUT_TOOL_KEYS: Record<string, ToolId[]> = {
 export const PHOTO_TOOL_KEYS: Record<string, ToolId[]> = {
   v: ['select'],
   c: ['crop', 'straighten'],
-  m: ['marqueeRect', 'marqueeEllipse'],
+  m: ['marqueeRect', 'marqueeEllipse', 'marqueeRow', 'marqueeCol'],
   l: ['lasso'],
   w: ['quickSelect', 'magicWand', 'objectSelect'],
   b: ['brush'],

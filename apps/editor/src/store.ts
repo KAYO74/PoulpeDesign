@@ -38,6 +38,8 @@ export type ToolId =
   // Persona Photo
   | 'marqueeRect'
   | 'marqueeEllipse'
+  | 'marqueeRow'
+  | 'marqueeCol'
   | 'lasso'
   | 'magicWand'
   | 'brush'
