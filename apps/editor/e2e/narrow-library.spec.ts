@@ -101,3 +101,25 @@ test('changer d’espace de travail en fenêtre étroite garde la Bibliothèque 
   await page.setViewportSize({ width: 1440, height: 800 });
   await expect(page.locator('.library-dock')).toBeVisible();
 });
+
+test('à 800 px (navigateur) la page ne déborde pas : Exporter et les outils restent visibles', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 700 });
+  await page.goto('/');
+  await expect(page.getByTestId('canvas')).toBeVisible();
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(sw).toBeLessThanOrEqual(800);
+  await expect(page.getByRole('button', { name: 'Exporter', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('toolcol')).toBeInViewport({ ratio: 1 });
+});
+
+test('l’espace Photo ne montre pas la Bibliothèque, le dessin la retrouve', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.library-dock')).toBeVisible();
+  await page.getByTestId('persona-photo').click();
+  await expect(page.locator('.library-dock')).toHaveCount(0);
+  await page.getByTestId('persona-draw').click();
+  await expect(page.locator('.library-dock')).toBeVisible();
+});

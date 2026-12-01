@@ -126,7 +126,7 @@ export function App() {
       <ContextBar />
       <main className="workspace">
         <ToolColumn />
-        {(persona === 'layout' || persona === 'export' || settings.library) && (
+        {(persona === 'layout' || persona === 'export' || (settings.library && persona !== 'photo')) && (
           <div className="library-dock" style={{ width: libraryW }}>
             {persona === 'layout' ? <PagesPanel /> : persona === 'export' ? <SlicesPanel /> : <Library />}
             <div

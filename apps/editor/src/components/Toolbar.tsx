@@ -149,12 +149,15 @@ export function Toolbar() {
           />
         </>
       ) : (
-        <Toggle
-          on={settings.library}
-          icon="library"
-          label={t('view.library')}
-          onClick={() => setSettings({ library: !settings.library })}
-        />
+        // La Bibliothèque (modèles, éléments, styles) sert au dessin : l'espace Photo ne la montre pas.
+        !photo && (
+          <Toggle
+            on={settings.library}
+            icon="library"
+            label={t('view.library')}
+            onClick={() => setSettings({ library: !settings.library })}
+          />
+        )
       )}
       <span className="tsep" />
       <Toggle
