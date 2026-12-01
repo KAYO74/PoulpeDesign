@@ -277,7 +277,7 @@ describe('remplissage de zone vectoriel', () => {
   });
 
   it('vectorFillRegion montre la zone sans rien modifier, comme le remplissage', () => {
-    const doc = createDocument('t');
+    const doc = createDocument();
     const ab = doc.artboards[0];
     for (const [a, b] of [
       [
