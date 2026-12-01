@@ -34,6 +34,7 @@ const PhotoExportDialog = lazyDialog(() => import('./dialogs/PhotoExportDialog')
 const RawDialog = lazyDialog(() => import('./dialogs/RawDialog'), 'RawDialog');
 const AiUpscaleDialog = lazyDialog(() => import('./dialogs/AiUpscaleDialog'), 'AiUpscaleDialog');
 const ColorVarsDialog = lazyDialog(() => import('./dialogs/ColorVarsDialog'), 'ColorVarsDialog');
+const FilterGalleryDialog = lazyDialog(() => import('./dialogs/FilterGalleryDialog'), 'FilterGalleryDialog');
 const EnvelopeDialog = lazyDialog(() => import('./dialogs/EnvelopeDialog'), 'EnvelopeDialog');
 const RepeatDialog = lazyDialog(() => import('./dialogs/RepeatDialog'), 'RepeatDialog');
 const DepthBlurDialog = lazyDialog(() => import('./dialogs/DepthBlurDialog'), 'DepthBlurDialog');
@@ -105,6 +106,7 @@ function MainDialog() {
   if (dialog === 'batch') return <BatchDialog />;
   if (dialog === 'filter') return <FilterDialog />;
   if (dialog === 'colorVars') return <ColorVarsDialog />;
+  if (dialog === 'filterGallery') return <FilterGalleryDialog />;
   if (dialog === 'envelope') return <EnvelopeDialog />;
   if (dialog === 'repeat') return <RepeatDialog />;
   if (dialog === 'liveFilter') return <LiveFilterDialog />;

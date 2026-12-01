@@ -46,6 +46,16 @@ const PARAMS: Partial<Record<AdjustmentKind, Param[]>> = {
   noise: [P('amount', 0, 100, '%')],
   vignette: [P('amount', -100, 100, '%'), P('size', 0, 100, '%'), P('softness', 0, 100, '%')],
   pixelate: [P('size', 1, 200, 'px')],
+  motionBlur: [P('distance', 0, 300, 'px'), P('angle', -180, 180, '°')],
+  radialBlur: [P('amount', 0, 100, '%')],
+  twirl: [P('angle', -720, 720, '°'), P('radius', 5, 100, '%')],
+  wave: [P('amplitude', 0, 100, 'px'), P('wavelength', 4, 400, 'px')],
+  oilPaint: [P('radius', 1, 12, 'px'), P('levels', 2, 64)],
+  findEdges: [P('strength', 0, 100, '%')],
+  emboss: [P('angle', -180, 180, '°'), P('depth', 0, 300, '%')],
+  halftone: [P('size', 3, 100, 'px')],
+  crystallize: [P('size', 3, 200, 'px')],
+  glow: [P('amount', 0, 100, '%'), P('radius', 1, 100, 'px')],
 };
 
 /** Champ réglable : un curseur, ou un champ seul pour les petites valeurs à virgule. */
@@ -331,6 +341,16 @@ export function AdjustmentPanel() {
           </button>
         </div>
       )}
+      {adj.kind === 'radialBlur' && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={adj.zoom}
+            onChange={(e) => set({ zoom: e.target.checked }, false)}
+          />
+          {t('param.zoom')}
+        </label>
+      )}
       {adj.kind === 'photoFilter' && (
         <label className="field">
           <span className="field-label">{t('param.color')}</span>
@@ -399,6 +419,16 @@ export function AdjustmentFields({ adj, onChange }: { adj: Adjustment; onChange:
             onChange={(e) => onChange({ ...adj, monochrome: e.target.checked })}
           />
           {t('param.monochrome')}
+        </label>
+      )}
+      {adj.kind === 'radialBlur' && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={adj.zoom}
+            onChange={(e) => onChange({ ...adj, zoom: e.target.checked })}
+          />
+          {t('param.zoom')}
         </label>
       )}
       {adj.kind === 'photoFilter' && (

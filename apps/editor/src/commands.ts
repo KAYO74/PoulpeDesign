@@ -54,6 +54,7 @@ import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
 import { openColorVariables } from './colorVarActions';
+import { canOpenGallery, openFilterGallery } from './photo/filterGallery';
 import { canEnvelopeSel, canRepeatSel, openEnvelope, openRepeat } from './envelopeActions';
 import { canContentScale, openContentScale } from './photo/contentScale';
 import { exportSlices, sliceFileCount, slicesFromArtboards, slicesFromSelection } from './slices';
@@ -260,6 +261,11 @@ export const COMMANDS = {
     enabled: canAiUpscale,
   },
   'edit.colorVariables': { label: 'edit.colorVariables', run: openColorVariables },
+  'edit.filterGallery': {
+    label: 'edit.filterGallery',
+    run: () => openFilterGallery(),
+    enabled: canOpenGallery,
+  },
   'edit.depthBlur': {
     label: 'edit.depthBlur',
     run: () => openDepthBlur(),

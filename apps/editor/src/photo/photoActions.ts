@@ -316,6 +316,8 @@ export function previewFilter(adj: Adjustment | null): void {
   if (!adj) {
     previewToken++;
     setLiveBitmap(node.assetId, null);
+    // Sans redessin, l'aperçu resterait affiché sur la photo après Annuler.
+    getController()?.requestDraw();
     return;
   }
   const token = ++previewToken;

@@ -1,6 +1,13 @@
 import { parseColor, sampleStops } from './color';
 import { applyLut, decodeLut, encodeLut, lutFromFunction } from './lut';
 import { applyDenoise, denoiseReach } from './denoise';
+import {
+  applyArtFilter,
+  artFilterIsNeutral,
+  artFilterReach,
+  defaultArtFilter,
+  isArtFilter,
+} from './artFilters';
 import { applyDevelop, defaultDevelop, developIsNeutral } from './develop';
 import type { Adjustment, AdjustmentKind, BlendRanges, LiveFilter, SceneNode } from './types';
 
@@ -45,6 +52,17 @@ export const LIVE_FILTERS = [
   'noise',
   'vignette',
   'pixelate',
+  // Filtres de la galerie (voir artFilters.ts).
+  'motionBlur',
+  'radialBlur',
+  'twirl',
+  'wave',
+  'oilPaint',
+  'findEdges',
+  'emboss',
+  'halftone',
+  'crystallize',
+  'glow',
 ] as const satisfies readonly AdjustmentKind[];
 
 export function isLiveFilter(kind: AdjustmentKind): boolean {
@@ -108,6 +126,17 @@ export function defaultAdjustment(kind: AdjustmentKind): Adjustment {
       return { kind, size: 16 };
     case 'develop':
       return defaultDevelop();
+    case 'motionBlur':
+    case 'radialBlur':
+    case 'twirl':
+    case 'wave':
+    case 'oilPaint':
+    case 'findEdges':
+    case 'emboss':
+    case 'halftone':
+    case 'crystallize':
+    case 'glow':
+      return defaultArtFilter(kind);
     case 'lut':
       return { kind, name: '', size: 2, data: encodeLut(lutFromFunction(2, (r, g, b) => [r, g, b])) };
   }
@@ -406,6 +435,10 @@ export function applyAdjustmentTs(px: Pixels, adj: Adjustment, opts: AdjustOptio
   const { data, width: w, height: h } = px;
   const n = data.length;
   const scale = opts.scale ?? 1;
+  if (isArtFilter(adj)) {
+    applyArtFilter(px, adj, opts);
+    return;
+  }
   const tables = channelTables(adj);
   if (tables) {
     const [tr, tg, tb] = tables;
@@ -693,6 +726,17 @@ export function isNeutral(adj: Adjustment): boolean {
       return developIsNeutral(adj);
     case 'denoise':
       return adj.luminance <= 0 && adj.color <= 0;
+    case 'motionBlur':
+    case 'radialBlur':
+    case 'twirl':
+    case 'wave':
+    case 'oilPaint':
+    case 'findEdges':
+    case 'emboss':
+    case 'halftone':
+    case 'crystallize':
+    case 'glow':
+      return artFilterIsNeutral(adj);
     case 'gaussianBlur':
       return adj.radius <= 0;
     case 'noise':
@@ -718,6 +762,17 @@ export function adjustmentReach(adj: Adjustment): number {
       return adj.size;
     case 'denoise':
       return denoiseReach(1);
+    case 'motionBlur':
+    case 'radialBlur':
+    case 'twirl':
+    case 'wave':
+    case 'oilPaint':
+    case 'findEdges':
+    case 'emboss':
+    case 'halftone':
+    case 'crystallize':
+    case 'glow':
+      return artFilterReach(adj);
     default:
       return 0;
   }

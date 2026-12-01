@@ -9,6 +9,8 @@
 import type { ColorVariables } from './variables';
 
 /** Couleur CSS hexadécimale : `#rrggbb` ou `#rrggbbaa`. */
+import type { ArtFilter } from './artFilters';
+
 export type Color = string;
 
 export interface GradientStop {
@@ -662,7 +664,9 @@ export type Adjustment =
       hue: number[];
       sat: number[];
       lum: number[];
-    };
+    }
+  /** Filtres artistiques de la galerie (flou de mouvement, torsion, vague, huile, trame…). */
+  | ArtFilter;
 export type AdjustmentKind = Adjustment['kind'];
 
 /**

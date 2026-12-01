@@ -132,6 +132,7 @@ export type Dialog =
   | 'panorama'
   | 'filter'
   | 'colorVars'
+  | 'filterGallery'
   | 'envelope'
   | 'repeat'
   | 'liveFilter'
