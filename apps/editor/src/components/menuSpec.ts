@@ -364,6 +364,9 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         cmd('arrange.flipV'),
         cmd('arrange.rotateLeft'),
         cmd('arrange.rotateRight'),
+        sep,
+        cmd('arrange.repeat'),
+        cmd('arrange.envelope'),
       ],
     },
     {
