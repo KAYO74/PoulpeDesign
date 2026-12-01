@@ -1,7 +1,7 @@
-import { measureLine, formatMeasure, snapAngle, type Vec } from '@poulpe/core';
+import { measureLine, formatMeasure, snapAngle, findArtboard, type Vec } from '@poulpe/core';
 import type { CanvasController } from '../../canvas/controller';
 import { t } from '../../i18n';
-import { ui } from '../../store';
+import { editor, ui } from '../../store';
 import type { ToolDelegate, ToolModule } from '../types';
 import { RulerContext, SamplerContext } from './context';
 import { MAX_SAMPLES, clearRuler, clearSamples, measureStore, type Sample } from './store';
@@ -17,6 +17,13 @@ const GRAB = 10;
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const hexOf = (d: Uint8ClampedArray) =>
   '#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+
+/** Le point est sur le plan de travail actif : hors de l'image il n'y a rien à mesurer en couleur. */
+function onPage(p: Vec): boolean {
+  const { doc, activeArtboardId } = editor.getState();
+  const ab = findArtboard(doc, activeArtboardId);
+  return !!ab && p.x >= ab.x && p.y >= ab.y && p.x < ab.x + ab.width && p.y < ab.y + ab.height;
+}
 
 type Drag = { kind: 'sample'; index: number } | { kind: 'ruler'; end: 'a' | 'b'; fresh: boolean } | null;
 
@@ -55,6 +62,7 @@ function measureDelegate(c: CanvasController): ToolDelegate {
           drag = { kind: 'sample', index: hit };
           return true;
         }
+        if (!onPage(p)) return true;
         const next = [...measureStore.get().samples, { x: p.x, y: p.y }].slice(-MAX_SAMPLES);
         measureStore.set({ samples: next });
         drag = { kind: 'sample', index: next.length - 1 };
@@ -161,8 +169,8 @@ function drawSamples(c: CanvasController, ctx: CanvasRenderingContext2D, color: 
   // 1. Lire toutes les couleurs, avant de dessiner la moindre marque.
   const read: Sample[] = samples.map((p) => {
     const s = c.toScreen(p);
-    const inside = s.x >= 0 && s.y >= 0 && s.x < c.width && s.y < c.height;
-    if (!inside) return p;
+    const inside = s.x >= 0 && s.y >= 0 && s.x < c.width && s.y < c.height && onPage(p);
+    if (!inside) return { x: p.x, y: p.y };
     const px = ctx.getImageData(Math.round(s.x * c.dpr), Math.round(s.y * c.dpr), 1, 1).data;
     return { x: p.x, y: p.y, hex: hexOf(px) };
   });
@@ -200,9 +208,10 @@ function drawSamples(c: CanvasController, ctx: CanvasRenderingContext2D, color: 
   const rows = read.filter((p) => p.hex);
   const rowH = 20;
   ctx.fillStyle = 'rgba(0,0,0,0.75)';
-  ctx.fillRect(10, 10, 168, rows.length * rowH + 8);
+  const top = Math.max(10, c.height - rows.length * rowH - 18);
+  ctx.fillRect(10, top, 168, rows.length * rowH + 8);
   rows.forEach((p, i) => {
-    const y = 14 + i * rowH;
+    const y = top + 4 + i * rowH;
     ctx.fillStyle = p.hex!;
     ctx.fillRect(16, y, 14, 14);
     ctx.strokeStyle = '#ffffff';

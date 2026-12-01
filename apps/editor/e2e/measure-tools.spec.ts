@@ -40,6 +40,9 @@ test('Échantillonneur : pose, lit la couleur, déplace, retire, limite à 4, ef
   await expect(page.getByTestId('measure-clear')).toBeVisible();
   await page.mouse.click(...(await screen(page, 100, 100)));
   await page.mouse.click(...(await screen(page, 300, 100)));
+  // Un clic hors de l'image ne pose aucun point.
+  await page.mouse.click(...(await screen(page, -40, 150)));
+  await expect(page.getByTestId('sample-3')).toHaveCount(0);
   await expect(page.getByTestId('sample-1')).toContainText('#ff0000');
   await expect(page.getByTestId('sample-2')).toContainText('#00ff00');
 
