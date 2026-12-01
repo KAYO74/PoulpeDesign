@@ -21,6 +21,23 @@ export function draw(pt: PathTools, ctx: CanvasRenderingContext2D, color: string
   ctx.save();
   ctx.lineWidth = 1;
   ctx.strokeStyle = color;
+  // Ciseaux : le point exact où le clic coupera le contour survolé.
+  if (pt.scissorsAt && ui.get().tool === 'scissors') {
+    const q = pt.c.toScreen(pt.scissorsAt);
+    ctx.lineWidth = 1.5;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(q.x, q.y, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(q.x - 9, q.y - 9);
+    ctx.lineTo(q.x + 9, q.y + 9);
+    ctx.moveTo(q.x + 9, q.y - 9);
+    ctx.lineTo(q.x - 9, q.y + 9);
+    ctx.stroke();
+    ctx.lineWidth = 1;
+  }
   const handle = (a: Vec, h: Vec | null) => {
     if (!h) return;
     const qa = pt.c.toScreen(a),

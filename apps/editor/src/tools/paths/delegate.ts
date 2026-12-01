@@ -33,6 +33,7 @@ export function pathsDelegate(c: CanvasController): ToolDelegate {
     pointerMove: (e, p, s) => target()?.pointerMove(e, p, s) ?? false,
     pointerUp: (e, p, s) => all.some((x) => x.busy && x.pointerUp(e, p, s)),
     cancel: () => all.forEach((x) => x.cancel()),
+    leave: () => all.forEach((x) => x.leave?.()),
     key: (e) => target()?.key?.(e) ?? false,
     draw: (ctx, color) => all.forEach((x) => x.draw(ctx, color)),
     dispose: () => pen.dispose(),

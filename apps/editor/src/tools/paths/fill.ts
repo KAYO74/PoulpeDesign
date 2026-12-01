@@ -1,4 +1,4 @@
-import { applyVectorFill, artboardAt, type Paint, type Vec } from '@poulpe/core';
+import { applyVectorFill, artboardAt, pathToSvg, vectorFillRegion, type Paint, type Vec } from '@poulpe/core';
 import type { CanvasController } from '../../canvas/controller';
 import { t } from '../../i18n';
 import { editor, toast, ui } from '../../store';
@@ -48,15 +48,62 @@ export class VectorFillTool implements SubTool {
     return true;
   }
 
-  pointerMove(): boolean {
+  /** Zone survolée, montrée avant le clic (contour du monde déjà converti en tracé 2D). */
+  private hover: Path2D | null = null;
+  private pending: Vec | null = null;
+  private frame = 0;
+
+  /** Survol : calcule la zone que le clic remplirait, au plus une fois par image affichée. */
+  pointerMove(_e: PointerEvent, p: Vec): boolean {
+    this.pending = p;
+    this.frame ||= requestAnimationFrame(() => {
+      this.frame = 0;
+      const at = this.pending;
+      if (!at) return;
+      this.hover = this.regionAt(at);
+      this.c.requestDraw();
+    });
     return false;
+  }
+
+  private regionAt(p: Vec): Path2D | null {
+    const doc = editor.doc;
+    const ab = artboardAt(doc, p);
+    if (!ab) return null;
+    const fromSelection = pathsState.get().fillSource === 'selection';
+    if (fromSelection && !editor.selection.length) return null;
+    const ids = fromSelection ? editor.selection : null;
+    const region = vectorFillRegion(doc, ab.id, p, ids, 0.05 / this.c.view.zoom);
+    return region ? new Path2D(pathToSvg(region.cmds)) : null;
   }
 
   pointerUp(): boolean {
     return false;
   }
 
-  cancel(): void {}
+  leave(): void {
+    this.hover = null;
+    this.pending = null;
+  }
 
-  draw(): void {}
+  cancel(): void {
+    this.hover = null;
+    this.pending = null;
+  }
+
+  draw(ctx: CanvasRenderingContext2D, color: string): void {
+    if (!this.hover || ui.get().tool !== 'vectorFill') return;
+    const v = this.c.view;
+    ctx.save();
+    ctx.translate(v.panX, v.panY);
+    ctx.scale(v.zoom, v.zoom);
+    ctx.globalAlpha = 0.28;
+    ctx.fillStyle = color;
+    ctx.fill(this.hover, 'evenodd');
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.5 / v.zoom;
+    ctx.strokeStyle = color;
+    ctx.stroke(this.hover);
+    ctx.restore();
+  }
 }

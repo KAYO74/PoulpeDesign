@@ -430,6 +430,33 @@ export function applyVectorFill(
   gap = 0.01,
 ): string | null {
   const ab = findArtboard(doc, artboardId);
+  const region = ab && vectorFillRegion(doc, artboardId, p, ids, gap);
+  if (!ab || !region) return null;
+  const { cmds, topId } = region;
+  const b = exactBounds(cmds);
+  if (!b) return null;
+  const node = createPath({ ...b, d: pathToSvg(cmds), viewBox: b, fillRule: 'evenodd', name });
+  node.fill = structuredClone(paint);
+  node.stroke = { ...node.stroke, paint: { type: 'none' } };
+  // Au-dessus de l'objet le plus haut dont la surface contient le point.
+  const loc = topId ? findNode(doc, topId) : null;
+  const parent: Parent = loc ? loc.parent : ab;
+  parent.children.splice(loc ? loc.index + 1 : 0, 0, node);
+  return node.id;
+}
+
+/**
+ * La zone fermée que le remplissage créerait en `p` (contour en coordonnées du monde, et objet le plus
+ * haut dont la surface la contient), sans rien modifier : sert à la montrer avant le clic.
+ */
+export function vectorFillRegion(
+  doc: PoulpeDocument,
+  artboardId: string,
+  p: Vec,
+  ids: string[] | null = null,
+  gap = 0.01,
+): { cmds: PathCommand[]; topId: string | null } | null {
+  const ab = findArtboard(doc, artboardId);
   if (!ab) return null;
   const leaves: SceneNode[] = [];
   if (ids) {
@@ -448,16 +475,7 @@ export function applyVectorFill(
   const found = fillRegion(list, p, gap);
   const cmds = found?.cmds;
   if (!found || !cmds?.length) return null;
-  const b = exactBounds(cmds);
-  if (!b) return null;
-  const node = createPath({ ...b, d: pathToSvg(cmds), viewBox: b, fillRule: 'evenodd', name });
-  node.fill = structuredClone(paint);
-  node.stroke = { ...node.stroke, paint: { type: 'none' } };
-  // Au-dessus de l'objet le plus haut dont la surface contient le point.
-  const loc = found.top >= 0 ? findNode(doc, used[found.top].id) : null;
-  const parent: Parent = loc ? loc.parent : ab;
-  parent.children.splice(loc ? loc.index + 1 : 0, 0, node);
-  return node.id;
+  return { cmds, topId: found.top >= 0 ? used[found.top].id : null };
 }
 
 // ————— Cutter à main levée —————

@@ -71,6 +71,13 @@ export function cutPathAtPoint(cmds: PathCommand[], p: Vec, maxDist: number): Pa
   return fromSubpaths(cutSubpathAt(sps, hit.si, hit.seg, hit.t));
 }
 
+/** Point où les ciseaux couperaient (coordonnées du tracé), pour le montrer au survol ; null si trop loin. */
+export function cutPointAt(cmds: PathCommand[], p: Vec, maxDist: number): Vec | null {
+  const hit = nearestSegment(toSubpaths(cmds), p);
+  if (!hit || Math.hypot(hit.point.x - p.x, hit.point.y - p.y) > maxDist) return null;
+  return hit.point;
+}
+
 /** Intersections d'un segment de droite avec une courbe cubique (paramètres `t` sur la courbe). */
 function lineCubicHits(c: Cubic, a: Vec, b: Vec): number[] {
   // Résolution numérique : la courbe est échantillonnée, puis affinée par dichotomie.

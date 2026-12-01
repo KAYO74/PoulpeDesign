@@ -15,6 +15,8 @@ export interface ToolDelegate {
   pointerUp?(e: PointerEvent, p: Vec, s: Vec): boolean;
   /** Geste interrompu (perte du pointeur, Échap…) : tout annuler. */
   cancel?(): void;
+  /** Le pointeur quitte le canevas : retirer les indicateurs de survol. */
+  leave?(): void;
   doubleClick?(e: MouseEvent, p: Vec, s: Vec): boolean;
   /** Touche pressée sans Ctrl ni Cmd (Entrée, Échap, flèches…). */
   key?(e: KeyboardEvent): boolean;
