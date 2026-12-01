@@ -179,6 +179,100 @@ function EffectRow({ type, effect }: { type: EffectType; effect: Effect | undefi
               />
             </>
           )}
+          {e.type === 'gradientOverlay' && (
+            <>
+              <input
+                type="color"
+                className="color-input"
+                aria-label={t('effects.from')}
+                title={t('effects.from')}
+                data-testid="effect-gradient-from"
+                value={opaque(e.from)}
+                onChange={(ev) => set({ from: ev.target.value })}
+              />
+              <input
+                type="color"
+                className="color-input"
+                aria-label={t('effects.to')}
+                title={t('effects.to')}
+                data-testid="effect-gradient-to"
+                value={opaque(e.to)}
+                onChange={(ev) => set({ to: ev.target.value })}
+              />
+              <NumberField
+                label={t('effects.angle')}
+                value={e.angle}
+                min={-360}
+                max={360}
+                unit="°"
+                width={70}
+                onChange={(angle) => set({ angle })}
+              />
+              <NumberField
+                label={t('effects.opacity')}
+                value={e.opacity}
+                min={0}
+                max={100}
+                unit="%"
+                width={70}
+                onChange={(opacity) => set({ opacity })}
+              />
+            </>
+          )}
+          {e.type === 'outline' && (
+            <>
+              <NumberField
+                label={t('effects.width')}
+                value={e.width}
+                min={0}
+                max={200}
+                unit="px"
+                width={70}
+                testId="effect-outline-width"
+                onChange={(width) => set({ width })}
+              />
+              <Select
+                label={t('effects.position')}
+                value={e.position}
+                options={(['outside', 'inside', 'center'] as const).map((p) => ({
+                  value: p,
+                  label: t(`effects.position.${p}`),
+                }))}
+                onChange={(position) => set({ position })}
+              />
+            </>
+          )}
+          {e.type === 'satin' && (
+            <>
+              <NumberField
+                label={t('effects.angle')}
+                value={e.angle}
+                min={-360}
+                max={360}
+                unit="°"
+                width={70}
+                onChange={(angle) => set({ angle })}
+              />
+              <NumberField
+                label={t('effects.distance')}
+                value={e.distance}
+                min={0}
+                max={200}
+                unit="px"
+                width={70}
+                onChange={(distance) => set({ distance })}
+              />
+              <NumberField
+                label={t('effects.size')}
+                value={e.size}
+                min={0}
+                max={200}
+                unit="px"
+                width={70}
+                onChange={(size) => set({ size })}
+              />
+            </>
+          )}
           {e.type === 'blur' && (
             <NumberField
               label={t('effects.radius')}

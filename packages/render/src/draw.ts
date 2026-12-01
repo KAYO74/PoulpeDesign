@@ -9,6 +9,7 @@ import {
   filtersReach,
   hasBlendRanges,
   hasWidthProfile,
+  linearGradientPoints,
   masterOf,
   nodeBounds,
   pageFields,
@@ -26,7 +27,7 @@ import {
 } from '@poulpe/core';
 import { applyAdjustmentLayer, applyBlendRanges, applyLiveFilters } from './adjustments';
 import { compositeOp, makeCanvas, type AnyCanvas, type Ctx } from './canvas';
-import { applyTransparency, blurred, castShadow } from './effects';
+import { applyTransparency, blurred, castShadow, drawStyleEffect } from './effects';
 import {
   applyNodeTransform,
   applyStrokeStyle,
@@ -265,6 +266,37 @@ function drawWithEffects(
       const dx = e.type === 'innerShadow' ? e.x * scale : 0,
         dy = e.type === 'innerShadow' ? e.y * scale : 0;
       castInner(e.color, dx, dy, e.blur * scale);
+    }
+  }
+  // Styles de calque (satin, superpositions, contour) : par-dessus le contenu et les effets intérieurs.
+  const styled = effects.filter(
+    (e) =>
+      e.type === 'satin' || e.type === 'colorOverlay' || e.type === 'gradientOverlay' || e.type === 'outline',
+  );
+  if (styled.length) {
+    // Direction du dégradé : du repère de l'objet (tourné) vers les pixels du calque.
+    const toLayer = (lx: number, ly: number) => {
+      const r = (node.rotation * Math.PI) / 180;
+      const dx = lx - node.width / 2,
+        dy = ly - node.height / 2;
+      const X = node.x + node.width / 2 + dx * Math.cos(r) - dy * Math.sin(r),
+        Y = node.y + node.height / 2 + dx * Math.sin(r) + dy * Math.cos(r);
+      return { x: m.a * X + m.c * Y + m.e - x0, y: m.b * X + m.d * Y + m.f - y0 };
+    };
+    for (const e of styled) {
+      if (
+        e.type !== 'satin' &&
+        e.type !== 'colorOverlay' &&
+        e.type !== 'gradientOverlay' &&
+        e.type !== 'outline'
+      )
+        continue;
+      const [p0, p1] = linearGradientPoints(
+        e.type === 'gradientOverlay' ? e.angle : 0,
+        node.width,
+        node.height,
+      );
+      drawStyleEffect(o, layer.canvas, e, scale, [toLayer(p0.x, p0.y), toLayer(p1.x, p1.y)]);
     }
   }
   // La transparence s'applique à tout l'objet, effets compris.

@@ -21,6 +21,7 @@ import { enFusion, frFusion, type MessageKeyFusion } from './i18n-fusion';
 import { enHeic, frHeic, type MessageKeyHeic } from './i18n-heic';
 import { enArtFilters, frArtFilters, type MessageKeyArtFilters } from './i18n-artfilters';
 import { enDenoise, frDenoise, type MessageKeyDenoise } from './i18n-denoise';
+import { enLayerStyles, frLayerStyles, type MessageKeyLayerStyles } from './i18n-layerstyles';
 import { enEnvelope, frEnvelope, type MessageKeyEnvelope } from './i18n-envelope';
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
 import { enSelBar, frSelBar, type MessageKeySelBar } from './i18n-selbar';
@@ -1031,6 +1032,7 @@ export type MessageKey =
   | MessageKeyContentScale
   | MessageKeyArtFilters
   | MessageKeyDenoise
+  | MessageKeyLayerStyles
   | MessageKeyEnvelope
   | MessageKeyObjectSelect
   | MessageKeyDepthBlur
@@ -1075,6 +1077,7 @@ const en: Record<
     | MessageKeyContentScale
     | MessageKeyArtFilters
     | MessageKeyDenoise
+    | MessageKeyLayerStyles
     | MessageKeyEnvelope
     | MessageKeyObjectSelect
     | MessageKeyAiUpscale
@@ -2055,6 +2058,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frContentScale,
     ...frArtFilters,
     ...frDenoise,
+    ...frLayerStyles,
     ...frEnvelope,
     ...frObjectSelect,
     ...frAiUpscale,
@@ -2104,6 +2108,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enContentScale,
     ...enArtFilters,
     ...enDenoise,
+    ...enLayerStyles,
     ...enEnvelope,
     ...enObjectSelect,
     ...enAiUpscale,

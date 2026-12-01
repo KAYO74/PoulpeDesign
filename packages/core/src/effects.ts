@@ -12,6 +12,10 @@ export const EFFECT_TYPES: EffectType[] = [
   'outerGlow',
   'innerGlow',
   'bevel',
+  'satin',
+  'colorOverlay',
+  'gradientOverlay',
+  'outline',
   'blur',
 ];
 
@@ -38,6 +42,14 @@ export function defaultEffect(type: EffectType): Effect {
         light: '#ffffff',
         shadow: '#000000',
       };
+    case 'satin':
+      return { type, enabled: true, color: '#00000080', angle: 19, distance: 11, size: 14 };
+    case 'colorOverlay':
+      return { type, enabled: true, color: '#ff5f86b3' };
+    case 'gradientOverlay':
+      return { type, enabled: true, from: '#ff5f86', to: '#4da3ff', angle: 90, opacity: 100 };
+    case 'outline':
+      return { type, enabled: true, color: '#000000', width: 4, position: 'outside' };
     case 'blur':
       return { type, enabled: true, radius: 8 };
   }
@@ -66,6 +78,7 @@ export function effectMargin(effects: Effect[]): number {
     else if (e.type === 'outerGlow') m = Math.max(m, e.blur * 1.5);
     else if (e.type === 'blur') m = Math.max(m, e.radius * 1.5);
     else if (e.type === 'bevel') m = Math.max(m, e.style === 'bevel' ? e.depth + e.softness + 2 : 2);
+    else if (e.type === 'outline') m = Math.max(m, e.position === 'inside' ? 2 : e.width + 2);
     else m = Math.max(m, 2);
   }
   return Math.ceil(m);
