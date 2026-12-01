@@ -123,6 +123,8 @@ test('Persona Photo : mêmes trois compartiments, flèches visibles dans un Stud
 });
 
 test('replier l’Historique rend sa place aux Calques', async ({ page }) => {
+  // Fenêtre assez haute : le panneau Couleur (avec ses variables) ne doit pas occuper toute la colonne.
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await open(page);
   const h0 = (await box(page, 'studio-studio-bottom')).height;
   await page.getByTestId('collapse-studio-base').click();

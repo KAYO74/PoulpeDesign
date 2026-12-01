@@ -491,6 +491,7 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
           ),
         ),
         cmd('view.colorPicker'),
+        cmd('edit.colorVariables'),
         cmd('view.brushEditor'),
         cmd('view.resetPanels'),
       ],

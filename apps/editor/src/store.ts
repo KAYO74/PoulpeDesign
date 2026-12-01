@@ -133,6 +133,7 @@ export type Dialog =
   | 'fusion'
   | 'panorama'
   | 'filter'
+  | 'colorVars'
   | 'filterGallery'
   | 'envelope'
   | 'repeat'

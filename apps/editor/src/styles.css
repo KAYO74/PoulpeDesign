@@ -4327,6 +4327,60 @@ svg.i.lucide {
   stroke-width: 2;
 }
 
+/* Variables de couleur */
+.swatch.on {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.swatch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cvars {
+  display: grid;
+  gap: 6px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.cvars-row {
+  min-width: max-content;
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+.cvars-row > .color-input {
+  width: 100%;
+}
+.cvars-mode {
+  flex: 0 0 120px;
+}
+.cvars-row > .field {
+  flex-basis: 150px;
+}
+.cvars-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cvars-head {
+  align-items: flex-end;
+}
+.cvars-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.cvars-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cvars-title .sub {
+  margin: 0;
+  flex: 1;
+}
+
 /* Galerie de filtres */
 .fgal {
   display: grid;
