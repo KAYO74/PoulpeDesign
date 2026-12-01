@@ -37,8 +37,8 @@ export function dragGuide(
   editor.begin();
   const idx = index;
   const pos = (ev: PointerEvent) => {
-    const r = ctl.canvas.getBoundingClientRect();
-    const p = ctl.toWorld(ev.clientX - r.left, ev.clientY - r.top);
+    const l = ctl.local(ev);
+    const p = ctl.toWorld(l.x, l.y);
     let v = axis === 'x' ? p.x : p.y;
     if (ctl.snapping() && !ev.ctrlKey) {
       const lines = collectSnapLines(editor.doc, new Set(), false);

@@ -28,6 +28,7 @@ import type { Gesture } from './gestures';
 import * as handles from './handles';
 import type { Frame, HandleId } from './handles';
 import * as pointer from './pointer';
+import { canvasPoint, unrotateEvent } from './rotatedEvents';
 import { renderDpr } from '../uiScale';
 
 export { cropFull } from './crop';
@@ -280,6 +281,21 @@ export class CanvasController {
     return ui.get().view;
   }
 
+  /** Rotation de la vue, en degrés. */
+  get rotation(): number {
+    return ui.get().viewRotation;
+  }
+
+  /** Événement du canevas ramené au cadre non tourné (inchangé sans rotation). */
+  unrot<E extends MouseEvent>(e: E): E {
+    return unrotateEvent(e, this.canvas, { w: this.width, h: this.height }, this.rotation);
+  }
+
+  /** Point d'un événement en pixels du canevas, rotation comprise. */
+  local(e: { clientX: number; clientY: number }): Vec {
+    return canvasPoint(this.canvas, { w: this.width, h: this.height }, this.rotation, e.clientX, e.clientY);
+  }
+
   toWorld(sx: number, sy: number): Vec {
     const v = this.view;
     return { x: (sx - v.panX) / v.zoom, y: (sy - v.panY) / v.zoom };
@@ -436,14 +452,14 @@ export class CanvasController {
   }
 
   // Écouteurs du canevas et de la fenêtre (voir pointer.ts et input.ts).
-  private onPointerDown = (e: PointerEvent) => pointer.onPointerDown(this, e);
-  private onPointerMove = (e: PointerEvent) => pointer.onPointerMove(this, e);
-  private onPointerUp = (e: PointerEvent) => pointer.onPointerUp(this, e);
+  private onPointerDown = (e: PointerEvent) => pointer.onPointerDown(this, this.unrot(e));
+  private onPointerMove = (e: PointerEvent) => pointer.onPointerMove(this, this.unrot(e));
+  private onPointerUp = (e: PointerEvent) => pointer.onPointerUp(this, this.unrot(e));
   private onPointerCancel = () => pointer.onPointerCancel(this);
   private onPointerLeave = () => pointer.onPointerLeave(this);
   private onContextMenu = (e: MouseEvent) => input.onContextMenu(e);
-  private onDoubleClick = (e: MouseEvent) => input.onDoubleClick(this, e);
-  private onWheel = (e: WheelEvent) => input.onWheel(this, e);
+  private onDoubleClick = (e: MouseEvent) => input.onDoubleClick(this, this.unrot(e));
+  private onWheel = (e: WheelEvent) => input.onWheel(this, this.unrot(e));
   private onKey = (e: KeyboardEvent) => input.onKey(this, e);
 
   /**

@@ -324,6 +324,13 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
     ],
   },
+  rotateView: {
+    lucide: 'rotate-cw',
+    nodes: [
+      ['path', { d: 'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8' }],
+      ['path', { d: 'M21 3v5h-5' }],
+    ],
+  },
   colorSampler: {
     lucide: 'locate',
     nodes: [

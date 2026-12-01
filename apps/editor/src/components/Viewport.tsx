@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { caretAt, charX, cssFont, findNode, type TextLine, type TextNode } from '@poulpe/core';
+import { caretAt, charX, cssFont, findNode, rotatedFrame, type TextLine, type TextNode } from '@poulpe/core';
 import { measureText } from '@poulpe/render';
 import { editParts, indexAtWorld, partAt } from '../canvas/textParts';
 import { CanvasController } from '../canvas/controller';
@@ -37,13 +37,40 @@ export function Viewport() {
     const host = hostRef.current!;
     const c = new CanvasController(canvasRef.current!, host);
     controller = c;
-    const area = canvasRef.current!.parentElement!;
+    const box = canvasRef.current!.parentElement!;
+    const area = box.parentElement!;
     let fitted = false;
+    let frameSize = { w: 0, h: 0 };
+    // Vue tournée : le cadre (canevas et ses surcouches) est assez grand pour qu'une fois tourné il
+    // recouvre toute la zone ; le document garde sa taille.
+    const layout = (compensate: boolean) => {
+      const r = area.getBoundingClientRect();
+      const rot = ui.get().viewRotation;
+      const size = rot ? rotatedFrame(r.width, r.height, rot) : { w: r.width, h: r.height };
+      box.classList.toggle('rot', rot !== 0);
+      box.style.width = rot ? `${size.w}px` : '';
+      box.style.height = rot ? `${size.h}px` : '';
+      box.style.transform = rot ? `translate(-50%, -50%) rotate(${rot}deg)` : '';
+      c.resize(size.w, size.h);
+      // Le point du document au centre de la zone y reste quand le cadre change de taille.
+      if (compensate && frameSize.w > 0) {
+        const v = ui.get().view;
+        ui.set({
+          view: {
+            ...v,
+            panX: v.panX + (size.w - frameSize.w) / 2,
+            panY: v.panY + (size.h - frameSize.h) / 2,
+          },
+        });
+      }
+      frameSize = size;
+      host.classList.toggle('rotated', rot !== 0);
+    };
     // Tant que la vue est celle de l'ajustement automatique (quel qu'en soit l'appelant : ouverture, nouveau
     // document…), un panneau qui change la largeur de la zone (Bibliothèque, Studio) la recentre.
     const fit = () => {
       const r = area.getBoundingClientRect();
-      c.resize(r.width, r.height);
+      layout(false);
       if (r.width > 0 && (!fitted || ui.get().view === c.autoView)) {
         fitted = true;
         c.zoomToFit();
@@ -64,6 +91,12 @@ export function Viewport() {
     let last = ui.get();
     const unsub = ui.subscribe(() => {
       const s = ui.get();
+      if (s.viewRotation !== last.viewRotation) {
+        last = s;
+        layout(true);
+        drawRulers();
+        return;
+      }
       if (s.view === last.view && s.settings.theme === last.settings.theme) return;
       last = s;
       frame ||= requestAnimationFrame(drawRulers);
@@ -87,19 +120,16 @@ export function Viewport() {
     e.preventDefault();
     const element = e.dataTransfer.getData(ELEMENT_MIME);
     if (element && controller) {
-      const rect = canvasRef.current!.getBoundingClientRect();
+      const l = controller.local(e);
       const { kind, id } = JSON.parse(element) as { kind: ElementKind; id: string };
-      addElement(kind, id, controller.toWorld(e.clientX - rect.left, e.clientY - rect.top));
+      addElement(kind, id, controller.toWorld(l.x, l.y));
       return;
     }
     if (!hasFiles(e) || !controller) return;
     // Fichiers : traités ici, avec le point visé ; le reste de la fenêtre a son propre dépôt (App).
     e.stopPropagation();
-    const rect = canvasRef.current!.getBoundingClientRect();
-    await dropFiles(
-      [...e.dataTransfer.files],
-      controller.toWorld(e.clientX - rect.left, e.clientY - rect.top),
-    );
+    const l = controller.local(e);
+    await dropFiles([...e.dataTransfer.files], controller.toWorld(l.x, l.y));
   };
 
   return (
@@ -129,9 +159,11 @@ export function Viewport() {
         </>
       )}
       <div className="canvas-area">
-        <canvas ref={canvasRef} className="main-canvas" data-testid="canvas" tabIndex={-1} />
-        <TextEditor />
-        <SelectionBar />
+        <div className="canvas-frame">
+          <canvas ref={canvasRef} className="main-canvas" data-testid="canvas" tabIndex={-1} />
+          <TextEditor />
+          <SelectionBar />
+        </div>
       </div>
       <CanvasMenu />
     </div>
@@ -201,8 +233,8 @@ const notify = () => window.dispatchEvent(new Event('poulpe:textselection'));
 /** Point écran (relatif au canevas) vers indice du texte édité. */
 function indexFromEvent(e: { clientX: number; clientY: number }, node: TextNode): number {
   const c = controller!;
-  const rect = c.canvas.getBoundingClientRect();
-  const p = c.toWorld(e.clientX - rect.left, e.clientY - rect.top);
+  const l = c.local(e);
+  const p = c.toWorld(l.x, l.y);
   return indexAtWorld(editParts(editor.doc, node.id), p, true) ?? 0;
 }
 

@@ -28,7 +28,7 @@ export const DRAW_GROUPS: ToolId[][] = [
   ['knife', 'scissors', 'corner', 'shapeBuilder', 'vectorCrop'],
   ['vectorFill', 'gradient', 'mesh', 'transparency', 'contour', 'strokeWidth'],
   ['text', 'frameText', 'image'],
-  ['eyedropper', 'stylePicker', 'hand', 'zoom'],
+  ['eyedropper', 'stylePicker', 'hand', 'rotateView', 'zoom'],
 ];
 
 export const PHOTO_GROUPS: ToolId[][] = [
@@ -47,7 +47,7 @@ export const PHOTO_GROUPS: ToolId[][] = [
   ['magicEraser', 'heal', 'patch', 'blemish', 'redEye', 'clone'],
   ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'liquify'],
   ['text', 'frameText'],
-  ['eyedropper', 'colorSampler', 'ruler', 'hand', 'zoom'],
+  ['eyedropper', 'colorSampler', 'ruler', 'hand', 'rotateView', 'zoom'],
 ];
 
 /** Outils de la Persona Mise en page, ceux d'Affinity Publisher. */
@@ -64,7 +64,7 @@ export const LAYOUT_GROUPS: ToolId[][] = [
   ['pen'],
   SHAPE_FAMILY,
   ['gradient', 'transparency'],
-  ['eyedropper', 'stylePicker', 'hand', 'zoom'],
+  ['eyedropper', 'stylePicker', 'hand', 'rotateView', 'zoom'],
 ];
 
 /**
@@ -77,6 +77,7 @@ export const TOOL_FAMILIES: ToolId[][] = [
   ['frameText', 'text', 'table'],
   ['pictureFrameRect', 'pictureFrameEllipse'],
   ['eyedropper', 'stylePicker', 'colorSampler', 'ruler'],
+  ['hand', 'rotateView'],
   ['marqueeRow', 'marqueeCol'],
   ['crop', 'straighten'],
   ['eraser', 'backgroundEraser', 'floodEraser'],
@@ -186,7 +187,7 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
   },
   {
     id: 'other',
-    tools: ['text', 'frameText', 'table', 'image', 'eyedropper', 'stylePicker', 'hand', 'zoom'],
+    tools: ['text', 'frameText', 'table', 'image', 'eyedropper', 'stylePicker', 'hand', 'rotateView', 'zoom'],
   },
 ];
 

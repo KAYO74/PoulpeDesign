@@ -6,7 +6,16 @@ import { isPhotoTool } from './photoTools';
 export { openPhoto } from '../io';
 
 /** Outils communs à toutes les Personas. */
-const SHARED: ToolId[] = ['select', 'text', 'eyedropper', 'colorSampler', 'ruler', 'hand', 'zoom'];
+const SHARED: ToolId[] = [
+  'select',
+  'text',
+  'eyedropper',
+  'colorSampler',
+  'ruler',
+  'hand',
+  'rotateView',
+  'zoom',
+];
 
 /**
  * Passe d'une Persona à l'autre ; l'outil suit s'il n'existe pas dans la nouvelle. `tools` : la
