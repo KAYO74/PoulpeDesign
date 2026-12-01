@@ -1,0 +1,24 @@
+{
+  "name": "@poulpe/cli",
+  "version": "1.11.0",
+  "private": true,
+  "license": "MPL-2.0",
+  "type": "module",
+  "bin": {
+    "poulpe-cli": "src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "cli": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@poulpe/core": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "tsx": "^4.19.2",
+    "vitest": "^3.2.4"
+  }
+}
