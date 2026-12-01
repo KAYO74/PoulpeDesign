@@ -4346,3 +4346,20 @@ svg.i.lucide {
   margin: 3px 3px;
   background: var(--line);
 }
+
+/* Outils de mesure (Échantillonneur de couleur, Règle) */
+.measure-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.measure-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  display: inline-block;
+}

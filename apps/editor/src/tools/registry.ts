@@ -11,6 +11,7 @@ import text from './text';
 import textFlow from './textFlow';
 import frames from './frames';
 import eyedropper from './eyedropper';
+import measure from './measure';
 
 /* Familles d'outils ajoutées en version 1.2, branchées sur le canevas et la barre contextuelle. */
 
@@ -25,6 +26,7 @@ export const TOOL_MODULES: ToolModule[] = [
   textFlow,
   frames,
   eyedropper,
+  measure,
 ];
 
 /** Barre contextuelle propre à un outil, si une famille en fournit une. */
