@@ -16,6 +16,7 @@ import {
   createSymbolInstance,
   createText,
   cutPathAtPoint,
+  cutPointAt,
   decodePoulpe,
   defaultEffect,
   encodePoulpe,
@@ -50,6 +51,14 @@ describe('ciseaux, cutter et outil Coin', () => {
     expect(sps).toHaveLength(1);
     expect(sps[0].closed).toBe(false);
     expect(sps[0].anchors).toHaveLength(6);
+  });
+
+  it('ciseaux : cutPointAt donne le point de coupe au survol, et rien de loin', () => {
+    const cmds = parseSvgPath('M0 0L10 0L10 10L0 10Z');
+    const at = cutPointAt(cmds, { x: 5, y: 0.4 }, 1)!;
+    expect(at.x).toBeCloseTo(5, 5);
+    expect(at.y).toBeCloseTo(0, 5);
+    expect(cutPointAt(cmds, { x: 5, y: 5 }, 1)).toBeNull();
   });
 
   it('ciseaux : un tracé ouvert donne deux morceaux, et rien de loin', () => {

@@ -27,6 +27,7 @@ export interface SubTool {
   pointerMove(e: PointerEvent, p: Vec, s: Vec): boolean;
   pointerUp(e: PointerEvent, p: Vec, s: Vec): boolean;
   cancel(): void;
+  leave?(): void;
   key?(e: KeyboardEvent): boolean;
   draw(ctx: CanvasRenderingContext2D, color: string): void;
 }

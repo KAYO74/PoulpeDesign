@@ -63,6 +63,8 @@ export class PathTools {
   /** Sélection de nœuds au polygone (Alt+clic), sommet par sommet. */
   polygon: { id: string; points: Vec[]; hover: Vec | null; op: NodeSelOp; base: string[] } | null = null;
   /** Segment survolé par l'outil Nœud (repère du tracé) : il s'éclaire avant le clic. */
+  /** Point de coupe montré au survol avec les ciseaux (monde). */
+  scissorsAt: Vec | null = null;
   segHover: { id: string; si: number; seg: number; point: Vec; mod: SegmentMod } | null = null;
   /** Repères d'aimantation des nœuds et des poignées (monde), pendant un glissement. */
   snapGuides: { a: Vec; b: Vec }[] = [];
@@ -152,6 +154,15 @@ export class PathTools {
 
   pointerMove(e: PointerEvent, p: Vec, s: Vec): boolean {
     const tool = ui.get().tool;
+    if (tool === 'scissors') {
+      const at = scissorsTool.scissorsHover(this, p);
+      if (at?.x !== this.scissorsAt?.x || at?.y !== this.scissorsAt?.y) {
+        this.scissorsAt = at;
+        this.c.requestDraw();
+      }
+      return false;
+    }
+    if (this.scissorsAt) this.scissorsAt = null;
     if (this.drag) {
       dragging.nodeMove(this, e, p, s);
       return true;

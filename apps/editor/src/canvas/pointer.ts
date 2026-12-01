@@ -528,6 +528,7 @@ export function onPointerCancel(ctl: CanvasController) {
 export function onPointerLeave(ctl: CanvasController) {
   ui.set({ cursor: null });
   ctl.photo.pointerLeave();
+  ctl.modules.forEach((m) => m.leave?.());
   if (ctl.hoverId) {
     ctl.hoverId = null;
     ctl.requestDraw();

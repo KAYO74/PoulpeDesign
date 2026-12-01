@@ -4,6 +4,7 @@ import {
   applyKnifePath,
   applyShapeBuilder,
   applyVectorFill,
+  vectorFillRegion,
   booleanCommands,
   createDocument,
   createEllipse,
@@ -273,6 +274,37 @@ describe('remplissage de zone vectoriel', () => {
     expect(
       applyVectorFill(doc, ab.id, { x: 600, y: 600 }, { type: 'solid', color: '#00ff00' }, 'Zone'),
     ).toBeNull();
+  });
+
+  it('vectorFillRegion montre la zone sans rien modifier, comme le remplissage', () => {
+    const doc = createDocument();
+    const ab = doc.artboards[0];
+    for (const [a, b] of [
+      [
+        [100, 50],
+        [100, 350],
+      ],
+      [
+        [300, 50],
+        [300, 350],
+      ],
+      [
+        [50, 100],
+        [350, 100],
+      ],
+      [
+        [50, 300],
+        [350, 300],
+      ],
+    ] as [number, number][][]) {
+      ab.children.push(createLine({ x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1] }));
+    }
+    const before = ab.children.length;
+    const region = vectorFillRegion(doc, ab.id, { x: 200, y: 200 });
+    expect(region?.cmds.length).toBeGreaterThan(0);
+    expect(exactBounds(region!.cmds)?.width).toBeCloseTo(200, 0);
+    expect(ab.children).toHaveLength(before);
+    expect(vectorFillRegion(doc, ab.id, { x: 600, y: 600 })).toBeNull();
   });
 
   it('des formes qui se chevauchent, de sens opposés, sont retirées comme une seule', () => {

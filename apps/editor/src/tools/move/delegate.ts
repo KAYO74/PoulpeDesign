@@ -1,4 +1,5 @@
 import {
+  type Paint,
   ancestors,
   dragBoxHandle,
   findArtboard,
@@ -193,6 +194,35 @@ export function moveDelegate(c: CanvasController): ToolDelegate {
     return n && !isCropFrame(n.id) ? n : null;
   };
 
+  /** Pastille près du pointeur : le style pris (remplissage au centre, contour en anneau), prêt à être appliqué. */
+  const drawPickedChip = (ctx: CanvasRenderingContext2D, at: { x: number; y: number }, color: string) => {
+    const picked = moveState.get().picked;
+    if (!picked || !ui.get().cursor) return;
+    const colorOf = (paint: Paint | undefined): string | null => {
+      if (!paint || paint.type === 'none') return null;
+      if (paint.type === 'solid') return paint.color;
+      return 'stops' in paint ? (paint.stops[0]?.color ?? null) : null;
+    };
+    const fill = colorOf(picked.fill);
+    const stroke = colorOf(picked.stroke?.paint);
+    const cx = at.x + 22;
+    const cy = at.y + 22;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+    ctx.fillStyle = fill ?? 'rgba(255,255,255,0.15)';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = stroke ?? '#ffffff';
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  };
+
   const outline = (ctx: CanvasRenderingContext2D, n: SceneNode, color: string) => {
     const v = c.view;
     ctx.save();
@@ -316,7 +346,8 @@ export function moveDelegate(c: CanvasController): ToolDelegate {
           hover.inside = !!target && insideFrame(target.frame, p);
         } else if (current === 'stylePicker') {
           hover.node = styleTarget(p)?.id ?? null;
-          if (hover.node !== prevNode) c.requestDraw();
+          // La pastille du style pris suit le pointeur.
+          if (hover.node !== prevNode || moveState.get().picked) c.requestDraw();
         }
         return false;
       }
@@ -487,9 +518,12 @@ export function moveDelegate(c: CanvasController): ToolDelegate {
         drawHandles(ctx, target.frame, color);
         return;
       }
-      if (current === 'stylePicker' && hover.node) {
-        const n = findNode(editor.doc, hover.node)?.node;
-        if (n) outline(ctx, n, color);
+      if (current === 'stylePicker') {
+        if (hover.node) {
+          const n = findNode(editor.doc, hover.node)?.node;
+          if (n) outline(ctx, n, color);
+        }
+        drawPickedChip(ctx, c.lastPointer, color);
       }
     },
 

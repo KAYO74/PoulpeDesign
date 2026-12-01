@@ -1,6 +1,8 @@
 import {
   cachedSvgPath,
   cutPathAtPoint,
+  cutPointAt,
+  pathToWorld,
   findNode,
   hasClosedSubpath,
   setPathCommands,
@@ -53,4 +55,11 @@ export function scissors(pt: PathTools, p: Vec): void {
     return;
   }
   replaceWithPath(cutNode(pn, cut), 'history.scissors');
+}
+
+/** Où les ciseaux couperaient au survol (monde), pour le montrer avant le clic ; null hors d'un contour. */
+export function scissorsHover(pt: PathTools, p: Vec): Vec | null {
+  const pn = cuttable(pt, p);
+  const at = pn && cutPointAt(cachedSvgPath(pn.d), worldToPath(pn, p), (HIT + 2) / pt.c.view.zoom);
+  return pn && at ? pathToWorld(pn, at) : null;
 }
