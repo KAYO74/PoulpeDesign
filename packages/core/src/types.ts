@@ -185,6 +185,43 @@ export interface BevelEffect {
   shadow: Color;
 }
 
+/** Superposition de couleur : l'objet prend cette couleur (avec son opacité). */
+export interface ColorOverlayEffect {
+  type: 'colorOverlay';
+  enabled: boolean;
+  color: Color;
+}
+
+/** Superposition de dégradé : de `from` à `to`, dans la direction `angle` (0 = vers la droite). */
+export interface GradientOverlayEffect {
+  type: 'gradientOverlay';
+  enabled: boolean;
+  from: Color;
+  to: Color;
+  angle: number;
+  /** Opacité de la superposition, de 0 à 100. */
+  opacity: number;
+}
+
+/** Contour de l'objet (selon sa forme visible), dehors, dedans ou à cheval sur le bord. */
+export interface OutlineEffect {
+  type: 'outline';
+  enabled: boolean;
+  color: Color;
+  width: number;
+  position: 'outside' | 'inside' | 'center';
+}
+
+/** Satin : des reflets ondulés à l'intérieur, comme une étoffe brillante. */
+export interface SatinEffect {
+  type: 'satin';
+  enabled: boolean;
+  color: Color;
+  angle: number;
+  distance: number;
+  size: number;
+}
+
 /** Flou gaussien de l'objet lui-même. */
 export interface BlurEffect {
   type: 'blur';
@@ -192,7 +229,15 @@ export interface BlurEffect {
   radius: number;
 }
 
-export type Effect = ShadowEffect | GlowEffect | BlurEffect | BevelEffect;
+export type Effect =
+  | ShadowEffect
+  | GlowEffect
+  | BlurEffect
+  | BevelEffect
+  | ColorOverlayEffect
+  | GradientOverlayEffect
+  | OutlineEffect
+  | SatinEffect;
 export type EffectType = Effect['type'];
 
 export const BLEND_MODES = [
