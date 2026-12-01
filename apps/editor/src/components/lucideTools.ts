@@ -448,6 +448,26 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['path', { d: 'M21 14v1' }],
     ],
   },
+  marqueeRow: {
+    lucide: 'rectangle-horizontal',
+    nodes: [
+      ['path', { d: 'M2 12h3' }],
+      ['path', { d: 'M8 12h3' }],
+      ['path', { d: 'M13 12h3' }],
+      ['path', { d: 'M19 12h3' }],
+      ['path', { d: 'M12 7v10' }],
+    ],
+  },
+  marqueeCol: {
+    lucide: 'rectangle-vertical',
+    nodes: [
+      ['path', { d: 'M12 2v3' }],
+      ['path', { d: 'M12 8v3' }],
+      ['path', { d: 'M12 13v3' }],
+      ['path', { d: 'M12 19v3' }],
+      ['path', { d: 'M7 12h10' }],
+    ],
+  },
   marqueeEllipse: {
     lucide: 'circle-dashed',
     nodes: [

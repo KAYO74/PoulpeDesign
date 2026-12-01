@@ -207,6 +207,8 @@ export function PhotoContext({ tool }: { tool: ToolId }) {
   const select =
     tool === 'marqueeRect' ||
     tool === 'marqueeEllipse' ||
+    tool === 'marqueeRow' ||
+    tool === 'marqueeCol' ||
     tool === 'lasso' ||
     tool === 'polyLasso' ||
     tool === 'magicWand' ||
