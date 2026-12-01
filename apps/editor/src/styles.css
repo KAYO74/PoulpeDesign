@@ -167,6 +167,13 @@ svg.i {
 }
 .menubar {
   display: flex;
+  /* Fenêtre de navigateur très étroite : les menus défilent au lieu de déborder de la page. */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menubar::-webkit-scrollbar {
+  display: none;
 }
 .menubar-trigger {
   padding: 4px 8px;
@@ -4233,6 +4240,8 @@ h4.sub .link {
 @media (max-width: 1100px) {
   .wtitle {
     visibility: hidden;
+    /* Cache mais encore présent : sans marge, il ne pousse plus la barre au-delà de la fenêtre. */
+    padding-right: 0;
   }
 }
 /* Trop étroit pour le champ de recherche : Ctrl+K et Aide › Que voulez-vous faire ? restent là. */
