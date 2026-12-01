@@ -54,6 +54,7 @@ import * as LK from './photo/linkedImages';
 import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
+import { rotateViewBy, setViewRotation } from './tools/rotate';
 import { openColorVariables } from './colorVarActions';
 import { canOpenGallery, openFilterGallery } from './photo/filterGallery';
 import { canEnvelopeSel, canRepeatSel, openEnvelope, openRepeat } from './envelopeActions';
@@ -602,6 +603,13 @@ export const COMMANDS = {
 
   'view.zoomIn': { label: 'view.zoomIn', shortcut: 'Mod+=', run: () => zoomBy(1.25) },
   'view.zoomOut': { label: 'view.zoomOut', shortcut: 'Mod+-', run: () => zoomBy(0.8) },
+  'view.rotateLeft': { label: 'view.rotateLeft', run: () => rotateViewBy(-15) },
+  'view.rotateRight': { label: 'view.rotateRight', run: () => rotateViewBy(15) },
+  'view.rotateReset': {
+    label: 'view.rotateReset',
+    run: () => setViewRotation(0),
+    enabled: () => ui.get().viewRotation !== 0,
+  },
   'view.zoomFit': { label: 'view.zoomFit', shortcut: 'Mod+0', run: () => getController()?.zoomToFit() },
   'view.zoom100': {
     label: 'view.zoom100',

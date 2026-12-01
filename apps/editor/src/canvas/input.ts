@@ -1,4 +1,5 @@
 import { openCanvasMenu } from '../components/CanvasMenu';
+import { realEvent } from './rotatedEvents';
 import { editor, ui } from '../store';
 import type { CanvasController } from './controller';
 import { beginTextEdit } from './textEdit';
@@ -19,14 +20,14 @@ export function rightUp(ctl: CanvasController, e: PointerEvent): void {
   // Outil Nœud : clic droit sur un nœud, menu des nœuds (comme dans Affinity).
   if (tool === 'direct' && ctl.paths.nodeMenuAt({ x: e.clientX - r.left, y: e.clientY - r.top })) {
     ctl.requestDraw();
-    openCanvasMenu(e.clientX, e.clientY, 'nodes');
+    openCanvasMenu(realEvent(e).clientX, realEvent(e).clientY, 'nodes');
     return;
   }
   if (ui.get().persona !== 'photo') {
     const hit = ctl.hitTest(ctl.toWorld(e.clientX - r.left, e.clientY - r.top), tool === 'direct');
     if (hit && !editor.selection.includes(hit.id)) editor.select([hit.id]);
   }
-  openCanvasMenu(e.clientX, e.clientY);
+  openCanvasMenu(realEvent(e).clientX, realEvent(e).clientY);
 }
 
 /** Le clic droit ouvre le menu de l'appli (au relâchement), jamais celui du navigateur. */

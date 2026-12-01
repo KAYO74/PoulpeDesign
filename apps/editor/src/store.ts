@@ -30,6 +30,7 @@ export type ToolId =
   | 'hand'
   | 'zoom'
   | 'eyedropper'
+  | 'rotateView'
   | 'colorSampler'
   | 'ruler'
   | 'gradient'
@@ -225,6 +226,8 @@ export interface UiState {
   persona: Persona;
   tool: ToolId;
   view: View;
+  /** Rotation de la vue en degrés (sens des aiguilles d'une montre) : le document ne change pas. */
+  viewRotation: number;
   settings: Settings;
   /** Style appliqué aux nouveaux objets. */
   defaults: Defaults & { cornerRadius: number; sides: number; points: number; innerRatio: number };
@@ -372,6 +375,7 @@ export const ui = new Store<UiState>({
   persona: 'draw',
   tool: 'select',
   view: { zoom: 0.5, panX: 100, panY: 60 },
+  viewRotation: 0,
   settings: loadSettings(),
   defaults: { ...defaultStyle(), cornerRadius: 0, sides: 6, points: 5, innerRatio: 0.5 },
   colorTarget: 'fill',

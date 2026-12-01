@@ -792,6 +792,20 @@ svg.i {
   grid-column: 1;
   grid-row: 2;
 }
+.canvas-frame {
+  position: absolute;
+  inset: 0;
+}
+.canvas-frame.rot {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+}
+/* Vue tournée : les règles ne suivent plus les axes du document. */
+.viewport.rotated .ruler,
+.viewport.rotated .ruler-corner {
+  visibility: hidden;
+}
 .main-canvas {
   position: absolute;
   inset: 0;

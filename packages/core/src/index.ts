@@ -69,3 +69,4 @@ export * from './panorama';
 export * from './homography';
 export * from './measure';
 export * from './variables';
+export * from './viewRotation';
