@@ -468,7 +468,21 @@ export function ColorPanel() {
       </div>
       {!photo && (
         <>
-          <h4 className="sub">{t('colorvar.section')}</h4>
+          <div className="cvars-title">
+            <h4 className="sub">{t('colorvar.section')}</h4>
+            {(doc.colorVars?.modes.length ?? 0) > 1 && (
+              <Select
+                label={t('colorvar.mode')}
+                value={doc.colorVars!.active}
+                testId="color-mode"
+                options={doc.colorVars!.modes.map((m) => ({ value: m.id, label: m.name }))}
+                onChange={switchMode}
+              />
+            )}
+            <button className="btn small" data-testid="color-vars-manage" onClick={openColorVariables}>
+              {t('colorvar.manage')}
+            </button>
+          </div>
           <div className="swatches" data-testid="color-vars">
             {(doc.colorVars?.items ?? []).map((v) => (
               <button
@@ -493,20 +507,6 @@ export function ColorPanel() {
                 <Icon name="plus" size={12} />
               </button>
             )}
-          </div>
-          <div className="picker-row">
-            {(doc.colorVars?.modes.length ?? 0) > 1 && (
-              <Select
-                label={t('colorvar.mode')}
-                value={doc.colorVars!.active}
-                testId="color-mode"
-                options={doc.colorVars!.modes.map((m) => ({ value: m.id, label: m.name }))}
-                onChange={switchMode}
-              />
-            )}
-            <button className="btn small" data-testid="color-vars-manage" onClick={openColorVariables}>
-              {t('colorvar.manage')}
-            </button>
           </div>
         </>
       )}

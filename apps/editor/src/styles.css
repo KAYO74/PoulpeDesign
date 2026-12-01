@@ -4370,3 +4370,12 @@ svg.i.lucide {
   justify-content: flex-end;
   gap: 6px;
 }
+.cvars-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cvars-title .sub {
+  margin: 0;
+  flex: 1;
+}
