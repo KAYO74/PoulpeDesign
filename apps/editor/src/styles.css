@@ -4343,6 +4343,7 @@ svg.i.lucide {
   overflow: auto;
 }
 .cvars-row {
+  min-width: max-content;
   display: grid;
   align-items: center;
   gap: 8px;

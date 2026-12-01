@@ -59,7 +59,7 @@ export function ColorVarsDialog() {
   const items = vars?.items ?? [];
   const cols = { gridTemplateColumns: `150px repeat(${modes.length}, minmax(110px, 1fr)) 70px` };
   return (
-    <Modal title={t('colorvar.title')} onClose={close}>
+    <Modal title={t('colorvar.title')} onClose={close} wide={modes.length >= 3} xl={modes.length >= 4}>
       <p className="note">{t('colorvar.hint')}</p>
       {items.length === 0 ? (
         <p className="note">{t('colorvar.empty')}</p>

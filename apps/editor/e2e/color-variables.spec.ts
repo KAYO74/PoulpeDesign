@@ -62,3 +62,19 @@ test('modifier la couleur à la main détache la forme de la variable', async ({
   await page.getByTestId('swatch-none').click();
   expect((await fill(page)).variable).toBeUndefined();
 });
+
+test('avec quatre modes, toutes les colonnes restent atteignables dans la fenêtre', async ({ page }) => {
+  const colorTab = page.getByTestId('studio').getByTestId('tab-color');
+  if (await colorTab.count()) await colorTab.click();
+  await page.getByTestId('color-var-new').click();
+  await page.getByTestId('color-vars-manage').click();
+  const dialog = page.getByRole('dialog');
+  for (let i = 0; i < 3; i++) await dialog.getByTestId('cvar-add-mode').click();
+  const modes = await page.evaluate(() => (window as any).poulpe.editor.doc.colorVars.modes);
+  expect(modes).toHaveLength(4);
+  const last = page.getByTestId(`cvar-mode-use-${modes[3].id}`);
+  await last.scrollIntoViewIfNeeded();
+  const d = (await dialog.boundingBox())!;
+  const b = (await last.boundingBox())!;
+  expect(b.x + b.width).toBeLessThanOrEqual(d.x + d.width + 1);
+});
