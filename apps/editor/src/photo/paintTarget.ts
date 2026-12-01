@@ -11,7 +11,7 @@ import {
   makeCanvas,
   maskSize,
   newPixelLayer,
-  selectedImage,
+  pickedImage,
 } from './pixels';
 import { CREATES_LAYER } from './toolKinds';
 
@@ -37,7 +37,7 @@ export function paintTarget(tool: ToolId, p: Vec): { node: SceneNode; which: 'pi
     }
     ui.set({ maskEditId: null });
   }
-  let node: ImageNode | null = selectedImage();
+  let node: ImageNode | null = pickedImage();
   if (!node && !CREATES_LAYER.includes(tool)) {
     node = imageAt(p);
     if (node) editor.select([node.id]);

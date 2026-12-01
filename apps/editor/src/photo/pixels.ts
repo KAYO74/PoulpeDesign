@@ -171,10 +171,26 @@ export function commitBitmap(
 }
 
 /** Le calque image sélectionné (seul objet sélectionné), s'il est modifiable. */
-export function selectedImage(): ImageNode | null {
+export function pickedImage(): ImageNode | null {
   if (editor.selection.length !== 1) return null;
   const n = findNode(editor.doc, editor.selection[0])?.node;
   return n?.type === 'image' && !n.locked && n.visible ? n : null;
+}
+
+/**
+ * Le calque image sur lequel agissent filtres, réglages et commandes : celui qui est sélectionné ;
+ * et si rien n'est sélectionné (une photo qui vient de s'ouvrir), l'unique calque image du document.
+ * La peinture, elle, n'utilise que `pickedImage` (sans sélection, elle crée son propre calque).
+ */
+export function selectedImage(): ImageNode | null {
+  if (editor.selection.length > 0) return pickedImage();
+  let only: ImageNode | null = null;
+  for (const { node } of walkDocument(editor.doc)) {
+    if (node.type !== 'image') continue;
+    if (only) return null;
+    only = node;
+  }
+  return only && !only.locked && only.visible ? only : null;
 }
 
 /** Le calque image visible le plus haut sous un point du document. */
