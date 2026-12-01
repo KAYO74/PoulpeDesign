@@ -37,3 +37,18 @@ test('la préférence change les curseurs tout de suite', async ({ page }) => {
   await page.getByRole('checkbox', { name: /Curseurs simples/ }).check();
   await expect.poll(() => cursor(page, 'select')).toBe('default');
 });
+
+test('curseurs simples : une petite icône d’outil suit le pointeur', async ({ page }) => {
+  await open(page, { simpleCursors: true });
+  const shot = async (tool: string) => {
+    await page.evaluate((t) => (window as any).poulpe.ui.set({ tool: t }), tool);
+    const box = (await page.getByTestId('canvas').boundingBox())!;
+    await page.mouse.move(box.x + 297, box.y + 247);
+    await page.mouse.move(box.x + 300, box.y + 250);
+    await page.waitForTimeout(150);
+    return page.getByTestId('canvas').screenshot();
+  };
+  const hand = await shot('hand');
+  expect((await shot('rect')).equals(hand)).toBe(false);
+  expect((await shot('pen')).equals(await shot('rect'))).toBe(false);
+});
