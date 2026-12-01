@@ -78,6 +78,8 @@ describe('poulpe-cli', () => {
     let r = io();
     expect(await run(['export', f, '--page', '5', '--out', dir], r.io)).toBe(1);
     expect(r.err.join('')).toContain("la page 5 n'existe pas");
+    // Le chemin du fichier n'apparaît qu'une fois dans le message.
+    expect(r.err.join('').split(f).length - 1).toBe(1);
     r = io();
     expect(await run(['export', bad, '--out', dir], r.io)).toBe(1);
     expect(r.err.length).toBe(1);
@@ -85,6 +87,9 @@ describe('poulpe-cli', () => {
     expect(await run(['export', f, '--format', 'gif'], r.io)).toBe(2);
     expect(await run(['export', f, '--scale', '100'], io().io)).toBe(2);
     expect(await run(['nimporte'], io().io)).toBe(2);
+    r = io();
+    expect(await run(['frob'], r.io)).toBe(2);
+    expect(r.err.join('')).toContain('Commande inconnue : frob');
     expect(await run(['--help'], io().io)).toBe(0);
   });
 });

@@ -95,13 +95,13 @@ interface ExportOptions {
 export async function exportFile(file: string, opts: ExportOptions): Promise<string[]> {
   const doc = await loadDocument(file);
   const pages = pagesOf(doc);
-  if (!pages.length) throw new Error(`${file} : aucune page à exporter.`);
+  if (!pages.length) throw new Error('aucune page à exporter.');
   let chosen: { page: Artboard; index: number }[];
   if (opts.page === 'all') chosen = pages.map((page, index) => ({ page, index }));
   else {
     const n = Number(opts.page);
     if (!Number.isInteger(n) || n < 1 || n > pages.length)
-      throw new Error(`${file} : la page ${opts.page} n'existe pas (1 à ${pages.length}).`);
+      throw new Error(`la page ${opts.page} n'existe pas (1 à ${pages.length}).`);
     chosen = [{ page: pages[n - 1], index: n - 1 }];
   }
   const dir = opts.out ?? file.replace(/[^/\\]*$/, '') ?? '.';
@@ -165,6 +165,10 @@ export async function run(argv: string[], io: Io = defaultIo): Promise<number> {
   }
   if (!(scale >= 0.1 && scale <= 16)) {
     io.error(`Échelle invalide : ${v.scale} (de 0.1 à 16).`);
+    return 2;
+  }
+  if (!['info', 'export', 'batch'].includes(command)) {
+    io.error(`Commande inconnue : ${command}\n\n${USAGE}`);
     return 2;
   }
   if (!inputs.length) {
