@@ -19,6 +19,7 @@ import { enTips, frTips, type MessageKeyTips } from './i18n-tips';
 import { enAnim, frAnim, type MessageKeyAnim } from './i18n-anim';
 import { enFusion, frFusion, type MessageKeyFusion } from './i18n-fusion';
 import { enHeic, frHeic, type MessageKeyHeic } from './i18n-heic';
+import { enArtFilters, frArtFilters, type MessageKeyArtFilters } from './i18n-artfilters';
 import { enDenoise, frDenoise, type MessageKeyDenoise } from './i18n-denoise';
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
 import { enDepthBlur, frDepthBlur, type MessageKeyDepthBlur } from './i18n-depthblur';
@@ -1024,6 +1025,7 @@ export type MessageKey =
   | MessageKeyHeic
   | MessageKeyDevelop
   | MessageKeyContentScale
+  | MessageKeyArtFilters
   | MessageKeyDenoise
   | MessageKeyObjectSelect
   | MessageKeyDepthBlur
@@ -1065,6 +1067,7 @@ const en: Record<
     | MessageKeyHeic
     | MessageKeyDevelop
     | MessageKeyContentScale
+    | MessageKeyArtFilters
     | MessageKeyDenoise
     | MessageKeyObjectSelect
     | MessageKeyAiUpscale
@@ -2040,6 +2043,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frHeic,
     ...frDevelop,
     ...frContentScale,
+    ...frArtFilters,
     ...frDenoise,
     ...frObjectSelect,
     ...frAiUpscale,
@@ -2086,6 +2090,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enHeic,
     ...enDevelop,
     ...enContentScale,
+    ...enArtFilters,
     ...enDenoise,
     ...enObjectSelect,
     ...enAiUpscale,

@@ -131,6 +131,7 @@ export type Dialog =
   | 'fusion'
   | 'panorama'
   | 'filter'
+  | 'filterGallery'
   | 'liveFilter'
   | 'raw'
   | 'photoExport'

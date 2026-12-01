@@ -1,4 +1,12 @@
-import { COLOR_ADJUSTMENTS, FORMAT_PRESETS, LIVE_FILTERS, LUT_PRESETS, type LutPreset } from '@poulpe/core';
+import {
+  ART_FILTERS,
+  COLOR_ADJUSTMENTS,
+  FORMAT_PRESETS,
+  LIVE_FILTERS,
+  LUT_PRESETS,
+  isArtFilter,
+  type LutPreset,
+} from '@poulpe/core';
 import { addArtboard } from '../actions';
 import { allCommands } from '../commands';
 import { exportDocument, isDesktop } from '../io';
@@ -7,6 +15,9 @@ import { editor, setSettings, ui } from '../store';
 import { STUDIO_TABS, isTabShown, tabsKind, toggleTab } from '../panels/studioTabs';
 import { pixelStore } from '../tools/pixel/store';
 import { activeWorkspace, applyWorkspace, workspaces } from '../workspaces';
+
+/** Filtres dynamiques de base (les artistiques ont leur sous-menu et la galerie). */
+const BASIC_FILTERS = LIVE_FILTERS.filter((k) => !isArtFilter({ kind: k }));
 
 /*
  * Contenu des menus (Fichier, Édition, Calque…), décrit une seule fois : la barre de menus de
@@ -275,10 +286,11 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
       items: [
         ...COLOR_ADJUSTMENTS.map((k) => cmd(`adjust.${k}`)),
         sep,
-        sub(
-          t('menu.liveFilters'),
-          LIVE_FILTERS.map((k) => cmd(`adjust.${k}`)),
-        ),
+        sub(t('menu.liveFilters'), [
+          ...BASIC_FILTERS.map((k) => cmd(`adjust.${k}`)),
+          sep,
+          ...ART_FILTERS.map((k) => cmd(`adjust.${k}`)),
+        ]),
         sub(t('menu.lut'), [
           ...(Object.keys(LUT_PRESETS) as LutPreset[]).map((k) => cmd(`lut.${k}`)),
           sep,
@@ -292,7 +304,13 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
       id: 'filters',
       label: t('menu.filters'),
       items: [
-        ...LIVE_FILTERS.map((k) => cmd(`filter.${k}`)),
+        cmd('edit.filterGallery'),
+        sep,
+        ...BASIC_FILTERS.map((k) => cmd(`filter.${k}`)),
+        sub(
+          t('menu.artFilters'),
+          ART_FILTERS.map((k) => cmd(`filter.${k}`)),
+        ),
         sep,
         sub(
           t('menu.adjust'),
@@ -300,7 +318,9 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         ),
         sep,
         sub(t('menu.layerLiveFilters'), [
-          ...LIVE_FILTERS.map((k) => cmd(`livefilter.${k}`)),
+          ...BASIC_FILTERS.map((k) => cmd(`livefilter.${k}`)),
+          sep,
+          ...ART_FILTERS.map((k) => cmd(`livefilter.${k}`)),
           sep,
           ...COLOR_ADJUSTMENTS.map((k) => cmd(`livefilter.${k}`)),
         ]),
