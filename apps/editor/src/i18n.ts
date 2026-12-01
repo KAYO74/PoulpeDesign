@@ -19,6 +19,7 @@ import { enTips, frTips, type MessageKeyTips } from './i18n-tips';
 import { enAnim, frAnim, type MessageKeyAnim } from './i18n-anim';
 import { enFusion, frFusion, type MessageKeyFusion } from './i18n-fusion';
 import { enHeic, frHeic, type MessageKeyHeic } from './i18n-heic';
+import { enArtFilters, frArtFilters, type MessageKeyArtFilters } from './i18n-artfilters';
 import { enDenoise, frDenoise, type MessageKeyDenoise } from './i18n-denoise';
 import { enEnvelope, frEnvelope, type MessageKeyEnvelope } from './i18n-envelope';
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
@@ -709,6 +710,8 @@ const fr = {
     'Glisser un point pour le déplacer, cliquer pour en ajouter, double-clic pour en retirer.',
   'tool.marqueeRect': 'Sélection rectangulaire',
   'tool.marqueeEllipse': 'Sélection elliptique',
+  'tool.marqueeRow': 'Sélection d’une ligne',
+  'tool.marqueeCol': 'Sélection d’une colonne',
   'tool.lasso': 'Lasso',
   'tool.magicWand': 'Baguette magique',
   'tool.brush': 'Pinceau',
@@ -1027,6 +1030,7 @@ export type MessageKey =
   | MessageKeyHeic
   | MessageKeyDevelop
   | MessageKeyContentScale
+  | MessageKeyArtFilters
   | MessageKeyDenoise
   | MessageKeyEnvelope
   | MessageKeyObjectSelect
@@ -1071,6 +1075,7 @@ const en: Record<
     | MessageKeyHeic
     | MessageKeyDevelop
     | MessageKeyContentScale
+    | MessageKeyArtFilters
     | MessageKeyDenoise
     | MessageKeyEnvelope
     | MessageKeyObjectSelect
@@ -1737,6 +1742,8 @@ const en: Record<
   'param.curvesHint': 'Drag a point to move it, click to add one, double-click to remove it.',
   'tool.marqueeRect': 'Rectangular marquee',
   'tool.marqueeEllipse': 'Elliptical marquee',
+  'tool.marqueeRow': 'Single row marquee',
+  'tool.marqueeCol': 'Single column marquee',
   'tool.lasso': 'Lasso',
   'tool.magicWand': 'Magic wand',
   'tool.brush': 'Brush',
@@ -2049,6 +2056,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frHeic,
     ...frDevelop,
     ...frContentScale,
+    ...frArtFilters,
     ...frDenoise,
     ...frEnvelope,
     ...frObjectSelect,
@@ -2098,6 +2106,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enHeic,
     ...enDevelop,
     ...enContentScale,
+    ...enArtFilters,
     ...enDenoise,
     ...enEnvelope,
     ...enObjectSelect,

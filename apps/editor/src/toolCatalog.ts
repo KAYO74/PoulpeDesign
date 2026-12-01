@@ -33,7 +33,7 @@ export const DRAW_GROUPS: ToolId[][] = [
 
 export const PHOTO_GROUPS: ToolId[][] = [
   ['select', 'crop', 'straighten', 'perspective'],
-  ['marqueeRect', 'marqueeEllipse', 'lasso', 'magicWand', 'quickSelect'],
+  ['marqueeRect', 'marqueeEllipse', 'marqueeRow', 'lasso', 'magicWand', 'quickSelect'],
   [
     'brush',
     'colorReplace',
@@ -77,6 +77,7 @@ export const TOOL_FAMILIES: ToolId[][] = [
   ['frameText', 'text', 'table'],
   ['pictureFrameRect', 'pictureFrameEllipse'],
   ['eyedropper', 'stylePicker', 'colorSampler', 'ruler'],
+  ['marqueeRow', 'marqueeCol'],
   ['crop', 'straighten'],
   ['eraser', 'backgroundEraser', 'floodEraser'],
   ['dodge', 'burn', 'sponge'],
@@ -126,6 +127,8 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
       'artboard',
       'marqueeRect',
       'marqueeEllipse',
+      'marqueeRow',
+      'marqueeCol',
       'lasso',
       'magicWand',
       'quickSelect',

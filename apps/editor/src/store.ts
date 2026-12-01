@@ -40,6 +40,8 @@ export type ToolId =
   // Persona Photo
   | 'marqueeRect'
   | 'marqueeEllipse'
+  | 'marqueeRow'
+  | 'marqueeCol'
   | 'lasso'
   | 'magicWand'
   | 'brush'
@@ -133,6 +135,7 @@ export type Dialog =
   | 'fusion'
   | 'panorama'
   | 'filter'
+  | 'filterGallery'
   | 'envelope'
   | 'repeat'
   | 'liveFilter'

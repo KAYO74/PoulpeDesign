@@ -53,6 +53,7 @@ import * as LK from './photo/linkedImages';
 import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
+import { canOpenGallery, openFilterGallery } from './photo/filterGallery';
 import { canEnvelopeSel, canRepeatSel, openEnvelope, openRepeat } from './envelopeActions';
 import { canContentScale, openContentScale } from './photo/contentScale';
 import { exportSlices, sliceFileCount, slicesFromArtboards, slicesFromSelection } from './slices';
@@ -257,6 +258,11 @@ export const COMMANDS = {
     label: 'edit.aiUpscale',
     run: () => openAiUpscale(),
     enabled: canAiUpscale,
+  },
+  'edit.filterGallery': {
+    label: 'edit.filterGallery',
+    run: () => openFilterGallery(),
+    enabled: canOpenGallery,
   },
   'edit.depthBlur': {
     label: 'edit.depthBlur',
@@ -794,7 +800,7 @@ export const LAYOUT_TOOL_KEYS: Record<string, ToolId[]> = {
 export const PHOTO_TOOL_KEYS: Record<string, ToolId[]> = {
   v: ['select'],
   c: ['crop', 'straighten'],
-  m: ['marqueeRect', 'marqueeEllipse'],
+  m: ['marqueeRect', 'marqueeEllipse', 'marqueeRow', 'marqueeCol'],
   l: ['lasso'],
   w: ['quickSelect', 'magicWand', 'objectSelect'],
   b: ['brush'],

@@ -34,7 +34,7 @@ export const PRESET_KEYS: Record<
     },
     photo: {
       v: ['select'],
-      m: ['marqueeRect', 'marqueeEllipse'],
+      m: ['marqueeRect', 'marqueeEllipse', 'marqueeRow', 'marqueeCol'],
       l: ['lasso'],
       w: ['quickSelect', 'magicWand', 'objectSelect'],
       c: ['crop', 'straighten'],
@@ -88,7 +88,7 @@ export const PRESET_KEYS: Record<
     },
     photo: {
       v: ['select'],
-      m: ['marqueeRect', 'marqueeEllipse'],
+      m: ['marqueeRect', 'marqueeEllipse', 'marqueeRow', 'marqueeCol'],
       l: ['lasso'],
       w: ['quickSelect', 'magicWand', 'objectSelect'],
       c: ['crop', 'straighten'],

@@ -300,6 +300,35 @@ export function selectShape(
   combine(shape, mode);
 }
 
+/**
+ * Rangée ou colonne de pixels de la sélection sous le point `p` (une seule ligne de pixels de la
+ * résolution de la sélection, sur toute la largeur ou la hauteur du cadre), en coordonnées du document.
+ */
+export function linePixels(kind: 'row' | 'col', p: Vec): Box | null {
+  const f = frame();
+  if (!f) return null;
+  const { box, scale } = f;
+  const t = kind === 'row' ? p.y - box.y : p.x - box.x;
+  const max = (kind === 'row' ? box.height : box.width) * scale;
+  const i = Math.floor(t * scale);
+  if (i < 0 || i >= max) return null;
+  const at = (kind === 'row' ? box.y : box.x) + i / scale;
+  return kind === 'row'
+    ? { x: box.x, y: at, width: box.width, height: 1 / scale }
+    : { x: at, y: box.y, width: 1 / scale, height: box.height };
+}
+
+/** Sélectionne la rangée ou la colonne de pixels sous `p` (Maj ajoute, Alt retire). */
+export function selectLine(kind: 'row' | 'col', p: Vec, mode: SelectionMode): void {
+  const r = linePixels(kind, p);
+  const shape = r ? blank() : null;
+  if (!r || !shape) return;
+  const ctx = docCtx(shape);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(r.x, r.y, r.width, r.height);
+  combine(shape, mode);
+}
+
 /** Baguette magique : pixels semblables, d'après l'image visible du plan de travail. */
 export function selectSimilar(p: Vec, images: ImageCache, mode: SelectionMode): void {
   const shape = blank();

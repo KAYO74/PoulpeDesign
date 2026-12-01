@@ -5,6 +5,8 @@ import { isBrushTool, type ToolId } from '../store';
 const SELECT_TOOLS: ToolId[] = [
   'marqueeRect',
   'marqueeEllipse',
+  'marqueeRow',
+  'marqueeCol',
   'lasso',
   'polyLasso',
   'magicWand',

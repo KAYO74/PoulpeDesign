@@ -8,7 +8,7 @@ import { GeometryTools } from './geometryTools';
 import { fillAt, runInpaint } from './photoFill';
 import { drawPhotoOverlay } from './photoOverlay';
 import { images } from './pixels';
-import { QuickSelect, selectShape, selectSimilar } from './selection';
+import { QuickSelect, selectLine, selectShape, selectSimilar } from './selection';
 import { selectObjectAt } from '../smart/objectSelect';
 import { isPhotoTool } from './toolKinds';
 
@@ -138,6 +138,11 @@ export class PhotoTools {
       };
       return true;
     }
+    if (tool === 'marqueeRow' || tool === 'marqueeCol') {
+      selectLine(tool === 'marqueeRow' ? 'row' : 'col', p, this.mode(e));
+      this.c.requestDraw();
+      return true;
+    }
     if (tool === 'lasso' && brushOptions.get().lassoMode !== 'polygonal') {
       this.lasso = { points: [p], mode: this.mode(e) };
       this.updateTimer();
@@ -194,7 +199,7 @@ export class PhotoTools {
     const active = isPhotoTool(tool) && ui.get().persona === 'photo';
     if (active || this.pointer) {
       this.pointer = active ? s : null;
-      if (isBrushTool(tool)) this.c.requestDraw();
+      if (isBrushTool(tool) || tool === 'marqueeRow' || tool === 'marqueeCol') this.c.requestDraw();
     }
     if (this.marquee) {
       const m = this.marquee;

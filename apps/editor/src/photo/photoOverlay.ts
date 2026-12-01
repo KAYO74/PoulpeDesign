@@ -5,7 +5,7 @@ import { photoHooks } from './photoHooks';
 import type { PhotoTools } from './photoTools';
 import { freezeMask } from './liquifyFreeze';
 import { selectedImage } from './pixels';
-import { selectionOutline } from './selection';
+import { linePixels, selectionOutline } from './selection';
 
 /*
  * Aides de la Persona Photo dessinées par-dessus le canevas : aperçu de la gomme magique, fourmis
@@ -72,6 +72,27 @@ export function drawPhotoOverlay(tools: PhotoTools, ctx: CanvasRenderingContext2
     ctx.stroke();
     ctx.restore();
   };
+  // Rangée ou colonne : la ligne de pixels qui serait choisie suit le pointeur.
+  const lineTool = ui.get().tool;
+  if ((lineTool === 'marqueeRow' || lineTool === 'marqueeCol') && tools.pointer && !tools.c.gesture) {
+    const kind = lineTool === 'marqueeRow' ? 'row' : 'col';
+    const r = linePixels(kind, tools.c.toWorld(tools.pointer.x, tools.pointer.y));
+    if (r) {
+      const a = toScreen({ x: r.x, y: r.y }),
+        b = toScreen({ x: r.x + r.width, y: r.y + r.height });
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 95, 134, 0.35)';
+      // Une ligne de pixels très fine reste visible : au moins 1 pixel d'écran.
+      const w = Math.max(1, b.x - a.x),
+        h = Math.max(1, b.y - a.y);
+      ctx.fillRect(a.x, a.y, w, h);
+      dashed(() => {
+        ctx.beginPath();
+        ctx.rect(Math.round(a.x) + 0.5, Math.round(a.y) + 0.5, w, h);
+      });
+      ctx.restore();
+    }
+  }
   if (tools.marquee) {
     const a = toScreen(tools.marquee.start),
       b = toScreen(tools.marquee.current);

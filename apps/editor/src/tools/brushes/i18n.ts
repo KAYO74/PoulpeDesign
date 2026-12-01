@@ -23,6 +23,10 @@ export const fr: Record<string, string> = {
     '**Glisser** pour sélectionner, **+Maj** pour un carré, **+Alt** pendant le tracé pour partir du centre. **Maj** au départ ajoute, **Alt** retire.',
   'tip.marqueeEllipse.how':
     '**Glisser** pour sélectionner, **+Maj** pour un cercle, **+Alt** pendant le tracé pour partir du centre. **Maj** au départ ajoute, **Alt** retire.',
+  'tip.marqueeRow.how':
+    '**Cliquer** pour sélectionner la ligne de pixels sous le pointeur. **Maj** ajoute, **Alt** retire.',
+  'tip.marqueeCol.how':
+    '**Cliquer** pour sélectionner la colonne de pixels sous le pointeur. **Maj** ajoute, **Alt** retire.',
   'tip.lasso.desc': 'Sélectionnez une zone à main levée, en polygone ou en suivant les bords (magnétique).',
   'tip.lasso.how':
     'Main levée : **Glisser** autour de la zone. Polygonal : **Cliquer** pour chaque sommet. Magnétique : **Cliquer**, puis suivre le bord. **Double-clic** ou **Entrée** ferme, **Retour arrière** retire un point. **L** : outil.',
@@ -35,6 +39,8 @@ export const fr: Record<string, string> = {
     "glisser pour sélectionner (Alt pendant le tracé : depuis le centre). Maj ajoute, Alt retire, Maj + Alt garde l'intersection.",
   'hint.marqueeEllipse':
     "glisser pour sélectionner (Alt pendant le tracé : depuis le centre). Maj ajoute, Alt retire, Maj + Alt garde l'intersection.",
+  'hint.marqueeRow': 'clic pour sélectionner une ligne de pixels. Maj ajoute, Alt retire.',
+  'hint.marqueeCol': 'clic pour sélectionner une colonne de pixels. Maj ajoute, Alt retire.',
   'hint.lasso':
     'main levée, polygonal ou magnétique (dans la barre). Maj ajoute, Alt retire ; double-clic ou Entrée pour fermer.',
   'hint.magicWand': 'clic pour sélectionner les pixels de couleur proche ; glisser règle la tolérance.',
@@ -115,6 +121,10 @@ export const en: Record<string, string> = {
     '**Drag** to select, **+Shift** for a square, **+Alt** while dragging to draw from the center. **Shift** at the start adds, **Alt** subtracts.',
   'tip.marqueeEllipse.how':
     '**Drag** to select, **+Shift** for a circle, **+Alt** while dragging to draw from the center. **Shift** at the start adds, **Alt** subtracts.',
+  'tip.marqueeRow.how':
+    '**Click** to select the row of pixels under the pointer. **Shift** adds, **Alt** subtracts.',
+  'tip.marqueeCol.how':
+    '**Click** to select the column of pixels under the pointer. **Shift** adds, **Alt** subtracts.',
   'tip.lasso.desc': 'Select an area freehand, as a polygon or by following edges (magnetic).',
   'tip.lasso.how':
     'Freehand: **Drag** around the area. Polygonal: **Click** each corner. Magnetic: **Click**, then follow the edge. **Double-click** or **Enter** closes, **Backspace** removes a point. **L**: tool.',
@@ -126,6 +136,8 @@ export const en: Record<string, string> = {
     'drag to select (Alt while dragging: from the center). Shift adds, Alt subtracts, Shift + Alt intersects.',
   'hint.marqueeEllipse':
     'drag to select (Alt while dragging: from the center). Shift adds, Alt subtracts, Shift + Alt intersects.',
+  'hint.marqueeRow': 'click to select a row of pixels. Shift adds, Alt subtracts.',
+  'hint.marqueeCol': 'click to select a column of pixels. Shift adds, Alt subtracts.',
   'hint.lasso':
     'freehand, polygonal or magnetic (in the bar). Shift adds, Alt subtracts; double-click or Enter closes.',
   'hint.magicWand': 'click to select pixels of a similar color; drag to set the tolerance.',
