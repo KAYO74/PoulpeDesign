@@ -53,6 +53,7 @@ import * as LK from './photo/linkedImages';
 import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
+import { openColorVariables } from './colorVarActions';
 import { canContentScale, openContentScale } from './photo/contentScale';
 import { exportSlices, sliceFileCount, slicesFromArtboards, slicesFromSelection } from './slices';
 import { takeSnapshot } from './snapshots';
@@ -257,6 +258,7 @@ export const COMMANDS = {
     run: () => openAiUpscale(),
     enabled: canAiUpscale,
   },
+  'edit.colorVariables': { label: 'edit.colorVariables', run: openColorVariables },
   'edit.depthBlur': {
     label: 'edit.depthBlur',
     run: () => openDepthBlur(),

@@ -6,6 +6,8 @@
  * Un objet est une boîte (x, y, width, height) tournée de `rotation` degrés autour de son centre.
  */
 
+import type { ColorVariables } from './variables';
+
 /** Couleur CSS hexadécimale : `#rrggbb` ou `#rrggbbaa`. */
 export type Color = string;
 
@@ -17,7 +19,8 @@ export interface GradientStop {
 
 export type Paint =
   | { type: 'none' }
-  | { type: 'solid'; color: Color }
+  /** `variable` : id d'une variable de couleur (voir `variables.ts`) dont la valeur donne `color`. */
+  | { type: 'solid'; color: Color; variable?: string }
   /**
    * `angle` en degrés : 0 = de gauche à droite, 90 = de haut en bas. Début (`x1`, `y1`) et fin
    * (`x2`, `y2`) exacts en fractions de la boîte (outil Remplissage) : s'ils sont là, ils priment
@@ -768,6 +771,8 @@ export interface PoulpeDocument {
   artboards: Artboard[];
   /** Nuancier du document. */
   swatches: Color[];
+  /** Variables de couleur et leurs modes (clair, sombre…). */
+  colorVars?: ColorVariables;
   /** Repères tirés depuis les règles, en coordonnées du document. */
   guides?: { x: number[]; y: number[] };
   assets: Record<string, Asset>;
