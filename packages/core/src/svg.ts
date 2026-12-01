@@ -249,7 +249,29 @@ function effectsFilter(node: SceneNode, defs: Defs): string | null {
         dy = e.type === 'innerShadow' ? e.y : 0;
       body += `<feComponentTransfer in="SourceAlpha" result="${r}i"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feGaussianBlur in="${r}i" stdDeviation="${sd(e.blur)}"/><feOffset dx="${n(dx)}" dy="${n(dy)}" result="${r}o"/>${flood(e.color)}<feComposite in2="${r}o" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="${r}"/>`;
       merge.push(r);
+    } else if (e.type === 'colorOverlay') {
+      body += `${flood(e.color)}<feComposite in2="SourceAlpha" operator="in" result="${r}"/>`;
+      merge.push(r);
+    } else if (e.type === 'outline') {
+      // Anneau entre deux versions de la forme, élargie ou rétrécie.
+      const w = Math.max(0, e.width);
+      const out = e.position === 'center' ? w / 2 : w;
+      const grow = e.position === 'inside' ? 'SourceAlpha' : `${r}d`;
+      const shrink = e.position === 'outside' ? 'SourceAlpha' : `${r}e`;
+      if (e.position !== 'inside')
+        body += `<feMorphology in="SourceAlpha" operator="dilate" radius="${n(out)}" result="${r}d"/>`;
+      if (e.position !== 'outside')
+        body += `<feMorphology in="SourceAlpha" operator="erode" radius="${n(out)}" result="${r}e"/>`;
+      body += `<feComposite in="${grow}" in2="${shrink}" operator="out" result="${r}ring"/>${flood(e.color)}<feComposite in2="${r}ring" operator="in" result="${r}"/>`;
+      merge.push(r);
+    } else if (e.type === 'satin') {
+      const a = (e.angle * Math.PI) / 180;
+      const dx = Math.cos(a) * e.distance,
+        dy = -Math.sin(a) * e.distance;
+      body += `<feOffset in="SourceAlpha" dx="${n(dx)}" dy="${n(dy)}" result="${r}a"/><feOffset in="SourceAlpha" dx="${n(-dx)}" dy="${n(-dy)}" result="${r}b"/><feComposite in="${r}a" in2="${r}b" operator="xor"/><feGaussianBlur stdDeviation="${sd(e.size)}"/><feComposite in2="SourceAlpha" operator="in" result="${r}m"/>${flood(e.color)}<feComposite in2="${r}m" operator="in" result="${r}"/>`;
+      merge.push(r);
     }
+    // La superposition de dégradé n'existe pas dans l'export SVG (les filtres SVG n'ont pas de dégradé).
   }
   defs.add(
     `<filter id="${id}" filterUnits="userSpaceOnUse" x="${n(b.x - m)}" y="${n(b.y - m)}" width="${n(b.width + 2 * m)}" height="${n(b.height + 2 * m)}" color-interpolation-filters="sRGB">${body}<feMerge>${merge.map((r) => `<feMergeNode in="${r}"/>`).join('')}</feMerge></filter>`,

@@ -19,8 +19,10 @@ import { enTips, frTips, type MessageKeyTips } from './i18n-tips';
 import { enAnim, frAnim, type MessageKeyAnim } from './i18n-anim';
 import { enFusion, frFusion, type MessageKeyFusion } from './i18n-fusion';
 import { enHeic, frHeic, type MessageKeyHeic } from './i18n-heic';
+import { enColorVars, frColorVars, type MessageKeyColorVars } from './i18n-colorvars';
 import { enArtFilters, frArtFilters, type MessageKeyArtFilters } from './i18n-artfilters';
 import { enDenoise, frDenoise, type MessageKeyDenoise } from './i18n-denoise';
+import { enLayerStyles, frLayerStyles, type MessageKeyLayerStyles } from './i18n-layerstyles';
 import { enEnvelope, frEnvelope, type MessageKeyEnvelope } from './i18n-envelope';
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
 import { enSelBar, frSelBar, type MessageKeySelBar } from './i18n-selbar';
@@ -1030,8 +1032,10 @@ export type MessageKey =
   | MessageKeyHeic
   | MessageKeyDevelop
   | MessageKeyContentScale
+  | MessageKeyColorVars
   | MessageKeyArtFilters
   | MessageKeyDenoise
+  | MessageKeyLayerStyles
   | MessageKeyEnvelope
   | MessageKeyObjectSelect
   | MessageKeyDepthBlur
@@ -1075,8 +1079,10 @@ const en: Record<
     | MessageKeyHeic
     | MessageKeyDevelop
     | MessageKeyContentScale
+    | MessageKeyColorVars
     | MessageKeyArtFilters
     | MessageKeyDenoise
+    | MessageKeyLayerStyles
     | MessageKeyEnvelope
     | MessageKeyObjectSelect
     | MessageKeyAiUpscale
@@ -2056,8 +2062,10 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frHeic,
     ...frDevelop,
     ...frContentScale,
+    ...frColorVars,
     ...frArtFilters,
     ...frDenoise,
+    ...frLayerStyles,
     ...frEnvelope,
     ...frObjectSelect,
     ...frAiUpscale,
@@ -2106,8 +2114,10 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enHeic,
     ...enDevelop,
     ...enContentScale,
+    ...enColorVars,
     ...enArtFilters,
     ...enDenoise,
+    ...enLayerStyles,
     ...enEnvelope,
     ...enObjectSelect,
     ...enAiUpscale,

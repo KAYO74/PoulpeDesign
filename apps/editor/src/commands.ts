@@ -47,12 +47,14 @@ import { canCutout, removeBackground, selectSubject } from './smart/cutout';
 import { canVectorize } from './smart/vectorize';
 import { canFuse } from './smart/fusion';
 import { canPanorama } from './smart/panorama';
+import { fieldOwnsKey } from './focusGuards';
 import { addLutPreset, loadLutFile } from './photo/retouchActions';
 import { addLiveFilter, canLiveFilter } from './photo/liveFilters';
 import * as LK from './photo/linkedImages';
 import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
+import { openColorVariables } from './colorVarActions';
 import { canOpenGallery, openFilterGallery } from './photo/filterGallery';
 import { canEnvelopeSel, canRepeatSel, openEnvelope, openRepeat } from './envelopeActions';
 import { canContentScale, openContentScale } from './photo/contentScale';
@@ -259,6 +261,7 @@ export const COMMANDS = {
     run: () => openAiUpscale(),
     enabled: canAiUpscale,
   },
+  'edit.colorVariables': { label: 'edit.colorVariables', run: openColorVariables },
   'edit.filterGallery': {
     label: 'edit.filterGallery',
     run: () => openFilterGallery(),
@@ -960,7 +963,7 @@ export function matches(e: KeyboardEvent, shortcut: string): boolean {
 /** Gestion globale du clavier. */
 export function handleKeyDown(e: KeyboardEvent): void {
   const target = e.target as HTMLElement;
-  if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (fieldOwnsKey(e, target)) return;
   if (ui.get().dialog || ui.get().updateOpen) return;
   // La Bibliothèque photo a ses propres touches ; seul son raccourci d'ouverture passe.
   if (ui.get().photoLibrary && !matches(e, commandShortcut('file.photoLibrary') ?? '')) return;

@@ -19,6 +19,7 @@ All the code in the `packages/` and `apps/` folders was written for Poulpe Desig
 - **AI object selection.** The SlimSAM model (Apache-2.0, derived from Meta's Segment Anything, also Apache-2.0; quantized ONNX conversion by Xenova) is downloaded at build time, pinned to a Hugging Face commit with its checksum verified, and run by ONNX Runtime on the computer.
 - **AI upscale.** The Real-ESRGAN `realesr-general-x4v3` model (BSD-3-Clause; ONNX conversion of the official weights) is downloaded at build time, pinned to a Hugging Face commit with its checksum verified, and run by ONNX Runtime on the computer.
 - **Lens blur (depth).** The Depth Anything V2 _Small_ model (Apache-2.0; the larger variants are non-commercial and are not used; community ONNX int8 conversion) is downloaded at build time, pinned to a Hugging Face commit with its checksum verified, and run by ONNX Runtime on the computer.
+- **Command line.** `packages/cli` (developer tool, not shipped in the app) draws PNG files from the SVG export with [resvg-js](https://github.com/yisibl/resvg-js) (MPL-2.0, binding of the resvg library) and runs through [tsx](https://github.com/privatenumber/tsx) (MIT).
 - **Extensions.** They run in QuickJS (MIT).
 - **LUT looks.** The six looks are computed by Poulpe Design; `.cube` files are a public format.
 

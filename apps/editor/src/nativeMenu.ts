@@ -8,6 +8,7 @@ import {
   subscribeCommands,
 } from './commands';
 import { menuSpec, type MenuNode } from './components/menuSpec';
+import { isTextEntry } from './focusGuards';
 import { subscribeLang, t } from './i18n';
 import { subscribeShortcuts } from './shortcuts';
 import { editor, ui } from './store';
@@ -55,8 +56,7 @@ const TEXT_EDIT: Record<string, string> = {
 };
 
 function editingField(): boolean {
-  const el = document.activeElement as HTMLElement | null;
-  return !!el?.closest('input, textarea, select, [contenteditable="true"]');
+  return isTextEntry(document.activeElement);
 }
 
 /** Comme au clavier : une commande de la Persona active avec le même raccourci passe d'abord. */

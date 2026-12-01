@@ -13,10 +13,12 @@ import {
   outOfGamut,
   rgbaToCss,
   sampleStops,
+  variableColor,
   type GradientStop,
   type Paint,
 } from '@poulpe/core';
 import { addSwatch, removeSwatch, setPaint, withCmyk } from '../actions';
+import { bindToVariable, createVariable, openColorVariables, switchMode } from '../colorVarActions';
 import { pickPatternImage } from '../vectorActions';
 import { NumberField, Select, paintPreview } from '../components/fields';
 import { Icon } from '../components/Icon';
@@ -464,6 +466,50 @@ export function ColorPanel() {
           </button>
         )}
       </div>
+      {!photo && (
+        <>
+          <div className="cvars-title">
+            <h4 className="sub">{t('colorvar.section')}</h4>
+            {(doc.colorVars?.modes.length ?? 0) > 1 && (
+              <Select
+                label={t('colorvar.mode')}
+                value={doc.colorVars!.active}
+                testId="color-mode"
+                options={doc.colorVars!.modes.map((m) => ({ value: m.id, label: m.name }))}
+                onChange={switchMode}
+              />
+            )}
+            <button className="btn small" data-testid="color-vars-manage" onClick={openColorVariables}>
+              {t('colorvar.manage')}
+            </button>
+          </div>
+          <div className="swatches" data-testid="color-vars">
+            {(doc.colorVars?.items ?? []).map((v) => (
+              <button
+                key={v.id}
+                className={`swatch${paint.type === 'solid' && paint.variable === v.id ? ' on' : ''}`}
+                style={{ background: rgbaToCss(variableColor(doc.colorVars, v.id) ?? '#000000') }}
+                title={t('colorvar.bind', { name: v.name })}
+                aria-label={t('colorvar.bind', { name: v.name })}
+                data-testid={`color-var-${v.id}`}
+                disabled={!hasSelection}
+                onClick={() => bindToVariable(target, v.id)}
+              />
+            ))}
+            {editColor && (
+              <button
+                className="swatch add"
+                title={t('colorvar.new')}
+                aria-label={t('colorvar.new')}
+                data-testid="color-var-new"
+                onClick={() => bindToVariable(target, createVariable(editColor))}
+              >
+                <Icon name="plus" size={12} />
+              </button>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }
