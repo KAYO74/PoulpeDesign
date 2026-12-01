@@ -47,6 +47,7 @@ import { canCutout, removeBackground, selectSubject } from './smart/cutout';
 import { canVectorize } from './smart/vectorize';
 import { canFuse } from './smart/fusion';
 import { canPanorama } from './smart/panorama';
+import { fieldOwnsKey } from './focusGuards';
 import { addLutPreset, loadLutFile } from './photo/retouchActions';
 import { addLiveFilter, canLiveFilter } from './photo/liveFilters';
 import * as LK from './photo/linkedImages';
@@ -960,7 +961,7 @@ export function matches(e: KeyboardEvent, shortcut: string): boolean {
 /** Gestion globale du clavier. */
 export function handleKeyDown(e: KeyboardEvent): void {
   const target = e.target as HTMLElement;
-  if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (fieldOwnsKey(e, target)) return;
   if (ui.get().dialog || ui.get().updateOpen) return;
   // La Bibliothèque photo a ses propres touches ; seul son raccourci d'ouverture passe.
   if (ui.get().photoLibrary && !matches(e, commandShortcut('file.photoLibrary') ?? '')) return;
