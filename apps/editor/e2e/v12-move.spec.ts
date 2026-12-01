@@ -115,8 +115,8 @@ test('outil Déplacer : Ctrl part du centre, Alt + clic, Alt + glisser, double-c
   expect(four[2].x).toBeCloseTo(250, 0);
   expect(four[3].x).toBeCloseTo(300, 0);
 
-  // Double-clic sur une forme : outil Nœud.
-  await page.mouse.dblclick(...(await screen(page, 450, 450)));
+  // Double-clic sur une forme (loin de la barre d'actions, sous la sélection) : outil Nœud.
+  await page.mouse.dblclick(...(await screen(page, 150, 150)));
   expect(await tool(page)).toBe('direct');
   expect(await selection(page)).toEqual(['r_A']);
 
