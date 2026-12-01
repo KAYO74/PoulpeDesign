@@ -47,7 +47,7 @@ export const PHOTO_GROUPS: ToolId[][] = [
   ['magicEraser', 'heal', 'patch', 'blemish', 'redEye', 'clone'],
   ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'liquify'],
   ['text', 'frameText'],
-  ['eyedropper', 'hand', 'zoom'],
+  ['eyedropper', 'colorSampler', 'ruler', 'hand', 'zoom'],
 ];
 
 /** Outils de la Persona Mise en page, ceux d'Affinity Publisher. */
@@ -76,7 +76,7 @@ export const TOOL_FAMILIES: ToolId[][] = [
   ['knife', 'scissors'],
   ['frameText', 'text', 'table'],
   ['pictureFrameRect', 'pictureFrameEllipse'],
-  ['eyedropper', 'stylePicker'],
+  ['eyedropper', 'stylePicker', 'colorSampler', 'ruler'],
   ['marqueeRow', 'marqueeCol'],
   ['crop', 'straighten'],
   ['eraser', 'backgroundEraser', 'floodEraser'],

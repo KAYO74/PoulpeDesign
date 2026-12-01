@@ -816,7 +816,7 @@ export const PHOTO_TOOL_KEYS: Record<string, ToolId[]> = {
   s: ['smudge'],
   o: ['dodge', 'burn', 'sponge'],
   t: ['text', 'frameText'],
-  i: ['eyedropper'],
+  i: ['eyedropper', 'colorSampler', 'ruler'],
   h: ['hand'],
   z: ['zoom'],
 };

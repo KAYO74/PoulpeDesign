@@ -67,4 +67,5 @@ export * from './brushTools';
 export * from './fusion';
 export * from './panorama';
 export * from './homography';
+export * from './measure';
 export * from './variables';

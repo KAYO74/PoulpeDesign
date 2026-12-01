@@ -324,6 +324,27 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
     ],
   },
+  colorSampler: {
+    lucide: 'locate',
+    nodes: [
+      ['line', { x1: '2', x2: '5', y1: '12', y2: '12' }],
+      ['line', { x1: '19', x2: '22', y1: '12', y2: '12' }],
+      ['line', { x1: '12', x2: '12', y1: '2', y2: '5' }],
+      ['line', { x1: '12', x2: '12', y1: '19', y2: '22' }],
+      ['circle', { cx: '12', cy: '12', r: '7' }],
+      ['circle', { cx: '12', cy: '12', r: '2' }],
+    ],
+  },
+  ruler: {
+    lucide: 'ruler-dimension-line',
+    nodes: [
+      ['path', { d: 'M5 19 19 5' }],
+      ['path', { d: 'm3 17 4 4' }],
+      ['path', { d: 'm17 3 4 4' }],
+      ['path', { d: 'm9.5 14.5 1.5 1.5' }],
+      ['path', { d: 'm12.5 11.5 1.5 1.5' }],
+    ],
+  },
   eyedropper: {
     lucide: 'pipette',
     nodes: [

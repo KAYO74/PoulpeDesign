@@ -30,6 +30,8 @@ export type ToolId =
   | 'hand'
   | 'zoom'
   | 'eyedropper'
+  | 'colorSampler'
+  | 'ruler'
   | 'gradient'
   | 'transparency'
   | 'contour'
