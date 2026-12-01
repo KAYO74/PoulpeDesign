@@ -132,6 +132,8 @@ export type Dialog =
   | 'panorama'
   | 'filter'
   | 'filterGallery'
+  | 'envelope'
+  | 'repeat'
   | 'liveFilter'
   | 'raw'
   | 'photoExport'
