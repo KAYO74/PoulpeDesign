@@ -570,6 +570,11 @@ function DisplayPane() {
       </Section>
       <Section title={t('prefs.canvas')}>
         <Check label={t('view.rulers')} checked={s.rulers} onChange={(v) => setSettings({ rulers: v })} />
+        <Check
+          label={t('selbar.pref')}
+          checked={s.selectionBar}
+          onChange={(v) => setSettings({ selectionBar: v })}
+        />
         <Check label={t('view.grid')} checked={s.grid} onChange={(v) => setSettings({ grid: v })} />
         <Check
           label={t('view.snapping')}

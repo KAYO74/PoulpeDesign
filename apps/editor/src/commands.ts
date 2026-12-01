@@ -54,6 +54,7 @@ import { openContentFill } from './photo/contentFill';
 import { canAiUpscale, openAiUpscale } from './photo/aiUpscale';
 import { canDepthBlur, openDepthBlur } from './photo/depthBlur';
 import { openColorVariables } from './colorVarActions';
+import { canEnvelopeSel, canRepeatSel, openEnvelope, openRepeat } from './envelopeActions';
 import { canContentScale, openContentScale } from './photo/contentScale';
 import { exportSlices, sliceFileCount, slicesFromArtboards, slicesFromSelection } from './slices';
 import { takeSnapshot } from './snapshots';
@@ -566,6 +567,8 @@ export const COMMANDS = {
     run: () => A.distribute('v'),
     enabled: () => editor.selection.length > 2,
   },
+  'arrange.envelope': { label: 'arrange.envelope', run: openEnvelope, enabled: canEnvelopeSel },
+  'arrange.repeat': { label: 'arrange.repeat', run: openRepeat, enabled: canRepeatSel },
   'arrange.flipH': { label: 'arrange.flipH', run: () => A.flipSelection('h'), enabled: hasSel },
   'arrange.flipV': { label: 'arrange.flipV', run: () => A.flipSelection('v'), enabled: hasSel },
   'arrange.rotateLeft': { label: 'arrange.rotateLeft', run: () => A.rotateSelection(-90), enabled: hasSel },

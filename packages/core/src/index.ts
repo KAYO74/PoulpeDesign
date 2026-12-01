@@ -17,6 +17,8 @@ export * from './bezier';
 export * from './pathEdit';
 export * from './pathActions';
 export * from './vector';
+export * from './envelope';
+export * from './repeat';
 export * from './effects';
 export * from './boolean';
 export * from './blend';
