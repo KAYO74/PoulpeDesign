@@ -13,6 +13,11 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.12.1',
+    fr: ['Appli de bureau : la souris ne se décale plus à 100 % de zoom.'],
+    en: ['Desktop app: the mouse no longer drifts at 100% zoom.'],
+  },
+  {
     version: '1.12.0',
     fr: [
       'Galerie de filtres (10 filtres artistiques), déformation d’enveloppe et répétition en grille, cercle ou miroir.',
