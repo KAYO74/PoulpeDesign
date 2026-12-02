@@ -13,6 +13,23 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.12.0',
+    fr: [
+      'Galerie de filtres (10 filtres artistiques), déformation d’enveloppe et répétition en grille, cercle ou miroir.',
+      'Styles de calque : contour, superpositions de couleur et de dégradé, satin.',
+      'Variables de couleur avec modes, et ligne de commande pour exporter par lots.',
+      'Rotation de la vue, Échantillonneur de couleur et Règle, sélection d’une ligne ou colonne de pixels.',
+      'Barre d’actions rapides sous la sélection ; Ctrl+Z marche aussi quand une case est active ; curseurs plus précis.',
+    ],
+    en: [
+      'Filter gallery (10 artistic filters), envelope warp and repeat in grid, circle or mirror.',
+      'Layer styles: stroke, colour and gradient overlays, satin.',
+      'Colour variables with modes, and a command line for batch export.',
+      'View rotation, Colour sampler and Ruler, pixel row or column selection.',
+      'Quick actions bar under the selection; Ctrl+Z also works when a field is active; more accurate cursors.',
+    ],
+  },
+  {
     version: '1.11.0',
     fr: [
       'Intelligence artificielle sur votre ordinateur : sélection d’objet d’un clic, agrandir l’image, flou d’objectif par profondeur.',
