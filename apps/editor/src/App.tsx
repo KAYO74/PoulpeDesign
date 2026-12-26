@@ -46,6 +46,7 @@ export function App() {
   const { doc, dirty } = useEditor();
   const libraryW = usePanels((s) => s.libraryW);
   const photoLibrary = useUi((s) => s.photoLibrary);
+  const panelsHidden = useUi((s) => s.panelsHidden);
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
@@ -100,7 +101,7 @@ export function App() {
   const name = filePath ? baseName(filePath) : doc.name;
   return (
     <div
-      className={`app${nativeMenus ? ' native-menus' : ''} tools-${settings.toolsSide} studio-${settings.studioSide} persona-${persona}${photoLibrary ? ' plib-open' : ''}`}
+      className={`app${nativeMenus ? ' native-menus' : ''} tools-${settings.toolsSide} studio-${settings.studioSide} persona-${persona}${panelsHidden ? ' panels-hidden' : ''}${photoLibrary ? ' plib-open' : ''}`}
     >
       {!nativeMenus && (
         <header
