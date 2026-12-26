@@ -68,8 +68,8 @@ function build(l: Line, size: number): void {
   line.stroke = { paint: solid(COLOR), width: Math.max(1, size / 10) };
   // Longueur, au-dessus du trait (côté « haut » de la page), à l'endroit.
   let angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-  if (angle > 90) angle -= 180;
-  if (angle <= -90) angle += 180;
+  if (angle >= 90) angle -= 180;
+  if (angle < -90) angle += 180;
   const label = createText({
     x: 0,
     y: 0,
