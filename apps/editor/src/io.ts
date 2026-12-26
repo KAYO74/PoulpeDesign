@@ -111,7 +111,6 @@ export async function saveBytes(
       (await save({ defaultPath: fileName, filters: [{ name: info.label, extensions: [info.ext] }] }));
     if (!path) return null;
     await writeFile(path, bytes);
-    rememberRecent(path);
     return path;
   }
   const w = window as unknown as { showSaveFilePicker?: (o: unknown) => Promise<FileSystemFileHandle> };
@@ -148,9 +147,7 @@ export async function pickFile(
     const { readFile } = await import('@tauri-apps/plugin-fs');
     const path = await open({ multiple: false, filters: [{ name: accept.join(', '), extensions: accept }] });
     if (!path || Array.isArray(path)) return null;
-    const bytes = await readFile(path);
-    rememberRecent(path);
-    return { name: path, bytes };
+    return { name: path, bytes: await readFile(path) };
   }
   return new Promise((resolve) => {
     const input = document.createElement('input');
@@ -232,6 +229,7 @@ export async function openDocument(): Promise<void> {
   if (!file) return;
   makeRoomForDocument();
   await openBytes(file.name, file.bytes);
+  rememberRecent(file.name);
 }
 
 /** Ouvre un document Poulpe Design, Photoshop, PDF ou Illustrator d'après son extension. */
@@ -333,6 +331,7 @@ export async function saveDocument(saveAs = false): Promise<void> {
   // Marque enregistré le document tel qu'il était au moment de l'enregistrement.
   if (editor.doc === live) editor.markSaved();
   ui.set({ filePath: path });
+  rememberRecent(path);
   toast(t('file.saved'));
 }
 
@@ -358,6 +357,7 @@ export async function savePsdDocument(saveAs = true): Promise<void> {
   if (!path) return;
   if (editor.doc === live) editor.markSaved();
   ui.set({ filePath: path });
+  rememberRecent(path);
   toast(t(live.artboards.length > 1 ? 'psdSave.savedActive' : 'file.saved'));
 }
 
