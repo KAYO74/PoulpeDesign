@@ -45,7 +45,7 @@ export const PHOTO_GROUPS: ToolId[][] = [
     'transparency',
   ],
   ['magicEraser', 'heal', 'patch', 'blemish', 'redEye', 'clone'],
-  ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'liquify'],
+  ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'mixer', 'liquify'],
   ['text', 'frameText'],
   ['eyedropper', 'colorSampler', 'ruler', 'counter', 'hand', 'rotateView', 'zoom'],
 ];
@@ -180,6 +180,7 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
       'blurBrush',
       'sharpenBrush',
       'smudge',
+      'mixer',
       'liquify',
       'straighten',
       'perspective',
