@@ -41,3 +41,23 @@ export function placeGrid(mode: GridMode = gridStore.get().mode): void {
 export function clearGrid(): void {
   gridStore.set({ on: false });
 }
+
+/** Change de mode sans perdre le réglage : l'horizon et le premier point restent où ils sont. */
+export function setGridMode(mode: GridMode): void {
+  const g = gridStore.get();
+  if (!g.on) {
+    gridStore.set({ mode });
+    return;
+  }
+  const ab = findArtboard(editor.doc, editor.getState().activeArtboardId);
+  const w = ab?.width ?? 1000;
+  gridStore.set({ mode, x2: mode === 'two' && g.x2 <= g.x1 ? g.x1 + w * 0.9 : g.x2 });
+}
+
+/* La grille suit le document : si on en change, elle est retirée. */
+let docId = editor.doc.id;
+editor.subscribe(() => {
+  if (editor.doc.id === docId) return;
+  docId = editor.doc.id;
+  if (gridStore.get().on) clearGrid();
+});

@@ -49,7 +49,7 @@ function gridDelegate(c: CanvasController): ToolDelegate {
       }
       if (!gridStore.get().on) {
         placeGrid();
-        // Le point de fuite se pose là où l'on a cliqué.
+        // L'horizon (et, avec un seul point, le point de fuite) se pose là où l'on a cliqué.
         gridStore.set(gridStore.get().mode === 'one' ? { x1: p.x, y: p.y } : { y: p.y });
       }
       return true;

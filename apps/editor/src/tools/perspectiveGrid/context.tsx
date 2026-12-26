@@ -2,7 +2,7 @@ import { useT } from '../../i18n';
 import { useStore } from '../../store';
 import { Slider } from '../../components/PhotoContext';
 import { Select } from '../../components/fields';
-import { clearGrid, gridStore, placeGrid, type GridMode } from './store';
+import { clearGrid, gridStore, setGridMode, type GridMode } from './store';
 
 /* Barre contextuelle de la Grille de perspective. */
 
@@ -16,7 +16,7 @@ export function PerspectiveGridContext() {
         testId="grid-mode"
         value={g.mode}
         options={(['one', 'two'] as const).map((m) => ({ value: m, label: t(`grid.${m}`) }))}
-        onChange={(mode) => placeGrid(mode)}
+        onChange={(mode) => setGridMode(mode)}
       />
       <Slider
         label={t('grid.density')}
