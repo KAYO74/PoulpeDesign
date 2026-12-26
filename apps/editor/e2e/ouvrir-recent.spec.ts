@@ -21,3 +21,24 @@ test('le menu Fichier propose les fichiers récents (bureau)', async ({ page }) 
   await page.getByRole('menuitem', { name: 'Vider la liste' }).click();
   expect(await page.evaluate(() => localStorage.getItem('poulpe.recent'))).toBe('[]');
 });
+
+test("l'écran d'accueil s'ouvre sur les fichiers récents (bureau)", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('poulpe.recent', JSON.stringify(['/home/fred/Affiches/Soldes.poulpe']));
+    (window as any).__TAURI_INTERNALS__ = {};
+  });
+  await page.goto('/');
+  await expect(page.getByTestId('recent-list')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Soldes\.poulpe/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Vider la liste' }).click();
+  await expect(page.getByTestId('recent-list')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Modèles', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
+test("sans fichier récent (navigateur), l'accueil reste sur les modèles", async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('new-recent')).toHaveCount(0);
+});

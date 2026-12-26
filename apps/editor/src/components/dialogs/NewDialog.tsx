@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { FORMAT_PRESETS, findFormat, type FormatCategory } from '@poulpe/core';
 import { TEMPLATES } from '@poulpe/library';
 import { useT } from '../../i18n';
-import { newDocument, openDocument, openPhoto } from '../../io';
+import { isDesktop, newDocument, openDocument, openPhoto, openRecent } from '../../io';
+import { clearRecent, useRecentFiles } from '../../recentFiles';
 import { newFromTemplate } from '../../libraryActions';
 import { TemplateCard } from '../../panels/Library';
 import { setSettings, ui, useUi } from '../../store';
@@ -12,7 +13,7 @@ import { Icon } from '../Icon';
 import { Modal } from './Modal';
 import { close } from './close';
 
-type NewSection = 'templates' | 'mine' | FormatCategory;
+type NewSection = 'recent' | 'templates' | 'mine' | FormatCategory;
 
 /**
  * Écran d'accueil et « Nouveau document » : modèles prêts à l'emploi, formats par usage (réseaux
@@ -21,7 +22,12 @@ type NewSection = 'templates' | 'mine' | FormatCategory;
 export function NewDialog() {
   const t = useT();
   const showWelcome = useUi((s) => s.settings.showWelcome);
-  const [section, setSection] = useState<NewSection>('templates');
+  const recent = useRecentFiles();
+  // Appli de bureau : l'accueil s'ouvre sur les fichiers récents, comme Photoshop et Affinity.
+  const hasRecent = isDesktop() && recent.length > 0;
+  const [chosen, setSection] = useState<NewSection>(hasRecent ? 'recent' : 'templates');
+  // La liste vidée, on retombe sur les modèles au lieu d'un volet vide.
+  const section: NewSection = chosen === 'recent' && !hasRecent ? 'templates' : chosen;
   const [preset, setPreset] = useState('portrait');
   const [size, setSize] = useState({ width: 1080, height: 1350 });
   const [format, setFormat] = useState<string | null>(null);
@@ -38,6 +44,16 @@ export function NewDialog() {
     <Modal title={t('new.welcome')} onClose={close} xl>
       <div className="new-layout">
         <nav className="new-nav" aria-label={t('new.title')}>
+          {hasRecent && (
+            <button
+              aria-pressed={section === 'recent'}
+              data-testid="new-recent"
+              onClick={() => setSection('recent')}
+            >
+              <Icon name="folder" />
+              {t('new.recent')}
+            </button>
+          )}
           <button aria-pressed={section === 'templates'} onClick={() => setSection('templates')}>
             <Icon name="template" />
             {t('new.templates')}
@@ -76,7 +92,23 @@ export function NewDialog() {
           </button>
         </nav>
         <div className="new-main">
-          {section === 'mine' ? (
+          {section === 'recent' && hasRecent ? (
+            <div className="recent-list" data-testid="recent-list">
+              {recent.map((p) => {
+                const parts = p.split(/[\\/]/);
+                return (
+                  <button key={p} className="recent-item" onClick={() => void openRecent(p)}>
+                    <Icon name="folder" />
+                    <span className="recent-name">{parts[parts.length - 1]}</span>
+                    <span className="recent-dir">{parts.slice(0, -1).join('/')}</span>
+                  </button>
+                );
+              })}
+              <button className="btn recent-clear" onClick={clearRecent}>
+                {t('file.recentClear')}
+              </button>
+            </div>
+          ) : section === 'mine' ? (
             <MyTemplates />
           ) : section === 'templates' ? (
             <>
