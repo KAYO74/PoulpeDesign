@@ -77,3 +77,27 @@ test('Ctrl+Alt+I ouvre la taille de l’image', async ({ page }) => {
   await page.keyboard.press('Control+Alt+i');
   await expect(page.getByRole('dialog')).toBeVisible();
 });
+
+test('X sur une forme sélectionnée : un seul Ctrl+Z le défait', async ({ page }) => {
+  await open(page);
+  const box = (await page.getByTestId('canvas').boundingBox())!;
+  await page.evaluate(() => (window as any).poulpe.ui.set({ tool: 'rect' }));
+  await page.mouse.move(box.x + 300, box.y + 250);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 420, box.y + 340, { steps: 4 });
+  await page.mouse.up();
+  const paints = () =>
+    page.evaluate(() => {
+      const e = (window as any).poulpe.editor;
+      const n = e.doc.artboards[0].children[0];
+      return [n.fill.type, n.stroke.paint.type];
+    });
+  const before = await paints();
+  await page.keyboard.press('x');
+  expect(await paints()).toEqual([before[1], before[0]]);
+  await page.keyboard.press('Control+z');
+  expect(await paints()).toEqual(before);
+  await page.keyboard.press('d');
+  await page.keyboard.press('Control+z');
+  expect(await paints()).toEqual(before);
+});

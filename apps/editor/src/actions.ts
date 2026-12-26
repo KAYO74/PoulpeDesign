@@ -284,14 +284,14 @@ export function swapFillStroke(): void {
   const styled = node && isStyled(node) ? node : null;
   const fill = styled ? styled.fill : d.fill;
   const stroke = styled ? styled.stroke.paint : d.stroke.paint;
-  setPaint('fill', stroke);
-  setPaint('stroke', fill);
+  if (isEditingText()) endTextEdit();
+  applyPaints({ fill: stroke, stroke: fill });
 }
 
 /** Remplissage blanc, contour noir (touche D). */
 export function defaultFillStroke(): void {
-  setPaint('fill', { type: 'solid', color: '#ffffff' });
-  setPaint('stroke', { type: 'solid', color: '#000000' });
+  if (isEditingText()) endTextEdit();
+  applyPaints({ fill: { type: 'solid', color: '#ffffff' }, stroke: { type: 'solid', color: '#000000' } });
 }
 
 export function setPaint(target: 'fill' | 'stroke', paint: Paint, gesture = false): void {
@@ -300,11 +300,21 @@ export function setPaint(target: 'fill' | 'stroke', paint: Paint, gesture = fals
     if (target === 'fill' && paint.type === 'solid' && applyEditingStyle({ color: paint.color })) return;
     endTextEdit();
   }
+  applyPaints(target === 'fill' ? { fill: paint } : { stroke: paint }, gesture);
+}
+
+/** Change remplissage et/ou contour d'un coup : un seul pas dans l'historique. */
+function applyPaints(paints: { fill?: Paint; stroke?: Paint }, gesture = false): void {
   // La couleur choisie reste celle des prochains objets, même après un changement d'outil (comme Affinity).
   const d = ui.get().defaults;
+  const { fill, stroke } = paints;
   ui.set({
-    defaults: target === 'fill' ? { ...d, fill: paint } : { ...d, stroke: { ...d.stroke, paint } },
-    ...(target === 'fill' && paint.type === 'solid' ? { brushColor: paint.color } : {}),
+    defaults: {
+      ...d,
+      ...(fill ? { fill } : {}),
+      ...(stroke ? { stroke: { ...d.stroke, paint: stroke } } : {}),
+    },
+    ...(fill && fill.type === 'solid' ? { brushColor: fill.color } : {}),
   });
   const ids = sel();
   if (!ids.length) return;
@@ -313,10 +323,11 @@ export function setPaint(target: 'fill' | 'stroke', paint: Paint, gesture = fals
       const visit = (m: SceneNode) => {
         if (m.type === 'group') return styledChildren(m).forEach(visit);
         if (!isStyled(m)) return;
-        if (target === 'fill') {
-          m.fill = paint;
+        if (fill) {
+          m.fill = fill;
           if (m.type === 'text' && m.runs) m.runs = clearRunKeys(m.runs, ['color'], m.style, m.text.length);
-        } else m.stroke = { ...m.stroke, paint };
+        }
+        if (stroke) m.stroke = { ...m.stroke, paint: stroke };
       };
       const n = findNode(doc, id)?.node;
       if (n) visit(n);
