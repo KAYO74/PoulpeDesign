@@ -781,6 +781,13 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['path', { d: 'M17 21H9' }],
     ],
   },
+  mixer: {
+    lucide: 'blend',
+    nodes: [
+      ['circle', { cx: 9, cy: 9, r: 7 }],
+      ['circle', { cx: 15, cy: 15, r: 7 }],
+    ],
+  },
   blurBrush: {
     lucide: 'droplet',
     nodes: [

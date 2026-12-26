@@ -4472,3 +4472,21 @@ svg.i.lucide {
 .shortcuts-tools table {
   max-width: 60%;
 }
+
+/* Tab : masque la colonne d'outils, les panneaux et la barre contextuelle. */
+.app.panels-hidden .toolcol,
+.app.panels-hidden .studio,
+.app.panels-hidden .library-dock,
+.app.panels-hidden .float-panel {
+  display: none;
+}
+/* La ligne de la barre contextuelle se replie, comme dans la photothèque. */
+.app.panels-hidden .contextbar {
+  visibility: hidden;
+}
+.app.panels-hidden {
+  grid-template-rows: 32px 40px 0 minmax(0, 1fr) 24px;
+}
+.app.panels-hidden.native-menus {
+  grid-template-rows: 40px 0 minmax(0, 1fr) 24px;
+}

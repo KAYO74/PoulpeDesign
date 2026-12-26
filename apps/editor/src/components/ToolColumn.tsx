@@ -1,4 +1,4 @@
-import { setPaint } from '../actions';
+import { setPaint, swapFillStroke } from '../actions';
 import { toolKeyOf } from '../commands';
 import { useT } from '../i18n';
 import { startPlaceImage } from '../tools/frames/frameActions';
@@ -267,10 +267,7 @@ export function ToolColumn() {
             className="fs-swap"
             title={t('color.swap')}
             aria-label={t('color.swap')}
-            onClick={() => {
-              setPaint('fill', stroke);
-              setPaint('stroke', fill);
-            }}
+            onClick={swapFillStroke}
           >
             <Icon name="swap" size={12} />
           </button>

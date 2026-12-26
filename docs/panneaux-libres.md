@@ -13,7 +13,7 @@ As in Photoshop, Poulpe Design's tool windows can be undocked, moved and resized
 - **Resize**: drag an edge or a corner. The floating tools palette rearranges itself into several columns when you widen it.
 - **Re-dock**: drop the window back on the Studio (or against its edge); the area lights up on hover. The dock button or a double-click on the title bar does the same.
 - **Docked panels**: drag the inner edge of the Studio and the Library to change their width; the divider between the Studio's two groups sets their height. Double-click a divider: default size.
-- **View › Reset panels** (also in **Window**) restores the original layout (tools on the right, Studio docked).
+- **View › Reset panels** (also in **Window**) restores the original layout (tools on the left, Studio docked on the right).
 
 The layout is remembered from one session to the next.
 
