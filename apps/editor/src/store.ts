@@ -32,6 +32,7 @@ export type ToolId =
   | 'eyedropper'
   | 'rotateView'
   | 'colorSampler'
+  | 'perspectiveGrid'
   | 'ruler'
   | 'gradient'
   | 'transparency'

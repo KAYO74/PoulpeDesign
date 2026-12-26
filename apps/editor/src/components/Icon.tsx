@@ -27,6 +27,7 @@ export const ICON_PATHS = {
   zoom: 'M7 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z M10.3 10.3l3.2 3.2 M5 7h4 M7 5v4',
   eyedropper: 'M10.5 2.5l3 3-1.5 1.5-3-3z M9 4l3 3-6.5 6.5H2.5v-3z',
   rotateView: 'M13 8a5 5 0 1 1-1.8-3.8 M13 2.5v3h-3',
+  perspectiveGrid: 'M1.5 6h13 M8 6l-5.5 8.5 M8 6v8.5 M8 6l5.5 8.5',
   colorSampler: 'M8 2.5v3 M8 10.5v3 M2.5 8h3 M10.5 8h3 M8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z',
   undo: 'M5.5 3.5L2.5 6.5l3 3 M2.5 6.5h7a4 4 0 0 1 0 8h-2',
   redo: 'M10.5 3.5l3 3-3 3 M13.5 6.5h-7a4 4 0 0 0 0 8h2',

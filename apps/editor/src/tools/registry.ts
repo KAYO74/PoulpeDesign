@@ -12,6 +12,7 @@ import textFlow from './textFlow';
 import frames from './frames';
 import eyedropper from './eyedropper';
 import measure from './measure';
+import perspectiveGrid from './perspectiveGrid';
 import rotate from './rotate';
 import cursorBadge from './cursorBadge';
 
@@ -29,6 +30,7 @@ export const TOOL_MODULES: ToolModule[] = [
   frames,
   eyedropper,
   measure,
+  perspectiveGrid,
   rotate,
   cursorBadge,
 ];
