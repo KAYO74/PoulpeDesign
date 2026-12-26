@@ -114,36 +114,76 @@ const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi 
 
 /** Échantillon bilinéaire (alpha prémultiplié) de `src` en (x, y) dans `out` (4 valeurs), bords répétés. */
 function sample(src: Uint8ClampedArray, w: number, h: number, x: number, y: number, out: number[]): void {
-  const fx = clamp(x - 0.5, 0, w - 1),
-    fy = clamp(y - 0.5, 0, h - 1);
-  const x0 = Math.floor(fx),
-    y0 = Math.floor(fy);
-  const x1 = Math.min(w - 1, x0 + 1),
-    y1 = Math.min(h - 1, y0 + 1);
+  let fx = x - 0.5,
+    fy = y - 0.5;
+  fx = fx < 0 ? 0 : fx > w - 1 ? w - 1 : fx;
+  fy = fy < 0 ? 0 : fy > h - 1 ? h - 1 : fy;
+  const x0 = fx | 0,
+    y0 = fy | 0;
+  const x1 = x0 + 1 < w ? x0 + 1 : w - 1,
+    y1 = y0 + 1 < h ? y0 + 1 : h - 1;
   const ax = fx - x0,
     ay = fy - y0;
-  let r = 0,
-    g = 0,
-    b = 0,
-    a = 0;
-  const add = (xx: number, yy: number, k: number) => {
-    const i = (yy * w + xx) * 4;
-    const al = src[i + 3] * k;
-    r += src[i] * al;
-    g += src[i + 1] * al;
-    b += src[i + 2] * al;
-    a += al;
-  };
-  add(x0, y0, (1 - ax) * (1 - ay));
-  add(x1, y0, ax * (1 - ay));
-  add(x0, y1, (1 - ax) * ay);
-  add(x1, y1, ax * ay);
+  const i00 = (y0 * w + x0) * 4,
+    i10 = (y0 * w + x1) * 4,
+    i01 = (y1 * w + x0) * 4,
+    i11 = (y1 * w + x1) * 4;
+  const k00 = (1 - ax) * (1 - ay),
+    k10 = ax * (1 - ay),
+    k01 = (1 - ax) * ay,
+    k11 = ax * ay;
+  const a00 = src[i00 + 3] * k00,
+    a10 = src[i10 + 3] * k10,
+    a01 = src[i01 + 3] * k01,
+    a11 = src[i11 + 3] * k11;
+  const a = a00 + a10 + a01 + a11;
   if (a > 0) {
-    out[0] = r / a;
-    out[1] = g / a;
-    out[2] = b / a;
+    out[0] = (src[i00] * a00 + src[i10] * a10 + src[i01] * a01 + src[i11] * a11) / a;
+    out[1] = (src[i00 + 1] * a00 + src[i10 + 1] * a10 + src[i01 + 1] * a01 + src[i11 + 1] * a11) / a;
+    out[2] = (src[i00 + 2] * a00 + src[i10 + 2] * a10 + src[i01 + 2] * a01 + src[i11 + 2] * a11) / a;
   } else out[0] = out[1] = out[2] = 0;
   out[3] = a;
+}
+
+/**
+ * Comme `sample`, mais ajoute les sommes pondérées (alpha prémultiplié) à `acc` au lieu de les
+ * ramener à une couleur : pour les flous, qui font la moyenne de nombreux échantillons, cela évite
+ * une division et des allocations par échantillon (le même résultat, bien plus vite).
+ */
+function accumulate(
+  src: Uint8ClampedArray,
+  w: number,
+  h: number,
+  x: number,
+  y: number,
+  acc: Float64Array,
+): void {
+  let fx = x - 0.5,
+    fy = y - 0.5;
+  fx = fx < 0 ? 0 : fx > w - 1 ? w - 1 : fx;
+  fy = fy < 0 ? 0 : fy > h - 1 ? h - 1 : fy;
+  const x0 = fx | 0,
+    y0 = fy | 0;
+  const x1 = x0 + 1 < w ? x0 + 1 : w - 1,
+    y1 = y0 + 1 < h ? y0 + 1 : h - 1;
+  const ax = fx - x0,
+    ay = fy - y0;
+  const i00 = (y0 * w + x0) * 4,
+    i10 = (y0 * w + x1) * 4,
+    i01 = (y1 * w + x0) * 4,
+    i11 = (y1 * w + x1) * 4;
+  const k00 = (1 - ax) * (1 - ay),
+    k10 = ax * (1 - ay),
+    k01 = (1 - ax) * ay,
+    k11 = ax * ay;
+  const a00 = src[i00 + 3] * k00,
+    a10 = src[i10 + 3] * k10,
+    a01 = src[i01 + 3] * k01,
+    a11 = src[i11 + 3] * k11;
+  acc[0] += src[i00] * a00 + src[i10] * a10 + src[i01] * a01 + src[i11] * a11;
+  acc[1] += src[i00 + 1] * a00 + src[i10 + 1] * a10 + src[i01 + 1] * a01 + src[i11 + 1] * a11;
+  acc[2] += src[i00 + 2] * a00 + src[i10 + 2] * a10 + src[i01 + 2] * a01 + src[i11 + 2] * a11;
+  acc[3] += a00 + a10 + a01 + a11;
 }
 
 function put(data: Uint8ClampedArray, i: number, p: number[]): void {
@@ -167,6 +207,7 @@ export function applyArtFilter(px: Pixels, f: ArtFilter, opts: AdjustOptions = {
     oy = opts.origin?.y ?? 0;
   const src = new Uint8ClampedArray(data);
   const p = [0, 0, 0, 0];
+  const acc = new Float64Array(4);
   switch (f.kind) {
     case 'motionBlur': {
       const len = Math.max(1, f.distance * scale);
@@ -176,23 +217,17 @@ export function applyArtFilter(px: Pixels, f: ArtFilter, opts: AdjustOptions = {
         dy = -Math.sin(a) * len;
       for (let y = 0; y < h; y++)
         for (let x = 0; x < w; x++) {
-          let r = 0,
-            g = 0,
-            b = 0,
-            al = 0;
+          acc.fill(0);
           for (let s = 0; s < steps; s++) {
             const t = steps === 1 ? 0 : s / (steps - 1) - 0.5;
-            sample(src, w, h, x + 0.5 + dx * t, y + 0.5 + dy * t, p);
-            r += p[0] * p[3];
-            g += p[1] * p[3];
-            b += p[2] * p[3];
-            al += p[3];
+            accumulate(src, w, h, x + 0.5 + dx * t, y + 0.5 + dy * t, acc);
           }
           const i = (y * w + x) * 4;
+          const al = acc[3];
           if (al > 0) {
-            data[i] = r / al;
-            data[i + 1] = g / al;
-            data[i + 2] = b / al;
+            data[i] = acc[0] / al;
+            data[i + 1] = acc[1] / al;
+            data[i + 2] = acc[2] / al;
           }
           data[i + 3] = al / steps;
         }
@@ -208,10 +243,7 @@ export function applyArtFilter(px: Pixels, f: ArtFilter, opts: AdjustOptions = {
         for (let x = 0; x < w; x++) {
           const vx = x + 0.5 - cx,
             vy = y + 0.5 - cy;
-          let r = 0,
-            g = 0,
-            b = 0,
-            al = 0;
+          acc.fill(0);
           for (let s = 0; s < steps; s++) {
             const t = (s / (steps - 1) - 0.5) * k;
             let sx: number, sy: number;
@@ -224,17 +256,14 @@ export function applyArtFilter(px: Pixels, f: ArtFilter, opts: AdjustOptions = {
               sx = cx + vx * c - vy * sn;
               sy = cy + vx * sn + vy * c;
             }
-            sample(src, w, h, sx, sy, p);
-            r += p[0] * p[3];
-            g += p[1] * p[3];
-            b += p[2] * p[3];
-            al += p[3];
+            accumulate(src, w, h, sx, sy, acc);
           }
           const i = (y * w + x) * 4;
+          const al = acc[3];
           if (al > 0) {
-            data[i] = r / al;
-            data[i + 1] = g / al;
-            data[i + 2] = b / al;
+            data[i] = acc[0] / al;
+            data[i + 1] = acc[1] / al;
+            data[i + 2] = acc[2] / al;
           }
           data[i + 3] = al / steps;
         }
