@@ -4490,3 +4490,40 @@ svg.i.lucide {
 .app.panels-hidden.native-menus {
   grid-template-rows: 40px 0 minmax(0, 1fr) 24px;
 }
+
+/* Écran d'accueil : fichiers récents (appli de bureau). */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.recent-item:hover {
+  background: var(--panel-2);
+}
+.recent-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.recent-dir {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-clear {
+  align-self: flex-start;
+  margin-top: 10px;
+}
