@@ -9,7 +9,8 @@ import {
 } from '@poulpe/core';
 import { addArtboard } from '../actions';
 import { allCommands } from '../commands';
-import { exportDocument, isDesktop } from '../io';
+import { exportDocument, isDesktop, openRecent } from '../io';
+import { clearRecent, recentFiles } from '../recentFiles';
 import { t } from '../i18n';
 import { editor, setSettings, ui } from '../store';
 import { STUDIO_TABS, isTabShown, tabsKind, toggleTab } from '../panels/studioTabs';
@@ -139,6 +140,24 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         cmd('file.new'),
         cmd('file.open'),
         ...(isDesktop() ? [cmd('file.openPath')] : []),
+        ...(isDesktop() && recentFiles().length
+          ? [
+              sub(t('file.openRecent'), [
+                ...recentFiles().map((p): MenuNode => {
+                  const parts = p.split(/[\\/]/);
+                  return {
+                    kind: 'action',
+                    key: `recent-${p}`,
+                    label: parts[parts.length - 1],
+                    hint: parts.slice(-3, -1).join('/'),
+                    run: () => void openRecent(p),
+                  };
+                }),
+                sep,
+                { kind: 'action', key: 'recent-clear', label: t('file.recentClear'), run: clearRecent },
+              ]),
+            ]
+          : []),
         cmd('file.openPhoto'),
         cmd('file.photoLibrary', ui.get().photoLibrary),
         sep,
@@ -147,6 +166,8 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         ...(isDesktop() ? [cmd('file.saveAsPath')] : []),
         cmd('file.saveAsPsd'),
         cmd('file.saveTemplate'),
+        sep,
+        cmd('file.close'),
         sep,
         cmd('file.importImage'),
         cmd('file.placeLinked'),
@@ -178,6 +199,7 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         cmd('edit.cut'),
         cmd('edit.copy'),
         cmd('edit.paste'),
+        cmd('edit.pasteInPlace'),
         cmd('edit.duplicate'),
         cmd('edit.delete'),
         sep,
@@ -496,6 +518,7 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         cmd('view.colorPicker'),
         cmd('edit.colorVariables'),
         cmd('view.brushEditor'),
+        cmd('view.hidePanels', ui.get().panelsHidden),
         cmd('view.resetPanels'),
       ],
     },
@@ -518,6 +541,7 @@ export function menuSpec(opts: { nativeMac?: boolean } = {}): TopMenu[] {
         cmd('view.colorPicker'),
         cmd('view.brushEditor'),
         sep,
+        cmd('view.hidePanels', ui.get().panelsHidden),
         cmd('view.resetPanels'),
       ],
     },

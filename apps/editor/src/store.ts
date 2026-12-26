@@ -33,6 +33,8 @@ export type ToolId =
   | 'rotateView'
   | 'colorSampler'
   | 'perspectiveGrid'
+  | 'dimension'
+  | 'counter'
   | 'ruler'
   | 'gradient'
   | 'transparency'
@@ -60,6 +62,7 @@ export type ToolId =
   | 'objectSelect'
   | 'heal'
   | 'smudge'
+  | 'mixer'
   | 'liquify'
   | 'straighten'
   | 'perspective'
@@ -283,6 +286,8 @@ export interface UiState {
   linkFrom: string | null;
   /** Épreuvage CMJN à l'écran. */
   softProof: boolean;
+  /** Tab : masque la colonne d'outils, les panneaux et la barre contextuelle (comme Photoshop et Affinity). */
+  panelsHidden: boolean;
   /** Fichier courant : chemin (bureau) ou nom (navigateur). */
   filePath: string | null;
   dialog: Dialog;
@@ -312,7 +317,7 @@ const SETTINGS_KEY = 'poulpe.settings';
 function loadSettings(): Settings {
   const fallback: Settings = {
     theme: 'dark',
-    toolsSide: 'right',
+    toolsSide: 'left',
     toolsColumns: 'auto',
     toolsLayout: 'all',
     toolsLocked: false,
@@ -406,6 +411,7 @@ export const ui = new Store<UiState>({
   busy: null,
   linkFrom: null,
   softProof: false,
+  panelsHidden: false,
   filePath: null,
   dialog: null,
   photoLibrary: false,
@@ -518,6 +524,7 @@ const BRUSH_DEFAULTS: Partial<Record<ToolId, BrushSettings>> = {
   quickSelect: { size: 30, hardness: 100, opacity: 100, flow: 100 },
   heal: { size: 40, hardness: 50, opacity: 100, flow: 100 },
   smudge: { size: 40, hardness: 40, opacity: 60, flow: 100 },
+  mixer: { size: 40, hardness: 50, opacity: 40, flow: 50 },
   liquify: { size: 120, hardness: 0, opacity: 50, flow: 100 },
   // Version 1.2 (tools/pixel)
   sponge: { size: 60, hardness: 20, opacity: 50, flow: 40 },

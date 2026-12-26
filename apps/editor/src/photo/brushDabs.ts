@@ -145,3 +145,45 @@ export function dabSimilar(brush: BrushEngine, x: number, y: number, pressure: n
     ? { x0: Math.min(dd.x0, x0), y0: Math.min(dd.y0, y0), x1: Math.max(dd.x1, x1), y1: Math.max(dd.y1, y1) }
     : { x0, y0, x1, y1 };
 }
+
+/**
+ * Pinceau mélangeur : le pinceau porte la couleur principale, la dépose avec la force choisie, et
+ * reprend peu à peu les couleurs du calque qu'il traverse (selon l'humidité), comme de la peinture fraîche.
+ */
+export function dabMixer(brush: BrushEngine, x: number, y: number) {
+  const s = brush.stroke!;
+  const r = (s.settings.size / 2) * s.pxScale;
+  const k = r / ((s.stamp.width - 2) / 2);
+  const size = Math.max(2, Math.ceil(s.stamp.width * k));
+  const ox = Math.round(x - size / 2),
+    oy = Math.round(y - size / 2);
+  const wc = s.work.getContext('2d')!;
+  if (!s.pickup) {
+    s.pickup = makeCanvas(size, size);
+    const pc = s.pickup.getContext('2d')!;
+    pc.fillStyle = ui.get().brushColor;
+    pc.fillRect(0, 0, size, size);
+  }
+  const strength = Math.max(0, Math.min(1, s.settings.opacity / 100));
+  const wet = Math.max(0, Math.min(1, s.settings.flow / 100));
+  // Empreinte : la peinture portée, découpée par le pinceau (et par la sélection).
+  const t1 = brush.scratch(size, size, 1);
+  const tc = t1.getContext('2d')!;
+  tc.save();
+  tc.globalCompositeOperation = 'copy';
+  tc.drawImage(s.pickup, 0, 0);
+  tc.globalCompositeOperation = 'destination-in';
+  tc.drawImage(s.stamp, 0, 0, s.stamp.width, s.stamp.height, 0, 0, size, size);
+  if (s.sel) tc.drawImage(s.sel, ox, oy, size, size, 0, 0, size, size);
+  tc.restore();
+  wc.save();
+  wc.globalAlpha = strength * 0.25;
+  wc.drawImage(t1, 0, 0, size, size, ox, oy, size, size);
+  wc.restore();
+  // La peinture portée se mélange à ce qui est sous le pinceau.
+  const pc = s.pickup.getContext('2d')!;
+  pc.globalAlpha = wet * 0.1;
+  pc.drawImage(s.work, ox, oy, size, size, 0, 0, size, size);
+  pc.globalAlpha = 1;
+  brush.dirty = { x0: ox, y0: oy, x1: ox + size, y1: oy + size };
+}

@@ -11,6 +11,8 @@ import text from './text';
 import textFlow from './textFlow';
 import frames from './frames';
 import eyedropper from './eyedropper';
+import dimension from './dimension';
+import counter from './counter';
 import measure from './measure';
 import perspectiveGrid from './perspectiveGrid';
 import rotate from './rotate';
@@ -31,6 +33,8 @@ export const TOOL_MODULES: ToolModule[] = [
   eyedropper,
   measure,
   perspectiveGrid,
+  dimension,
+  counter,
   rotate,
   cursorBadge,
 ];

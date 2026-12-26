@@ -28,7 +28,7 @@ export const DRAW_GROUPS: ToolId[][] = [
   ['knife', 'scissors', 'corner', 'shapeBuilder', 'vectorCrop'],
   ['vectorFill', 'gradient', 'mesh', 'transparency', 'contour', 'strokeWidth'],
   ['text', 'frameText', 'image'],
-  ['eyedropper', 'stylePicker', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
+  ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
 ];
 
 export const PHOTO_GROUPS: ToolId[][] = [
@@ -45,9 +45,9 @@ export const PHOTO_GROUPS: ToolId[][] = [
     'transparency',
   ],
   ['magicEraser', 'heal', 'patch', 'blemish', 'redEye', 'clone'],
-  ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'liquify'],
+  ['dodge', 'burn', 'sponge', 'blurBrush', 'sharpenBrush', 'smudge', 'mixer', 'liquify'],
   ['text', 'frameText'],
-  ['eyedropper', 'colorSampler', 'ruler', 'hand', 'rotateView', 'zoom'],
+  ['eyedropper', 'colorSampler', 'ruler', 'counter', 'hand', 'rotateView', 'zoom'],
 ];
 
 /** Outils de la Persona Mise en page, ceux d'Affinity Publisher. */
@@ -64,7 +64,7 @@ export const LAYOUT_GROUPS: ToolId[][] = [
   ['pen'],
   SHAPE_FAMILY,
   ['gradient', 'transparency'],
-  ['eyedropper', 'stylePicker', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
+  ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
 ];
 
 /**
@@ -76,7 +76,7 @@ export const TOOL_FAMILIES: ToolId[][] = [
   ['knife', 'scissors'],
   ['frameText', 'text', 'table'],
   ['pictureFrameRect', 'pictureFrameEllipse'],
-  ['eyedropper', 'stylePicker', 'colorSampler', 'ruler'],
+  ['eyedropper', 'stylePicker', 'colorSampler', 'ruler', 'counter'],
   ['hand', 'rotateView'],
   ['marqueeRow', 'marqueeCol'],
   ['crop', 'straighten'],
@@ -180,6 +180,7 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
       'blurBrush',
       'sharpenBrush',
       'smudge',
+      'mixer',
       'liquify',
       'straighten',
       'perspective',
@@ -194,6 +195,7 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
       'image',
       'eyedropper',
       'stylePicker',
+      'dimension',
       'perspectiveGrid',
       'hand',
       'rotateView',

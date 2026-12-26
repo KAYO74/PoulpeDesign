@@ -17,18 +17,18 @@ Poulpe Design (working name) is a free and open-source web application that brin
 
 The first public version (v0.1) must let you create a poster or a social media visual from start to finish, then export it.
 
-| Area         | In v0.1                                                                                                                                 | Later                                                 |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Distribution | Installed desktop app (Windows, macOS, Linux) and the same app in the browser                                                           | Automatic updates, app stores, Flatpak packages       |
-| Interface    | Affinity-style layout: tools on the right by default (side can be changed), context bar, dockable panels, dark theme, French or English | Photo and Layout workspaces, customizable shortcuts   |
-| Document     | Several pages or artboards, preset formats (A4, Instagram, YouTube…)                                                                    | Layout grids, shared styles                           |
-| Shapes       | Rectangle, ellipse, polygon, line, fill, stroke, linear gradient                                                                        | Full pen tool, boolean operations, advanced gradients |
-| Text         | Text block, free fonts and fonts installed on the computer, bold, italic, alignment, line spacing                                       | Text on a path, paragraph styles, advanced OpenType   |
-| Images       | Import, crop, opacity, simple mask                                                                                                      | Photo retouching: levels, curves, filters, brushes    |
-| Layers       | List, groups, order, locking, visibility                                                                                                | Advanced blend modes, adjustment layers               |
-| Editing      | Selection, moving, resizing, rotation, alignment, snapping, undo and redo                                                               | Node editing, symbols, constraints                    |
-| Files        | Open native format, double-click a `.poulpe` to open it, PNG, JPG, SVG export                                                           | PDF export, SVG and PSD import                        |
-| Sharing      | File saved on the computer                                                                                                              | Real-time collaboration, share links                  |
+| Area         | In v0.1                                                                                                                                | Later                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Distribution | Installed desktop app (Windows, macOS, Linux) and the same app in the browser                                                          | Automatic updates, app stores, Flatpak packages       |
+| Interface    | Affinity-style layout: tools on the left by default (side can be changed), context bar, dockable panels, dark theme, French or English | Photo and Layout workspaces, customizable shortcuts   |
+| Document     | Several pages or artboards, preset formats (A4, Instagram, YouTube…)                                                                   | Layout grids, shared styles                           |
+| Shapes       | Rectangle, ellipse, polygon, line, fill, stroke, linear gradient                                                                       | Full pen tool, boolean operations, advanced gradients |
+| Text         | Text block, free fonts and fonts installed on the computer, bold, italic, alignment, line spacing                                      | Text on a path, paragraph styles, advanced OpenType   |
+| Images       | Import, crop, opacity, simple mask                                                                                                     | Photo retouching: levels, curves, filters, brushes    |
+| Layers       | List, groups, order, locking, visibility                                                                                               | Advanced blend modes, adjustment layers               |
+| Editing      | Selection, moving, resizing, rotation, alignment, snapping, undo and redo                                                              | Node editing, symbols, constraints                    |
+| Files        | Open native format, double-click a `.poulpe` to open it, PNG, JPG, SVG export                                                          | PDF export, SVG and PSD import                        |
+| Sharing      | File saved on the computer                                                                                                             | Real-time collaboration, share links                  |
 
 Deliberately out of scope: full professional CMYK printing, RAW development, generative AI and reading Affinity's or Canva's proprietary formats, which are not documented.
 

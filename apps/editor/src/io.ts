@@ -35,6 +35,7 @@ import { placeImage } from './actions';
 import { decodeFile, encodeFile } from './fileWorker';
 import { makeRoomForDocument } from './docTabs';
 import { t } from './i18n';
+import { forgetRecent, rememberRecent } from './recentFiles';
 import { editor, toast, ui } from './store';
 import { placeSvg } from './vectorActions';
 import { HEIC_EXTENSIONS, RAW_EXTENSIONS, isHeic } from '@poulpe/engine';
@@ -214,6 +215,7 @@ export async function applyPath(path: string, mode: 'open' | 'save'): Promise<st
     const { readFile } = await import('@tauri-apps/plugin-fs');
     makeRoomForDocument();
     await openBytes(p, await readFile(p));
+    rememberRecent(p);
     ui.set({ dialog: null });
   } else {
     ui.set({ dialog: null, filePath: p });
@@ -227,6 +229,7 @@ export async function openDocument(): Promise<void> {
   if (!file) return;
   makeRoomForDocument();
   await openBytes(file.name, file.bytes);
+  rememberRecent(file.name);
 }
 
 /** Ouvre un document Poulpe Design, Photoshop, PDF ou Illustrator d'après son extension. */
@@ -284,10 +287,19 @@ export async function openBytes(name: string, bytes: Uint8Array): Promise<void> 
   }
 }
 
+/** Rouvre un fichier récent : on redemande l'accès au chemin, puis on l'ouvre (un fichier disparu quitte la liste). */
+export async function openRecent(path: string): Promise<void> {
+  const error = await applyPath(path, 'open').catch((e) => String(e));
+  if (!error) return;
+  forgetRecent(path);
+  window.alert(t('file.recentMissing', { path }));
+}
+
 /** Ouvre un fichier par son chemin (double-clic sur un `.poulpe` dans l'appli de bureau). */
 export async function openPath(path: string): Promise<void> {
   const { readFile } = await import('@tauri-apps/plugin-fs');
   await openBytes(path, await readFile(path));
+  rememberRecent(path);
 }
 
 export async function thumbnail(doc: PoulpeDocument): Promise<Uint8Array | undefined> {
@@ -319,6 +331,7 @@ export async function saveDocument(saveAs = false): Promise<void> {
   // Marque enregistré le document tel qu'il était au moment de l'enregistrement.
   if (editor.doc === live) editor.markSaved();
   ui.set({ filePath: path });
+  rememberRecent(path);
   toast(t('file.saved'));
 }
 
@@ -344,6 +357,7 @@ export async function savePsdDocument(saveAs = true): Promise<void> {
   if (!path) return;
   if (editor.doc === live) editor.markSaved();
   ui.set({ filePath: path });
+  rememberRecent(path);
   toast(t(live.artboards.length > 1 ? 'psdSave.savedActive' : 'file.saved'));
 }
 

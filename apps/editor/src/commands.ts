@@ -71,6 +71,7 @@ import { toggleBrushEditor } from './tools/brushes/BrushEditor';
 import { openPersona } from './workspaces';
 import { PRESET_KEYS } from './toolKeyPresets';
 import { selectAdjacentLayer } from './layers';
+import { closeTab, tabsActiveId } from './docTabs';
 import { LUT_PRESETS, type LutPreset } from '@poulpe/core';
 
 export interface Command {
@@ -153,6 +154,11 @@ export const COMMANDS = {
     run: () => ui.set((s) => ({ photoLibrary: !s.photoLibrary, dialog: null })),
   },
   'file.export': { label: 'file.export', shortcut: 'Mod+Shift+E', run: () => ui.set({ dialog: 'export' }) },
+  'file.close': {
+    label: 'file.close',
+    shortcut: 'Mod+W',
+    run: () => closeTab(tabsActiveId()),
+  },
   'file.saveTemplate': { label: 'mytpl.save', run: () => ui.set({ dialog: 'saveTemplate' }) },
   'file.batchExport': { label: 'file.batchExport', run: () => ui.set({ dialog: 'batch' }) },
   'file.exportPng': {
@@ -182,7 +188,13 @@ export const COMMANDS = {
   'history.snapshot': { label: 'snapshot.new', run: () => takeSnapshot() },
   'edit.cut': { label: 'edit.cut', shortcut: 'Mod+X', run: A.cutSelection, enabled: hasSel },
   'edit.copy': { label: 'edit.copy', shortcut: 'Mod+C', run: A.copySelection, enabled: hasSel },
-  'edit.paste': { label: 'edit.paste', shortcut: 'Mod+V', run: A.paste, enabled: A.hasClipboard },
+  'edit.paste': { label: 'edit.paste', shortcut: 'Mod+V', run: () => A.paste(), enabled: A.hasClipboard },
+  'edit.pasteInPlace': {
+    label: 'edit.pasteInPlace',
+    shortcut: 'Mod+Shift+V',
+    run: () => A.paste(true),
+    enabled: A.hasClipboard,
+  },
   'edit.duplicate': {
     label: 'edit.duplicate',
     shortcut: 'Mod+J',
@@ -584,7 +596,11 @@ export const COMMANDS = {
 
   'document.addArtboard': { label: 'document.addArtboard', run: () => A.addArtboard() },
   'document.resize': { label: 'document.resize', run: () => ui.set({ dialog: 'resize' }) },
-  'document.imageSize': { label: 'document.imageSize', run: () => ui.set({ dialog: 'imageSize' }) },
+  'document.imageSize': {
+    label: 'document.imageSize',
+    shortcut: 'Mod+Alt+I',
+    run: () => ui.set({ dialog: 'imageSize' }),
+  },
   'document.canvasSize': { label: 'document.canvasSize', run: () => ui.set({ dialog: 'canvasSize' }) },
   'document.deleteArtboard': {
     label: 'document.deleteArtboard',
@@ -659,6 +675,11 @@ export const COMMANDS = {
   'view.studioSide': {
     label: 'view.studioSide',
     run: () => setSettings({ studioSide: ui.get().settings.studioSide === 'right' ? 'left' : 'right' }),
+  },
+  'view.hidePanels': {
+    label: 'view.hidePanels',
+    shortcut: 'Tab',
+    run: () => ui.set({ panelsHidden: !ui.get().panelsHidden }),
   },
   'view.colorPicker': { label: 'view.colorPicker', run: () => toggleColorWindow() },
   'view.brushEditor': { label: 'view.brushEditor', run: () => toggleBrushEditor() },
@@ -785,7 +806,7 @@ export const TOOL_KEYS: Record<string, ToolId[]> = {
   y: ['transparency'],
   r: ['vectorFill'],
   t: ['text', 'frameText'],
-  i: ['eyedropper', 'stylePicker', 'perspectiveGrid'],
+  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -802,7 +823,7 @@ export const LAYOUT_TOOL_KEYS: Record<string, ToolId[]> = {
   l: ['line'],
   g: ['gradient'],
   y: ['transparency'],
-  i: ['eyedropper', 'stylePicker', 'perspectiveGrid'],
+  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -821,10 +842,10 @@ export const PHOTO_TOOL_KEYS: Record<string, ToolId[]> = {
   y: ['transparency'],
   j: ['magicEraser', 'heal', 'patch', 'blemish', 'redEye'],
   k: ['clone'],
-  s: ['smudge'],
+  s: ['smudge', 'mixer'],
   o: ['dodge', 'burn', 'sponge'],
   t: ['text', 'frameText'],
-  i: ['eyedropper', 'colorSampler', 'ruler'],
+  i: ['eyedropper', 'colorSampler', 'ruler', 'counter'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -973,6 +994,8 @@ export function handleKeyDown(e: KeyboardEvent): void {
   const target = e.target as HTMLElement;
   if (fieldOwnsKey(e, target)) return;
   if (ui.get().dialog || ui.get().updateOpen) return;
+  // Tab ne masque les panneaux que depuis le document : dans un panneau, il garde sa place pour naviguer au clavier.
+  if (e.key === 'Tab' && target !== document.body && !target.closest?.('.doc-area')) return;
   // La Bibliothèque photo a ses propres touches ; seul son raccourci d'ouverture passe.
   if (ui.get().photoLibrary && !matches(e, commandShortcut('file.photoLibrary') ?? '')) return;
   if (isEditingText()) {
@@ -1040,6 +1063,17 @@ export function handleKeyDown(e: KeyboardEvent): void {
   if (e.key === 'Enter' && selType() === 'text') {
     e.preventDefault();
     beginTextEdit(editor.selection[0], false);
+    return;
+  }
+  if (
+    persona !== 'photo' &&
+    !e.shiftKey &&
+    (e.key === 'x' || e.key === 'X' || e.key === 'd' || e.key === 'D')
+  ) {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (e.key.toLowerCase() === 'x') A.swapFillStroke();
+    else A.defaultFillStroke();
     return;
   }
   if (opacityKey(e)) {

@@ -147,26 +147,28 @@ export function ShortcutsEditor({ only }: { only?: string[] }) {
         </div>
       )}
       <div className={`shortcuts${only ? ' only' : ''}`}>
-        {!only && <h4 className="shortcut-section">{t('shortcuts.section.tools')}</h4>}
         {!only && (
-          <table>
-            <tbody>
-              {Object.entries(tools).map(([k, list]) => (
-                <tr key={k}>
-                  <td>{list.map((tool) => t(`tool.${tool}`)).join(', ')}</td>
+          <section className="shortcuts-tools">
+            <h4 className="shortcut-section">{t('shortcuts.section.tools')}</h4>
+            <table>
+              <tbody>
+                {Object.entries(tools).map(([k, list]) => (
+                  <tr key={k}>
+                    <td>{list.map((tool) => t(`tool.${tool}`)).join(', ')}</td>
+                    <td>
+                      <kbd>{k.toUpperCase()}</kbd>
+                    </td>
+                  </tr>
+                ))}
+                <tr>
+                  <td>{t('tool.hand')}</td>
                   <td>
-                    <kbd>{k.toUpperCase()}</kbd>
+                    <kbd>{t('shortcuts.space')}</kbd>
                   </td>
                 </tr>
-              ))}
-              <tr>
-                <td>{t('tool.hand')}</td>
-                <td>
-                  <kbd>{t('shortcuts.space')}</kbd>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </section>
         )}
         {[...SECTIONS, ['other', 'shortcuts.section.other' as MessageKey] as [string, MessageKey]].map(
           ([sec, label]) => {

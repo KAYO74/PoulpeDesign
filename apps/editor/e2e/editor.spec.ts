@@ -59,11 +59,11 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByTestId('canvas')).toBeVisible();
 });
 
-test('interface en français avec les outils à droite', async ({ page }) => {
+test('interface en français avec les outils à gauche', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Fichier' })).toBeVisible();
   const tools = (await page.getByTestId('tool-select').boundingBox())!;
   const canvasBox = (await page.getByTestId('canvas').boundingBox())!;
-  expect(tools.x).toBeGreaterThan(canvasBox.x + canvasBox.width);
+  expect(tools.x).toBeLessThan(canvasBox.x);
 });
 
 test('dessine des formes, les déplace, les redimensionne et les fait tourner', async ({ page }) => {
@@ -304,13 +304,13 @@ test('exporte en PNG, JPEG, SVG et PDF, puis enregistre et rouvre un .poulpe', a
   await expect.poll(async () => (await snapshot(page)).nodes).toEqual(before.nodes);
 });
 
-test('passe en anglais et déplace la colonne d’outils à gauche', async ({ page }) => {
+test('passe en anglais et déplace la colonne d’outils à droite (à gauche par défaut)', async ({ page }) => {
   await page.keyboard.press('Control+,');
   await choose(page.getByTestId('prefs-language'), 'en');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'File' })).toBeVisible();
-  await page.getByRole('button', { name: 'Tools column' }).click();
-  const tools = (await page.getByTestId('tool-select').boundingBox())!;
   const canvasBox = (await page.getByTestId('canvas').boundingBox())!;
-  expect(tools.x).toBeLessThan(canvasBox.x);
+  expect((await page.getByTestId('tool-select').boundingBox())!.x).toBeLessThan(canvasBox.x);
+  await page.getByRole('button', { name: 'Tools column' }).click();
+  expect((await page.getByTestId('tool-select').boundingBox())!.x).toBeGreaterThan(canvasBox.x);
 });
