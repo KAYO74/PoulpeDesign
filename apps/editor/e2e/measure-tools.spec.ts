@@ -135,3 +135,30 @@ test('Indicateurs : une mire suit le pointeur, les points restent visibles', asy
   await page.waitForTimeout(100);
   expect((await page.getByTestId('canvas').screenshot()).equals(withPoint)).toBe(false);
 });
+
+test('Compteur : pose, déplace, retire, limite à l’image, efface', async ({ page }) => {
+  await tool(page, 'counter');
+  await expect(page.getByTestId('counter-total')).toContainText('0');
+  for (const [x, y] of [
+    [50, 50],
+    [150, 100],
+    [300, 200],
+  ])
+    await page.mouse.click(...(await screen(page, x, y)));
+  // Un clic hors de l'image ne pose rien.
+  await page.mouse.click(...(await screen(page, -40, 150)));
+  await expect(page.getByTestId('counter-total')).toContainText('3');
+  // Glisser une marque ne change pas le total.
+  await page.mouse.move(...(await screen(page, 150, 100)));
+  await page.mouse.down();
+  await page.mouse.move(...(await screen(page, 250, 120)), { steps: 6 });
+  await page.mouse.up();
+  await expect(page.getByTestId('counter-total')).toContainText('3');
+  // Alt + clic retire la marque sous le pointeur.
+  await page.keyboard.down('Alt');
+  await page.mouse.click(...(await screen(page, 250, 120)));
+  await page.keyboard.up('Alt');
+  await expect(page.getByTestId('counter-total')).toContainText('2');
+  await page.getByTestId('counter-clear').click();
+  await expect(page.getByTestId('counter-total')).toContainText('0');
+});
