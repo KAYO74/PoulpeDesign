@@ -69,7 +69,8 @@ const fr = {
   'file.saveAs': 'Enregistrer sous…',
   'file.openRecent': 'Ouvrir un fichier récent',
   'file.recentClear': 'Vider la liste',
-  'file.recentMissing': 'Impossible d’ouvrir {path}. Le fichier a peut-être été déplacé ou supprimé ; il est retiré de la liste.',
+  'file.recentMissing':
+    'Impossible d’ouvrir {path}. Le fichier a peut-être été déplacé ou supprimé ; il est retiré de la liste.',
   'file.importImage': 'Importer une image ou un SVG…',
   'file.export': 'Exporter',
   'file.exportPng': 'Exporter en PNG…',
@@ -1115,7 +1116,8 @@ const en: Record<
   'file.saveAs': 'Save As…',
   'file.openRecent': 'Open Recent',
   'file.recentClear': 'Clear list',
-  'file.recentMissing': 'Could not open {path}. The file may have been moved or deleted; it was removed from the list.',
+  'file.recentMissing':
+    'Could not open {path}. The file may have been moved or deleted; it was removed from the list.',
   'file.importImage': 'Import Image or SVG…',
   'file.export': 'Export',
   'file.exportPng': 'Export as PNG…',
