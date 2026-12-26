@@ -12,7 +12,7 @@ import { t } from '../i18n';
 import { compositeIn, nodesAboveOf } from '../tools/brushes/sample';
 import { brushOptions } from '../tools/brushes/state';
 import { brushSettings, toast, ui, type BrushSettings, type ToolId } from '../store';
-import { dabLiquify, dabSimilar, dabSmudge } from './brushDabs';
+import { dabLiquify, dabMixer, dabSimilar, dabSmudge } from './brushDabs';
 import { LazySource, luminance, makeStamp, makeTipStamp } from './brushSources';
 import { tipCanvas } from '../tools/brushes/tips';
 import { paintTarget, pixelsInMask, targetPixels } from './paintTarget';
@@ -275,6 +275,7 @@ export class BrushEngine {
   private dab(x: number, y: number, pressure: number) {
     const s = this.stroke!;
     if (s.tool === 'smudge') return dabSmudge(this, x, y);
+    if (s.tool === 'mixer') return dabMixer(this, x, y);
     if (s.tool === 'liquify') return dabLiquify(this, x, y);
     if (s.similar) return dabSimilar(this, x, y, pressure);
     const b = s.settings;
@@ -331,7 +332,7 @@ export class BrushEngine {
       dy = q.y - s.last.y;
     const dist = Math.hypot(dx, dy);
     const k =
-      s.tool === 'smudge'
+      s.tool === 'smudge' || s.tool === 'mixer'
         ? 0.05
         : s.tool === 'liquify'
           ? 0.08
@@ -509,6 +510,7 @@ export class BrushEngine {
       clone: 'history.clone',
       heal: 'history.heal',
       smudge: 'history.smudge',
+      mixer: 'history.mixer',
       liquify: 'history.liquify',
       dodge: 'history.dodge',
       burn: 'history.burn',

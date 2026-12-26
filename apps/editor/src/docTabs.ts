@@ -130,3 +130,8 @@ export function confirmQuit(): boolean {
 export function anyDirty(): boolean {
   return tabsStore.get().tabs.some((x) => tabInfo(x).dirty);
 }
+
+/** Identifiant de l'onglet actif (pour la commande Fermer). */
+export function tabsActiveId(): string {
+  return tabsStore.get().activeId;
+}

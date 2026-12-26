@@ -20,6 +20,7 @@ const OWN_INDICATOR = new Set<ToolId>([
   'colorSampler',
   'ruler',
   'dimension',
+  'counter',
   'rotateView',
 ]);
 
