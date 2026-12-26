@@ -59,6 +59,7 @@ export type ToolId =
   | 'objectSelect'
   | 'heal'
   | 'smudge'
+  | 'mixer'
   | 'liquify'
   | 'straighten'
   | 'perspective'
@@ -517,6 +518,7 @@ const BRUSH_DEFAULTS: Partial<Record<ToolId, BrushSettings>> = {
   quickSelect: { size: 30, hardness: 100, opacity: 100, flow: 100 },
   heal: { size: 40, hardness: 50, opacity: 100, flow: 100 },
   smudge: { size: 40, hardness: 40, opacity: 60, flow: 100 },
+  mixer: { size: 40, hardness: 50, opacity: 40, flow: 50 },
   liquify: { size: 120, hardness: 0, opacity: 50, flow: 100 },
   // Version 1.2 (tools/pixel)
   sponge: { size: 60, hardness: 20, opacity: 50, flow: 40 },

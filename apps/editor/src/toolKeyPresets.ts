@@ -45,7 +45,7 @@ export const PRESET_KEYS: Record<
       e: ['eraser', 'backgroundEraser', 'floodEraser'],
       g: ['fill', 'pixelGradient'],
       y: ['transparency'],
-      r: ['blurBrush', 'sharpenBrush', 'smudge'],
+      r: ['blurBrush', 'sharpenBrush', 'smudge', 'mixer'],
       o: ['dodge', 'burn', 'sponge'],
       t: ['text', 'frameText'],
       h: ['hand'],
