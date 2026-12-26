@@ -10,6 +10,7 @@ import {
 import { menuSpec, type MenuNode } from './components/menuSpec';
 import { isTextEntry } from './focusGuards';
 import { subscribeLang, t } from './i18n';
+import { subscribeRecent } from './recentFiles';
 import { subscribeShortcuts } from './shortcuts';
 import { editor, ui } from './store';
 import { pixelStore } from './tools/pixel/store';
@@ -248,6 +249,7 @@ export async function installMacMenu(): Promise<void> {
     panels.subscribe,
     subscribeCommands,
     subscribeShortcuts,
+    subscribeRecent,
     subscribeLang,
   ])
     subscribe(schedule);
