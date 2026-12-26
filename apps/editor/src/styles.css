@@ -4464,3 +4464,11 @@ svg.i.lucide {
   border: 1px solid var(--line);
   display: inline-block;
 }
+
+/* Raccourcis : la liste des touches d'outils prend toute la largeur au lieu de se loger dans la 2e colonne. */
+.shortcuts-tools {
+  grid-column: 1 / -1;
+}
+.shortcuts-tools table {
+  max-width: 60%;
+}
