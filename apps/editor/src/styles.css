@@ -4465,6 +4465,14 @@ svg.i.lucide {
   display: inline-block;
 }
 
+/* Raccourcis : la liste des touches d'outils prend toute la largeur au lieu de se loger dans la 2e colonne. */
+.shortcuts-tools {
+  grid-column: 1 / -1;
+}
+.shortcuts-tools table {
+  max-width: 60%;
+}
+
 /* Tab : masque la colonne d'outils, les panneaux et la barre contextuelle. */
 .app.panels-hidden .toolcol,
 .app.panels-hidden .studio,
