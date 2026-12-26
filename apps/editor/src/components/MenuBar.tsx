@@ -15,6 +15,7 @@ import { useT } from '../i18n';
 import { useStore, useUi } from '../store';
 import { pixelStore } from '../tools/pixel/store';
 import { Icon } from './Icon';
+import { useRecentFiles } from '../recentFiles';
 import { menuSpec, type MenuNode } from './menuSpec';
 import { useActiveWorkspace, useWorkspaces } from '../workspaces';
 import { usePanels } from '../panels/panelLayout';
@@ -107,6 +108,7 @@ export function MenuBar() {
   useStore(pixelStore, (s) => s.quickMask);
   useWorkspaces((s) => s.list);
   useActiveWorkspace();
+  useRecentFiles();
   usePanels((s) => s.tabs);
   useSyncExternalStore(subscribeCommands, commandsVersion);
   return (
