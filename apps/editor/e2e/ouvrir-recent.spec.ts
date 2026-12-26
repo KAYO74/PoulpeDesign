@@ -32,6 +32,7 @@ test("l'écran d'accueil s'ouvre sur les fichiers récents (bureau)", async ({ p
   await expect(page.getByRole('button', { name: /Soldes\.poulpe/ })).toBeVisible();
   await page.getByRole('button', { name: 'Vider la liste' }).click();
   await expect(page.getByTestId('recent-list')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Modèles', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test("sans fichier récent (navigateur), l'accueil reste sur les modèles", async ({ page }) => {

@@ -25,7 +25,9 @@ export function NewDialog() {
   const recent = useRecentFiles();
   // Appli de bureau : l'accueil s'ouvre sur les fichiers récents, comme Photoshop et Affinity.
   const hasRecent = isDesktop() && recent.length > 0;
-  const [section, setSection] = useState<NewSection>(hasRecent ? 'recent' : 'templates');
+  const [chosen, setSection] = useState<NewSection>(hasRecent ? 'recent' : 'templates');
+  // La liste vidée, on retombe sur les modèles au lieu d'un volet vide.
+  const section: NewSection = chosen === 'recent' && !hasRecent ? 'templates' : chosen;
   const [preset, setPreset] = useState('portrait');
   const [size, setSize] = useState({ width: 1080, height: 1350 });
   const [format, setFormat] = useState<string | null>(null);
