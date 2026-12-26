@@ -159,6 +159,15 @@ test('Compteur : pose, déplace, retire, limite à l’image, efface', async ({ 
   await page.mouse.click(...(await screen(page, 250, 120)));
   await page.keyboard.up('Alt');
   await expect(page.getByTestId('counter-total')).toContainText('2');
+  // Les marques restent visibles avec la main et repartent de zéro dans un autre document.
+  await tool(page, 'hand');
+  await tool(page, 'counter');
+  await expect(page.getByTestId('counter-total')).toContainText('2');
+  await openTestPhoto(page);
+  await tool(page, 'counter');
+  await expect(page.getByTestId('counter-total')).toContainText('0');
+  await page.mouse.click(...(await screen(page, 60, 60)));
+  await expect(page.getByTestId('counter-total')).toContainText('1');
   await page.getByTestId('counter-clear').click();
   await expect(page.getByTestId('counter-total')).toContainText('0');
 });

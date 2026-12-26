@@ -8,7 +8,8 @@ import { clearCounter, counterStore } from './store';
 /*
  * Compteur (Persona Photo) : un clic pose une marque numérotée, glisser la déplace, Alt + clic la
  * retire, Suppr efface tout. Le total s'affiche dans la barre contextuelle. Les marques ne changent
- * pas le document : elles restent à l'écran tant qu'on ne les efface pas.
+ * pas le document : elles restent à l'écran (avec la main, le zoom et la rotation de la vue aussi)
+ * tant qu'on ne les efface pas, et repartent de zéro quand on change de document.
  */
 
 const GRAB = 11;
@@ -68,14 +69,14 @@ function counterDelegate(c: CanvasController): ToolDelegate {
       if (active()) c.requestDraw();
     },
     key(e) {
-      if (active() && (e.key === 'Delete' || e.key === 'Backspace')) {
+      if (active() && e.key === 'Delete') {
         clearCounter();
         return true;
       }
       return false;
     },
     draw(ctx, color) {
-      if (!active()) return;
+      if (!active() && !['hand', 'zoom', 'rotateView'].includes(ui.get().tool)) return;
       const marks = counterStore.get().marks;
       ctx.save();
       ctx.font = '700 11px ui-monospace, monospace';
@@ -94,7 +95,7 @@ function counterDelegate(c: CanvasController): ToolDelegate {
         ctx.fillText(String(i + 1), s.x, s.y + 0.5);
       });
       // Mire qui suit le pointeur : l'endroit de la prochaine marque.
-      if (drag === null && ui.get().cursor !== null && c.lastPointer) {
+      if (active() && drag === null && ui.get().cursor !== null && c.lastPointer) {
         const { x, y } = c.lastPointer;
         ctx.setLineDash([3, 3]);
         for (const [w, stroke] of [
