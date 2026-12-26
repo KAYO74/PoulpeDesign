@@ -283,3 +283,20 @@ test('taille de l’image et de la zone de travail', async ({ page }) => {
   expect(after.width).toBe(300);
   expect(after.children[0].x - after.x).toBeCloseTo(50);
 });
+
+test('pinceau mélangeur : peint la couleur principale et la mélange au calque', async ({ page }) => {
+  await openTestPhoto(page);
+  await selectBackground(page);
+  await page.evaluate(() => (window as any).poulpe.ui.set({ brushColor: '#00ff00' }));
+  await page.getByTestId('tool-mixer').click();
+  await setBrushSize(page, 'mixer', 30);
+  await drag(page, [120, 150], [260, 150], 30);
+  expect(await history(page)).toContain('history.mixer');
+  // Le départ (dans le bleu) devient vert.
+  const start = await pixel(page, 0, 125, 150);
+  expect(start[1]).toBeGreaterThan(start[0] + 40);
+  expect(start[1]).toBeGreaterThan(0x66 + 20);
+  // Plus loin, le pinceau a repris du rouge du carré : moins vert qu'au départ.
+  const end = await pixel(page, 0, 215, 150);
+  expect(end[0]).toBeGreaterThan(start[0]);
+});

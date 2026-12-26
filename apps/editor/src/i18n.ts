@@ -27,6 +27,7 @@ import { enEnvelope, frEnvelope, type MessageKeyEnvelope } from './i18n-envelope
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
 import { enSelBar, frSelBar, type MessageKeySelBar } from './i18n-selbar';
 import { enMeasure, frMeasure, type MessageKeyMeasure } from './i18n-measure';
+import { enMixer, frMixer, type MessageKeyMixer } from './i18n-mixer';
 import { enRotate, frRotate, type MessageKeyRotate } from './i18n-rotate';
 import { enDepthBlur, frDepthBlur, type MessageKeyDepthBlur } from './i18n-depthblur';
 import { enObjectSelect, frObjectSelect, type MessageKeyObjectSelect } from './i18n-objectselect';
@@ -1042,6 +1043,7 @@ export type MessageKey =
   | MessageKeyDepthBlur
   | MessageKeySelBar
   | MessageKeyMeasure
+  | MessageKeyMixer
   | MessageKeyRotate
   | MessageKeyAiUpscale;
 
@@ -1091,6 +1093,7 @@ const en: Record<
     | MessageKeyDepthBlur
     | MessageKeySelBar
     | MessageKeyMeasure
+    | MessageKeyMixer
     | MessageKeyRotate
   >,
   string
@@ -2075,6 +2078,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frDepthBlur,
     ...frSelBar,
     ...frMeasure,
+    ...frMixer,
     ...frRotate,
     ...fr_shapes,
     ...fr_paint,
@@ -2128,6 +2132,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enDepthBlur,
     ...enSelBar,
     ...enMeasure,
+    ...enMixer,
     ...enRotate,
     ...fr_shapes,
     ...en_shapes,
