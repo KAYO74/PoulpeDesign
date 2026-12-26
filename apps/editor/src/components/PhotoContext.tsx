@@ -91,6 +91,7 @@ function BrushFields({ tool }: { tool: ToolId }) {
     tool === 'sharpenBrush' ||
     tool === 'smudge' ||
     tool === 'liquify';
+  const mixer = tool === 'mixer';
   if (tool === 'quickSelect')
     return (
       <Slider
@@ -125,7 +126,7 @@ function BrushFields({ tool }: { tool: ToolId }) {
             onChange={(hardness) => setBrush({ hardness }, tool)}
           />
           <Slider
-            label={t(retouch ? 'ctx.strength' : 'ctx.opacity')}
+            label={t(retouch || mixer ? 'ctx.strength' : 'ctx.opacity')}
             value={b.opacity}
             min={1}
             max={100}
@@ -135,7 +136,7 @@ function BrushFields({ tool }: { tool: ToolId }) {
           />
           {tool !== 'smudge' && tool !== 'liquify' && (
             <Slider
-              label={t('ctx.flow')}
+              label={t(mixer ? 'ctx.wetness' : 'ctx.flow')}
               value={b.flow}
               min={1}
               max={100}

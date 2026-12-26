@@ -27,6 +27,7 @@ import { enEnvelope, frEnvelope, type MessageKeyEnvelope } from './i18n-envelope
 import { enAiUpscale, frAiUpscale, type MessageKeyAiUpscale } from './i18n-aiupscale';
 import { enSelBar, frSelBar, type MessageKeySelBar } from './i18n-selbar';
 import { enMeasure, frMeasure, type MessageKeyMeasure } from './i18n-measure';
+import { enMixer, frMixer, type MessageKeyMixer } from './i18n-mixer';
 import { enRotate, frRotate, type MessageKeyRotate } from './i18n-rotate';
 import { enDepthBlur, frDepthBlur, type MessageKeyDepthBlur } from './i18n-depthblur';
 import { enObjectSelect, frObjectSelect, type MessageKeyObjectSelect } from './i18n-objectselect';
@@ -71,6 +72,7 @@ const fr = {
   'file.recentClear': 'Vider la liste',
   'file.recentMissing':
     'Impossible d’ouvrir {path}. Le fichier a peut-être été déplacé ou supprimé ; il est retiré de la liste.',
+  'file.close': 'Fermer',
   'file.importImage': 'Importer une image ou un SVG…',
   'file.export': 'Exporter',
   'file.exportPng': 'Exporter en PNG…',
@@ -91,6 +93,7 @@ const fr = {
   'edit.cut': 'Couper',
   'edit.copy': 'Copier',
   'edit.paste': 'Coller',
+  'edit.pasteInPlace': 'Coller au même endroit',
   'edit.duplicate': 'Dupliquer',
   'edit.delete': 'Supprimer',
   'edit.selectAll': 'Tout sélectionner',
@@ -151,6 +154,7 @@ const fr = {
   'tool.groupMore': 'Autres outils du groupe (clic droit ou appui long)',
   'view.studioSide': 'Studio',
   'view.resetPanels': 'Réinitialiser les panneaux',
+  'view.hidePanels': 'Masquer les panneaux',
   'workspace.menu': 'Espaces de travail',
   'workspace.empty': 'Créez votre propre espace : outils, panneaux et disposition à votre goût.',
   'workspace.new': 'Nouvel espace de travail…',
@@ -1046,6 +1050,7 @@ export type MessageKey =
   | MessageKeyDepthBlur
   | MessageKeySelBar
   | MessageKeyMeasure
+  | MessageKeyMixer
   | MessageKeyRotate
   | MessageKeyAiUpscale;
 
@@ -1095,6 +1100,7 @@ const en: Record<
     | MessageKeyDepthBlur
     | MessageKeySelBar
     | MessageKeyMeasure
+    | MessageKeyMixer
     | MessageKeyRotate
   >,
   string
@@ -1118,6 +1124,7 @@ const en: Record<
   'file.recentClear': 'Clear list',
   'file.recentMissing':
     'Could not open {path}. The file may have been moved or deleted; it was removed from the list.',
+  'file.close': 'Close',
   'file.importImage': 'Import Image or SVG…',
   'file.export': 'Export',
   'file.exportPng': 'Export as PNG…',
@@ -1137,6 +1144,7 @@ const en: Record<
   'edit.cut': 'Cut',
   'edit.copy': 'Copy',
   'edit.paste': 'Paste',
+  'edit.pasteInPlace': 'Paste in Place',
   'edit.duplicate': 'Duplicate',
   'edit.delete': 'Delete',
   'edit.selectAll': 'Select All',
@@ -1197,6 +1205,7 @@ const en: Record<
   'tool.groupMore': 'More tools in this group (right-click or long press)',
   'view.studioSide': 'Studio',
   'view.resetPanels': 'Reset panels',
+  'view.hidePanels': 'Hide panels',
   'workspace.menu': 'Workspaces',
   'workspace.empty': 'Create your own workspace: tools, panels and layout the way you like.',
   'workspace.new': 'New workspace…',
@@ -2083,6 +2092,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...frDepthBlur,
     ...frSelBar,
     ...frMeasure,
+    ...frMixer,
     ...frRotate,
     ...fr_shapes,
     ...fr_paint,
@@ -2136,6 +2146,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     ...enDepthBlur,
     ...enSelBar,
     ...enMeasure,
+    ...enMixer,
     ...enRotate,
     ...fr_shapes,
     ...en_shapes,
