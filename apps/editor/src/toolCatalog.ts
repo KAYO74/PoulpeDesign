@@ -28,7 +28,7 @@ export const DRAW_GROUPS: ToolId[][] = [
   ['knife', 'scissors', 'corner', 'shapeBuilder', 'vectorCrop'],
   ['vectorFill', 'gradient', 'mesh', 'transparency', 'contour', 'strokeWidth'],
   ['text', 'frameText', 'image'],
-  ['eyedropper', 'stylePicker', 'dimension', 'hand', 'rotateView', 'zoom'],
+  ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
 ];
 
 export const PHOTO_GROUPS: ToolId[][] = [
@@ -64,7 +64,7 @@ export const LAYOUT_GROUPS: ToolId[][] = [
   ['pen'],
   SHAPE_FAMILY,
   ['gradient', 'transparency'],
-  ['eyedropper', 'stylePicker', 'dimension', 'hand', 'rotateView', 'zoom'],
+  ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'hand', 'rotateView', 'zoom'],
 ];
 
 /**
@@ -196,6 +196,7 @@ export const TOOL_CATALOG: { id: 'select' | 'vector' | 'pixel' | 'other'; tools:
       'eyedropper',
       'stylePicker',
       'dimension',
+      'perspectiveGrid',
       'hand',
       'rotateView',
       'zoom',

@@ -342,6 +342,16 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['circle', { cx: '12', cy: '12', r: '2' }],
     ],
   },
+  perspectiveGrid: {
+    lucide: 'perspective',
+    nodes: [
+      ['path', { d: 'M2 10h20' }],
+      ['path', { d: 'M12 10 3 21' }],
+      ['path', { d: 'M12 10v11' }],
+      ['path', { d: 'm12 10 9 11' }],
+      ['circle', { cx: '12', cy: '10', r: '1.5' }],
+    ],
+  },
   dimension: {
     lucide: 'move-horizontal',
     nodes: [

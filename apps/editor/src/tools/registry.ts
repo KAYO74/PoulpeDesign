@@ -14,6 +14,7 @@ import eyedropper from './eyedropper';
 import dimension from './dimension';
 import counter from './counter';
 import measure from './measure';
+import perspectiveGrid from './perspectiveGrid';
 import rotate from './rotate';
 import cursorBadge from './cursorBadge';
 
@@ -31,6 +32,7 @@ export const TOOL_MODULES: ToolModule[] = [
   frames,
   eyedropper,
   measure,
+  perspectiveGrid,
   dimension,
   counter,
   rotate,
