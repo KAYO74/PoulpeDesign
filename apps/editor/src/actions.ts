@@ -108,7 +108,8 @@ export function hasClipboard(): boolean {
   return clipboard !== null;
 }
 
-export function paste(): void {
+/** Colle au même endroit que la copie (Ctrl+Maj+V), sans le décalage de Coller. */
+export function paste(inPlace = false): void {
   if (!clipboard) return;
   const clip = clipboard;
   const abId = editor.getState().activeArtboardId;
@@ -118,7 +119,7 @@ export function paste(): void {
     if (!ab) return;
     const created = clip.nodes.map((n) => {
       const copy = cloneWithNewIds(n);
-      translateNode(copy, 20, 20);
+      if (!inPlace) translateNode(copy, 20, 20);
       ab.children.push(copy);
       return copy.id;
     });
@@ -273,6 +274,24 @@ function recordCmyk(doc: PoulpeDocument): void {
   const keys = Object.keys(map);
   for (const k of keys.slice(0, Math.max(0, keys.length - 200))) delete map[k];
   doc.layout.cmyk = map;
+}
+
+/** Échange le remplissage et le contour (touche X, ou le bouton de la colonne d'outils). */
+export function swapFillStroke(): void {
+  const { doc, selection } = editor;
+  const node = selection.length ? findNode(doc, selection[0])?.node : null;
+  const d = ui.get().defaults;
+  const styled = node && isStyled(node) ? node : null;
+  const fill = styled ? styled.fill : d.fill;
+  const stroke = styled ? styled.stroke.paint : d.stroke.paint;
+  setPaint('fill', stroke);
+  setPaint('stroke', fill);
+}
+
+/** Remplissage blanc, contour noir (touche D). */
+export function defaultFillStroke(): void {
+  setPaint('fill', { type: 'solid', color: '#ffffff' });
+  setPaint('stroke', { type: 'solid', color: '#000000' });
 }
 
 export function setPaint(target: 'fill' | 'stroke', paint: Paint, gesture = false): void {

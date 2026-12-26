@@ -282,6 +282,8 @@ export interface UiState {
   linkFrom: string | null;
   /** Épreuvage CMJN à l'écran. */
   softProof: boolean;
+  /** Tab : masque la colonne d'outils, les panneaux et la barre contextuelle (comme Photoshop et Affinity). */
+  panelsHidden: boolean;
   /** Fichier courant : chemin (bureau) ou nom (navigateur). */
   filePath: string | null;
   dialog: Dialog;
@@ -405,6 +407,7 @@ export const ui = new Store<UiState>({
   busy: null,
   linkFrom: null,
   softProof: false,
+  panelsHidden: false,
   filePath: null,
   dialog: null,
   photoLibrary: false,
