@@ -806,7 +806,7 @@ export const TOOL_KEYS: Record<string, ToolId[]> = {
   y: ['transparency'],
   r: ['vectorFill'],
   t: ['text', 'frameText'],
-  i: ['eyedropper', 'stylePicker'],
+  i: ['eyedropper', 'stylePicker', 'dimension'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -823,7 +823,7 @@ export const LAYOUT_TOOL_KEYS: Record<string, ToolId[]> = {
   l: ['line'],
   g: ['gradient'],
   y: ['transparency'],
-  i: ['eyedropper', 'stylePicker'],
+  i: ['eyedropper', 'stylePicker', 'dimension'],
   h: ['hand'],
   z: ['zoom'],
 };

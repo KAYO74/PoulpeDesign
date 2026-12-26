@@ -342,6 +342,16 @@ export const LUCIDE_TOOLS: Record<string, { lucide: string; nodes: LucideNode[] 
       ['circle', { cx: '12', cy: '12', r: '2' }],
     ],
   },
+  dimension: {
+    lucide: 'move-horizontal',
+    nodes: [
+      ['path', { d: 'M3 6v12' }],
+      ['path', { d: 'M21 6v12' }],
+      ['path', { d: 'M3 12h18' }],
+      ['path', { d: 'm7 9-3 3 3 3' }],
+      ['path', { d: 'm17 9 3 3-3 3' }],
+    ],
+  },
   counter: {
     lucide: 'hash',
     nodes: [
