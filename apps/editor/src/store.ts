@@ -312,7 +312,7 @@ const SETTINGS_KEY = 'poulpe.settings';
 function loadSettings(): Settings {
   const fallback: Settings = {
     theme: 'dark',
-    toolsSide: 'right',
+    toolsSide: 'left',
     toolsColumns: 'auto',
     toolsLayout: 'all',
     toolsLocked: false,
