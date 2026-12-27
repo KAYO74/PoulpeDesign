@@ -87,6 +87,8 @@ test('Note : Échap quitte le champ, Ctrl+Z dans un champ vide défait la pose',
   await page.keyboard.press('Control+z');
   expect(await notes(page)).toHaveLength(0);
   await page.mouse.click(...(await screen(page, 200, 300)));
+  // Le champ prend le focus juste après le clic : on l'attend (machine chargée) avant d'écrire.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe('INPUT');
   await page.keyboard.type('Texte');
   await page.keyboard.press('Escape');
   expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('INPUT');
