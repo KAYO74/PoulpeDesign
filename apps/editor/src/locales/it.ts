@@ -2013,6 +2013,706 @@ const it: Record<string, string> = {
   'brushEditor.secTip': 'Punta',
   'brushEditor.secAngle': 'Angolo e rotondità',
   'brushEditor.secPaint': 'Pittura',
+  'file.recentMissing':
+    "Impossibile aprire {path}. Il file potrebbe essere stato spostato o eliminato; viene rimosso dall'elenco.",
+  'file.unsaved': 'Il documento ha modifiche non salvate. Continuare comunque?',
+  'file.psdSkipped': '{n} livello/i di regolazione di Photoshop non hanno equivalente e vengono ignorati.',
+  'file.invalid': 'Questo file non è un documento Poulpe Design valido.',
+  'file.tooNew':
+    "Questo documento è stato creato con una versione più recente di Poulpe Design. Aggiorna l'app per aprirlo.",
+  'tool.groupMore': 'Altri strumenti del gruppo (clic destro o pressione prolungata)',
+  'workspace.empty': 'Crea la tua area: strumenti, pannelli e disposizione a tuo gusto.',
+  'workspace.toolsHint':
+    'Mescola liberamente: uno strumento pixel porta il documento in modalità Foto, uno vettoriale lo riporta in modalità Disegno, senza uscire dalla tua area.',
+  'workspace.mixedHint': 'Area mista: vettoriale e pixel nella stessa colonna.',
+  'workspace.layoutHint':
+    "La disposizione attuale dei pannelli (ancorati o mobili, posizioni e dimensioni) viene salvata con l'area e aggiornata finché è aperta.",
+  'panel.floatHint': 'Trascina per staccare il pannello (doppio clic: stacca)',
+  'panel.dockHint': 'Trascina per spostare, riportalo sul bordo per ancorarlo (doppio clic: ancora)',
+  'help.aboutText': 'Poulpe Design {version}, app libera di creazione grafica con licenza MPL-2.0.',
+  'hint.select':
+    'clic per selezionare, trascina per spostare. Maiusc aggiunge alla selezione, Alt + trascina duplica, doppio clic su un testo per modificarlo.',
+  'hint.direct':
+    'su un tracciato, sposta i suoi nodi e maniglie; clic su un segmento per aggiungere un nodo, doppio clic per angolare/morbido. Altrimenti seleziona dentro un gruppo.',
+  'hint.pen':
+    'clic per un nodo angolare, trascina per una curva; clic sul primo nodo per chiudere, Invio per terminare.',
+  'hint.pencil': 'disegna a mano libera; il tratto viene smussato al rilascio.',
+  'hint.artboard':
+    "trascina per disegnare un'area di lavoro, o fai clic su un'area di lavoro per selezionarla.",
+  'hint.shape': 'trascina per disegnare. Maiusc mantiene le proporzioni, Alt disegna dal centro.',
+  'hint.text': 'clic per un testo artistico, trascina per un blocco di testo. Esc termina la modifica.',
+  'hint.hand': 'trascina per scorrere. Spazio attiva la mano da qualsiasi strumento.',
+  'hint.zoom': 'clic per ingrandire, Alt + clic per ridurre.',
+  'hint.eyedropper': 'clic per prelevare un colore e applicarlo al riempimento della selezione.',
+  'color.stopHint': 'Clic sulla barra per aggiungere un punto, trascina per spostarlo, Canc per rimuoverlo.',
+  'color.nothing': 'Seleziona un oggetto, o imposta il colore dei nuovi oggetti.',
+  'char.noText': 'Seleziona un testo per impostare i suoi caratteri.',
+  'export.pdfFonts': 'Nel PDF, i testi usano per ora un font standard simile.',
+  'hint.crop':
+    "trascina le maniglie per ritagliare, trascina l'immagine per spostarla nel riquadro. Invio o Esc per terminare.",
+  'draft.body':
+    'Poulpe Design ha conservato una copia di «{name}» ({date}) che non era stata salvata, probabilmente perché la finestra si è chiusa. Vuoi riaprirla?',
+  'export.pdfFontsMissing': 'PDF creato. Font non incorporato, sostituito da un font standard: {fonts}.',
+  'library.framesHint': 'Trascina una foto su una cornice per inserirla.',
+  'library.photosHint':
+    "Una raccolta di foto libere arriverà in una prossima versione. Nel frattempo, importa le tue foto o trascinale sull'area di lavoro.",
+  'library.templateHint':
+    "Un modello riempie l'area di lavoro se è vuota, altrimenti arriva su una nuova area di lavoro.",
+  'library.palettesHint':
+    "Fai clic per ricolorare l'area di lavoro (o la selezione). Fai di nuovo clic per un'altra combinazione.",
+  'library.fontsHint':
+    "Fai clic per applicarlo ai testi dell'area di lavoro (o della selezione). Senza testo, viene aggiunto un titolo.",
+  'library.dragHint': "Fai clic per aggiungere, o trascina sull'area di lavoro.",
+  'resize.hint':
+    'Il contenuto viene riorganizzato: gli sfondi si estendono al nuovo formato, gli oggetti restano vicini al loro bordo e il testo mantiene le proporzioni.',
+  'vector.booleanUnsupported':
+    'Questa operazione richiede forme: converti prima i testi in curve (le immagini non sono supportate).',
+  'vector.fontMissing': 'Font non trovato per la vettorializzazione: {fonts}',
+  'offset.hint':
+    'Crea una copia del contorno, ingrandita (distanza positiva) o ridotta (distanza negativa). Una linea o un tracciato aperto diventa il contorno del suo tratto.',
+  'stroke.arrowHint':
+    'Le frecce appaiono alle estremità di linee e tracciati aperti. Trattini e spazi sono multipli dello spessore.',
+  'effects.none': 'Seleziona un oggetto per aggiungere effetti.',
+  'ctx.penHint': 'Clic: angolo · Trascina: curva · Clic sul primo nodo: chiudi · Invio: termina',
+  'ctx.pencilHint': "Disegna a mano libera; terminare vicino all'inizio chiude la forma.",
+  'ctx.nodeHint':
+    'Clic sul tratto: aggiungi un nodo · Alt+clic: raddrizzalo · Ctrl+clic: eliminalo · [ ]: nodo precedente / successivo',
+  'ctx.frameHint':
+    "Riquadro di testo: l'altezza resta fissa e il testo in eccesso passa al riquadro successivo",
+  'docsetup.size': 'Pagina attiva: {w} × {h} mm ({pw} × {ph} px)',
+  'docsetup.dpiHint':
+    'La risoluzione dà la dimensione reale in stampa; il contenuto non cambia. I formati di stampa sono a 300 dpi.',
+  'docsetup.bleedHint':
+    'Zona che sporge dalla pagina e verrà tagliata dalla tipografia (spesso 3 mm). Fai sporgere sfondi e immagini fin lì.',
+  'export.noBleed': 'Abbondanza (da impostare nelle impostazioni del documento)',
+  'pages.noMaster':
+    'Una pagina mastro contiene ciò che si ripete su più pagine (intestazione, numero di pagina). Trascinala su una pagina per applicarla.',
+  'param.curvesHint':
+    'Trascina un punto per spostarlo, fai clic per aggiungerne uno, doppio clic per rimuoverlo.',
+  'hint.marqueeRect':
+    "trascina per selezionare. Maiusc aggiunge, Alt rimuove, Maiusc + Alt mantiene l'intersezione.",
+  'hint.marqueeEllipse':
+    "trascina per selezionare. Maiusc aggiunge, Alt rimuove, Maiusc + Alt mantiene l'intersezione.",
+  'hint.lasso': 'trascina per circondare la zona da selezionare. Maiusc aggiunge, Alt rimuove.',
+  'hint.magicWand': 'clic per selezionare i pixel di colore simile; la tolleranza si imposta in alto.',
+  'hint.brush': 'dipinge con il colore principale. [ e ] cambiano la dimensione, X scambia i colori.',
+  'hint.eraser': 'cancella i pixel del livello (in una maschera: nasconde).',
+  'hint.fill': 'clic per riempire la zona di colore simile.',
+  'hint.magicEraser':
+    'dipingi su ciò che deve sparire e rilascia: Poulpe Design lo sostituisce con ciò che lo circonda.',
+  'hint.clone': 'Alt + clic per scegliere la sorgente, poi dipingi per copiarla.',
+  'ctx.magicEraserHint': "Dipingi sull'oggetto da cancellare e rilascia.",
+  'photo.cloneNeedSource': 'Alt + clic per scegliere la sorgente del timbro',
+  'photo.needPixelLayer': "Scegli prima un livello di pixel (un'immagine).",
+  'adjustpanel.none': 'Seleziona un livello di regolazione, o aggiungine uno dal menu Regolazioni.',
+  'brush.none': 'Scegli uno strumento di pittura (pennello, gomma, timbro…) per impostare il suo pennello.',
+  'filter.hint':
+    'Il filtro modifica i pixel del livello scelto (solo la selezione, se presente). Per una regolazione modificabile in qualsiasi momento, usa il menu Regolazioni.',
+  'color.outOfGamut': 'Colore fuori gamma CMYK: in stampa uscirà più spento.',
+  'docsetup.colorHint':
+    'In CMYK, il selettore colore si apre in ciano, magenta, giallo, nero e il PDF esce in CMYK. Vista > Prova colore CMYK mostra il risultato stampato.',
+  'file.aiNoPdf':
+    'Questo file Illustrator non ha una parte PDF. In Illustrator, salvalo con «Crea file compatibile PDF».',
+  'file.pdfOpened': 'File aperto: testi, tracciati e immagini sono modificabili.',
+  'file.pdfRasterPages': 'File aperto. {n} pagina/e troppo complessa/e importata/e come immagine.',
+  'export.pdfx': 'PDF/X-4 per la tipografia (CMYK, profilo FOGRA39)',
+  'export.cmykHint':
+    "I colori passano in CMYK con un profilo vicino all'offset patinato (FOGRA39). I colori inseriti in CMYK mantengono i loro valori e il nero puro esce al 100 % di nero.",
+  'export.pdfxFontsMissing':
+    'PDF creato, ma non del tutto conforme a PDF/X: font non incorporato ({fonts}). Vettorializza questi testi o scegli un altro font.',
+  'export.rgbImages': 'PDF creato. {n} immagine/i non hanno potuto passare in CMYK.',
+  'export.psdHint':
+    'Un livello Photoshop per oggetto, i gruppi come gruppi di livelli. Testi e forme arrivano come pixel.',
+  'export.batchHint': 'Scegli le pagine, i formati e le dimensioni: tutto viene riunito in un file ZIP.',
+  'hint.polyLasso':
+    "clic per posizionare ogni angolo; doppio clic, Invio o clic sul primo punto per chiudere. Backspace rimuove l'ultimo punto.",
+  'hint.quickSelect': 'dipingi sulla zona: la selezione si estende ai colori simili. Alt rimuove.',
+  'hint.heal':
+    'Alt + clic per scegliere la sorgente, poi dipingi: la texture viene copiata e prende la luce della zona ritoccata.',
+  'hint.smudge': 'dipingi per spalmare i colori, come con il dito.',
+  'hint.liquify': 'dipingi per deformare: spingi, vortice, gonfia o pizzica (tasti da 1 a 4). Alt inverte.',
+  'hint.straighten': "traccia una linea lungo l'orizzonte o un muro: il livello ruota per renderla dritta.",
+  'hint.perspective':
+    'clic sul livello, poi posiziona i quattro angoli su un oggetto che dovrebbe essere rettangolare e premi Invio.',
+  'ctx.perspectiveDrag': "Posiziona gli angoli sull'oggetto, poi Applica (Invio).",
+  'lut.invalid': 'Impossibile leggere questo file LUT (sono supportati solo file .cube 3D).',
+  'size.resampleHint':
+    'I livelli di pixel vengono ricalcolati alla nuova dimensione (il file diventa più leggero riducendo).',
+  'size.imageHint': "Tutto il contenuto dell'area di lavoro viene ingrandito o ridotto.",
+  'size.canvasHint':
+    "L'area di lavoro cambia dimensione, il contenuto non si muove rispetto al punto di ancoraggio.",
+  'ctx.cornerHint': 'Trascina da un angolo per arrotondarlo, Alt per tutti gli angoli',
+  'ctx.scissorsHint': 'Fai clic su un contorno per aprirlo in quel punto',
+  'ctx.knifeHint': 'Traccia una linea attraverso una forma per tagliarla in due',
+  'ctx.shapeBuilderHint': 'Traccia una linea attraverso più forme per unirle, Alt per sottrarre',
+  'library.docStylesHint': "L'aspetto di un oggetto, da riapplicare con un clic.",
+  'library.symbolsHint': 'Un contenuto riutilizzabile: modificalo una volta e tutte le copie lo seguono.',
+  'char.featureExportOnly':
+    "Queste funzioni appaiono all'esportazione (SVG, PDF) e in curve, non sullo schermo.",
+  'char.columnsFixed': 'Le colonne richiedono un riquadro di larghezza fissa.',
+  'ai.intro':
+    "Collega un'IA online con la tua chiave API, o un modello installato su questo computer (Ollama, LM Studio). Le chiavi restano su questo computer.",
+  'ai.keyDesktop': 'Le chiavi sono conservate nel portachiavi sicuro del sistema.',
+  'ai.keyBrowser':
+    "Versione browser: le chiavi sono salvate in questo browser. Preferisci l'app desktop su un computer condiviso.",
+  'ai.testOk': 'Connessione riuscita: {n} modelli',
+  'ai.needProvider': "Collega prima un'IA in Preferenze › IA.",
+  'ai.needImageProvider':
+    'Nessuna IA di immagini collegata. OpenAI, Google Gemini o un servizio compatibile OpenAI possono generare immagini.',
+  'aiupscale.hint':
+    "Aggiunge pixel e dettagli al livello (le sue dimensioni nel documento non cambiano). Calcolo sul tuo computer: diversi minuti per un'immagine grande.",
+  'aiupscale.tooBig': 'Immagine troppo grande per questo ingrandimento (oltre 6 milioni di pixel).',
+  'aiupscale.failed': 'Non è stato possibile ingrandire.',
+  'aiupscale.modelMissing': 'Il modello di ingrandimento non è presente in questa installazione.',
+  'anim.noSelection':
+    "Scegli oggetti da animare. Riproduzione ed esportazione mostrano tutta l'area di lavoro.",
+  'anim.empty': 'Nessun oggetto è animato in questa area di lavoro.',
+  'anim.tooLong': 'La GIF si ferma a {s} s (oltre sarebbe troppo pesante).',
+  'fgal.hint': "Scegli un filtro: poi ne regolerai l'effetto con un'anteprima sulla foto.",
+  'colorvar.hint':
+    'Una variabile ha un colore per modalità (chiaro, scuro…). Collega oggetti dal pannello Colore: cambiare modalità li ricolora tutti in una volta.',
+  'colorvar.empty': 'Nessuna variabile. Aggiungine una, poi collega oggetti dal pannello Colore.',
+  'colorvar.new': 'Nuova variabile di questo colore',
+  'edit.contentAwareScale': 'Scala in base al contenuto…',
+  'history.contentScale': 'Scala in base al contenuto',
+  'contentscale.title': 'Scala in base al contenuto',
+  'contentscale.hint':
+    'Cambia la dimensione del livello lasciando intatti i dettagli (volti, oggetti): il cielo e gli sfondi uniti assorbono la modifica.',
+  'contentscale.failed': 'Non è stato possibile scalare.',
+  'hint.counter': 'clic per posizionare un segno numerato, trascina per spostarlo, Alt+clic per rimuoverlo.',
+  'tip.counter.desc': "Conta gli oggetti in un'immagine.",
+  'tip.counter.how':
+    '**Clic** per posizionare un segno, **trascina** per spostarlo, **Alt**+**clic** per rimuoverlo, **Canc** per cancellare tutto.',
+  'depthblur.hint':
+    "Fai clic sull'anteprima per scegliere ciò che resta nitido: ciò che è più vicino o più lontano diventa sfocato. Calcolo sul tuo computer.",
+  'depthblur.preview': 'Anteprima: fai clic per scegliere il piano nitido',
+  'depthblur.failed': 'Non è stato possibile applicare la sfocatura obiettivo.',
+  'depthblur.modelMissing': 'Il modello di profondità non è presente in questa installazione.',
+  'develop.hint': 'Sposta un cursore: sopra la foto viene creato un livello «Sviluppa».',
+  'hint.dimension':
+    "trascina da un punto all'altro per posizionare una quota. Maiusc aggancia l'angolo a passi di 15°.",
+  'tip.dimension.desc': 'Posiziona una quota: una linea con la sua lunghezza scritta.',
+  'tip.dimension.how':
+    "**Trascina** da un punto all'altro. **Maiusc** aggancia l'angolo a passi di 15°. La quota è un gruppo: cambia testo o colore come il resto.",
+  'file.unsavedAll': 'Alcuni documenti hanno modifiche non salvate. Continuare comunque?',
+  'file.dropUnsupported': 'Formato non supportato: {name}',
+  'envelope.hint':
+    'Le forme e i tracciati selezionati seguono la curva scelta. Testi e immagini non vengono deformati.',
+  'repeat.hint': 'Crea copie della selezione, in un gruppo sopra. Gli originali non si muovono.',
+  'fusion.hintExposure':
+    'Mescola foto della stessa inquadratura scattate con esposizioni diverse: si tiene il meglio di ciascuna.',
+  'fusion.hintFocus':
+    "Impila foto della stessa inquadratura messe a fuoco a distanze diverse: ogni zona proviene dall'immagine in cui è nitida.",
+  'hint.perspectiveGrid':
+    "clic per posizionare la griglia, trascina un punto di fuga o l'orizzonte per spostarli, Alt+clic per rimuoverla.",
+  'tip.perspectiveGrid.desc': 'Rette di fuga per disegnare in prospettiva.',
+  'tip.perspectiveGrid.how':
+    "**Clic** per posizionare la griglia, **trascina** un punto di fuga o l'orizzonte per spostarli, **Alt**+**clic** per rimuoverla.",
+  'heic.unreadable': 'Questa foto HEIC è illeggibile o danneggiata.',
+  'heic.tooBig': 'Questa foto HEIC è troppo grande (oltre 100 milioni di pixel).',
+  'heic.unsupported':
+    "Questa foto HEIC usa una variante non ancora supportata (ad esempio 10 bit o un'immagine composta). Esportala in JPEG dal tuo dispositivo.",
+  'help.tab.switch': 'Vengo da Photoshop / Illustrator',
+  'switch.using': 'I tasti di {app} sono attivi.',
+  'switch.c1':
+    "Le Persona (Vettoriale, Pixel, Impaginazione) sostituiscono il passaggio da un'app all'altra: stesso documento, altri strumenti.",
+  'switch.c2': 'I livelli di regolazione e i filtri dinamici restano modificabili, come in Photoshop.',
+  'switch.c3': 'Ctrl+K cerca qualsiasi comando per nome.',
+  'switch.c4': 'I file PSD e .ai si aprono; si può salvare in PSD.',
+  'livefilter.hint':
+    'Il filtro agisce solo su questo livello e resta modificabile: fai doppio clic su di esso nel pannello Livelli per regolarlo di nuovo.',
+  'history.removeLiveFilter': 'Eliminazione del filtro dinamico',
+  'link.missing': "{n} immagine/i collegata/e non trovata/e: viene mantenuta l'immagine incorporata.",
+  'raw.beforeAfterHint': 'Confronta con la foto originale (tasto \\)',
+  'raw.copyHint': "Conserva queste impostazioni per incollarle su un'altra foto RAW",
+  'raw.pasteHint': 'Applica le impostazioni copiate a questa foto',
+  'raw.localHint': 'Trascina sulla foto per posizionare la maschera.',
+  'raw.unreadable': 'Questo file RAW non è riconosciuto (fotocamera o formato non ancora supportati).',
+  'contentfill.hint':
+    "La selezione viene ricostruita in base all'immagine circostante. L'anteprima appare nel documento.",
+  'blend.hint':
+    'Il livello sfuma dove la sua luminosità, o quella di ciò che sta sotto, esce dagli intervalli. Allontana le due metà di una maniglia per un passaggio morbido.',
+  'warp.hint':
+    "Trascina i punti della griglia: l'immagine segue. Scegli una griglia più fine per ritocchi più locali.",
+  'slices.fromSelection': 'Sezioni dei livelli selezionati',
+  'slices.empty':
+    "Una sezione è un livello o un'area di lavoro esportata con un clic, in più formati e dimensioni. Seleziona dei livelli e crea le loro sezioni.",
+  'slices.export': 'Esporta le sezioni ({n} file)',
+  'snapshot.empty': 'Nessuna istantanea. Il pulsante + conserva lo stato attuale del documento.',
+  'channels.load': 'Carica come selezione (Maiusc: aggiungi, Alt: rimuovi)',
+  'channels.save': 'Salva la selezione come canale',
+  'channels.empty': 'Nessun canale alfa. Il pulsante + salva la selezione.',
+  'hint.colorSampler':
+    'clic per posizionare un punto di misura (massimo 4), trascina per spostarlo, Alt+clic per rimuoverlo.',
+  'hint.ruler': "trascina per misurare una distanza e un angolo. Maiusc aggancia l'angolo a passi di 15°.",
+  'tip.colorSampler.desc': 'Segui il colore di quattro punti alla volta.',
+  'tip.colorSampler.how':
+    '**Clic** per posizionare un punto, **trascina** per spostarlo, **Alt+clic** per rimuoverlo.',
+  'tip.ruler.desc': 'Misura una distanza e un angolo.',
+  'tip.ruler.how': "**Trascina** per tracciare. **Maiusc** aggancia l'angolo a passi di 15°.",
+  'measure.empty': "Nessun punto: fai clic sull'immagine.",
+  'measure.rulerEmpty': "Trascina sull'immagine per misurare.",
+  'hint.mixer': 'trascina per dipingere il colore principale e mescolarlo ai colori del livello.',
+  'tip.mixer.desc': "Mescola la pittura ai colori dell'immagine, come pittura fresca.",
+  'tip.mixer.how':
+    '**Trascina** per dipingere e mescolare. **Umidità**: più è alta, più il pennello riprende i colori attraversati. **Maiusc**+**clic**: tratto dritto.',
+  'hint.note': 'clic per posizionare una nota, trascina per spostarla, Alt+clic per rimuoverla.',
+  'tip.note.desc': 'Lascia un commento sul documento, mai esportato.',
+  'tip.note.how':
+    '**Clic** per posizionare una nota e scriverla nella barra in alto, **trascina** per spostarla, **Alt**+**clic** o il pulsante Elimina per rimuoverla.',
+  'note.empty': "Fai clic sull'immagine per posizionare una nota.",
+  'hint.objectSelect':
+    "fai clic su un oggetto: viene selezionato con l'IA. Maiusc aggiunge, Alt rimuove. La prima volta, l'immagine viene analizzata.",
+  'tip.objectSelect.desc': "Fai clic su un oggetto per selezionarlo; l'IA trova i suoi contorni.",
+  'smart.objectModelMissing': 'I modelli di selezione oggetto non sono presenti in questa installazione.',
+  'palette.placeholder': "Digita uno strumento, un menu o un'azione (es. sfocatura, esporta, penna)…",
+  'palette.hint': '↑ ↓ per scegliere · Invio per eseguire · Esc per chiudere',
+  'panorama.hint':
+    "Scegli foto scattate di seguito, che si sovrappongono in parte (almeno un terzo). Vengono unite da sinistra a destra, poi dall'alto in basso.",
+  'panorama.exposure': 'Uniforma la luminosità tra le foto',
+  'panorama.perspective': 'Correggi la prospettiva (foto scattate ruotando la fotocamera)',
+  'panorama.wide': 'Vista molto ampia (oltre 100°, fino a 360°): proiezione cilindrica',
+  'panorama.noOverlap': 'Le foto {a} e {b} non si sovrappongono abbastanza.',
+  'panorama.tooFew': 'Scegli almeno due foto.',
+  'plib.openFolderHint':
+    'Lavora direttamente nella cartella: nulla viene copiato, le foto restano dove sono.',
+  'plib.importing': 'Importazione delle foto: {done} su {total}',
+  'plib.importFailed': '{n} file ignorato/i (non è una foto o è illeggibile)',
+  'plib.emptyHint':
+    'Importa foto o una cartella, o trascinale qui. Restano nella libreria al prossimo avvio.',
+  'plib.noMatch': 'Nessuna foto corrisponde ai filtri.',
+  'plib.search': 'Cerca (nome, parola chiave, fotocamera)',
+  'plib.removeConfirm': 'Rimuovere {n} foto dalla libreria? I file sul tuo disco non vengono toccati.',
+  'plib.missing': 'Foto non trovata (spostata, rinominata o accesso negato): riapri la sua cartella.',
+  'plib.exportHint':
+    '{n} foto verranno sviluppate, ridotte e riunite in un file ZIP. Gli originali non vengono toccati.',
+  'plib.exportWatermarkHint': 'Testo in basso a destra (facoltativo)',
+  'plib.exportCopied': 'RAW: applica le impostazioni copiate',
+  'plib.exporting': 'Esportazione delle foto: {done} su {total}',
+  'plib.exportedSome': '{n} foto esportata/e, {failed} ignorata/e',
+  'plib.exportFailed': 'Nessuna foto esportata ({n} illeggibile/i)',
+  'plib.shortcuts':
+    'Scorciatoie: da 0 a 5 valutazione · P scegli · X scarta · U senza contrassegno · da 6 a 9 colore · Invio apri · Canc rimuovi',
+  'prefs.memoryBudgetNote':
+    'Oltre, Poulpe Design libera gli annullamenti più vecchi e le sue cache. La misura è reale su Windows e in Chrome o Edge; su macOS e Linux si applicano solo il limite della cronologia e la cache.',
+  'prefs.memoryFreed': 'Memoria quasi piena: gli annullamenti più vecchi sono stati liberati.',
+  'prefs.historyNote': '0: illimitato. Meno passaggi, meno memoria usata.',
+  'prefs.gpu.cpu': 'Solo processore (senza scheda grafica)',
+  'prefs.gpuNoteDesktop':
+    'Il motore Rust (filtri e regolazioni delle immagini grandi) cambia scheda subito. La visualizzazione, al prossimo avvio: su Windows e Linux, Poulpe Design lo chiede al motore di visualizzazione; su macOS, sceglie il sistema.',
+  'prefs.gpuNoteWeb':
+    "In un browser è lui a scegliere la scheda grafica: impostazione disponibile nell'app desktop.",
+  'prefs.restartNeeded': 'Riavvia Poulpe Design per applicare questa modifica.',
+  'prefs.threadsNote': 'Usati dal ritaglio automatico ({cores} core su questo computer).',
+  'prefs.threadsNative':
+    'I filtri e le regolazioni pesanti passano dal motore Rust, che usa tutti i {cores} core. Il resto viene calcolato su un solo thread.',
+  'prefs.threadsUnavailable': 'Il calcolo su più core non è disponibile qui: viene usato un solo thread.',
+  'prefs.autosaveNote': 'Un documento non salvato viene proposto alla riapertura se Poulpe Design si chiude.',
+  'prefs.perfMeter': 'Immagini al secondo e memoria nella barra di stato',
+  'prefs.layersOrderNote':
+    'Trascina i livelli nel pannello Livelli per riordinarli, o usa questi comandi (menu Livello > Ordine e Disponi, e clic destro). Fai clic su una scorciatoia per cambiarla.',
+  'prefs.importError': 'Questo file non contiene preferenze di Poulpe Design.',
+  'prefs.backupNote':
+    'Impostazioni, scorciatoie, lingua, pannelli e aree di lavoro, per ritrovarli su un altro computer.',
+  'prefs.resetAllConfirm':
+    "Ripristinare tutte le impostazioni, scorciatoie, pannelli e aree di lavoro come all'installazione? I tuoi documenti non vengono toccati.",
+  'diag.intro': 'Verifica la scheda grafica, il processore e la memoria visti da Poulpe Design.',
+  'diag.software':
+    "Rendering software: nessuna scheda grafica in uso. Aggiorna il driver, o verifica l'accelerazione hardware.",
+  'diag.engineWasm': 'Versione {version} · {n} calcoli, {ms} ms in media',
+  'diag.gpuMasked': 'nome nascosto dal motore web (vedi il motore Rust qui sotto)',
+  'diag.cacheUse': '{used} MB usati su {budget} MB ({n} immagini)',
+  'diag.benchNote': "Disegna 1 000 oggetti più volte, poi lascia il documento com'era.",
+  'help.start.1':
+    'Poulpe Design ha tre Persona, come Affinity: Disegno (vettoriale), Foto (pixel e ritocco) e Impaginazione (pagine e testi). Cambia con i pulsanti in alto a sinistra o il menu Vista.',
+  'help.start.2':
+    'Gli strumenti sono nella colonna a sinistra (o a destra: Vista > Strumenti). I pannelli (Livelli, Colore, Effetti…) si spostano, si staccano e si ridimensionano.',
+  'help.start.3':
+    'Salva nel formato .poulpe per mantenere tutto modificabile. File > Esporta crea un PNG, JPEG, SVG, PDF o PSD.',
+  'help.start.4':
+    "Tutte le impostazioni dell'app (memoria, scheda grafica, scorciatoie, tema) si trovano in Modifica > Preferenze.",
+  'help.faq.a1':
+    'Trascinali nel pannello Livelli, o usa Livello > Ordine (o Disponi): In primo piano, Porta avanti, Porta indietro, Sullo sfondo, anche con il clic destro.',
+  'help.faq.a2':
+    "Apri Modifica > Preferenze > Diagnostica per verificare che la scheda grafica sia usata. In Prestazioni, scegli il profilo Potenza, oppure abbassa la qualità dell'anteprima e il numero di annullamenti su un computer modesto.",
+  'help.faq.q3': 'Ho chiuso senza salvare, il mio lavoro è perso?',
+  'help.faq.a3':
+    'No, se il salvataggio automatico delle bozze è attivo (Preferenze > Prestazioni): Poulpe Design propone di riaprire il documento al lancio successivo.',
+  'help.faq.a4':
+    'Aiuto > Scorciatoie da tastiera, o Preferenze > Scorciatoie: fai clic sulla scorciatoia e premi i nuovi tasti.',
+  'help.faq.q5': 'Come ritrovo le mie impostazioni su un altro computer?',
+  'help.faq.a5': "Preferenze > Avanzate > Esporta le preferenze, poi Importa sull'altro computer.",
+  'help.faq.q6': 'Poulpe Design invia i miei file su Internet?',
+  'help.faq.a6':
+    'No. Tutto avviene sul tuo computer, anche la gomma magica e il ritaglio. Solo la ricerca di aggiornamenti si connette a GitHub.',
+  'help.perf.1':
+    'Memoria: Poulpe Design non può riservare memoria come Photoshop, ma rispetta un budget. Oltre, dimentica gli annullamenti più vecchi e svuota le sue cache.',
+  'help.perf.2':
+    "Scheda grafica: la visualizzazione passa dal motore web del tuo sistema. Su Windows e Linux, l'app desktop può chiedergli la scheda dedicata o il risparmio energetico, o disattivare l'accelerazione se un driver dà problemi. Su macOS, sceglie il sistema.",
+  'help.perf.3':
+    "Processore: i calcoli pesanti (ritaglio) girano fuori dall'interfaccia e possono usare più core.",
+  'help.perf.4':
+    'La diagnostica (Aiuto > Impostazioni, scheda Diagnostica) mostra ciò che Poulpe Design vede del tuo computer, e si copia per segnalare un problema.',
+  'hint.rotateView':
+    "trascina per ruotare l'area di lavoro, Maiusc aggancia a 15°, doppio clic per raddrizzare.",
+  'tip.rotateView.desc': "Ruota l'area di lavoro senza toccare il documento.",
+  'tip.rotateView.how':
+    '**Trascina** per ruotare, **Maiusc** per agganciare a 15°, **doppio clic** per raddrizzare.',
+  'rotate.hint': 'Ruota solo la vista, non il documento.',
+  'selbar.label': 'Azioni rapide sulla selezione',
+  'selbar.pref': 'Barra delle azioni sotto la selezione',
+  'cursors.simple': 'Cursori semplici del sistema (clic sempre sotto la punta)',
+  'cmdtip.arrange.alignBottom': 'Allinea il fondo degli oggetti scelti.',
+  'cmdtip.arrange.alignHCenter': 'Centra gli oggetti scelti sulla stessa linea verticale.',
+  'cmdtip.arrange.alignLeft': 'Allinea il bordo sinistro degli oggetti scelti.',
+  'cmdtip.arrange.alignRight': 'Allinea il bordo destro degli oggetti scelti.',
+  'cmdtip.arrange.alignTop': 'Allinea la parte alta degli oggetti scelti.',
+  'cmdtip.arrange.alignVCenter': 'Centra gli oggetti scelti sulla stessa linea orizzontale.',
+  'cmdtip.arrange.back': "Manda l'oggetto in fondo, dietro gli altri.",
+  'cmdtip.arrange.backward': "Porta l'oggetto indietro di un livello.",
+  'cmdtip.arrange.distributeH': 'Distribuisce regolarmente gli oggetti scelti, da sinistra a destra.',
+  'cmdtip.arrange.distributeV': "Distribuisce regolarmente gli oggetti scelti, dall'alto in basso.",
+  'cmdtip.arrange.flipH': "Rifletti l'oggetto come in uno specchio, da sinistra a destra.",
+  'cmdtip.arrange.flipV': "Rifletti l'oggetto come in uno specchio, dall'alto in basso.",
+  'cmdtip.arrange.forward': "Porta l'oggetto avanti di un livello.",
+  'cmdtip.arrange.front': "Porta l'oggetto in primo piano, sopra gli altri.",
+  'cmdtip.arrange.rotateLeft': "Ruota l'oggetto di un quarto di giro a sinistra.",
+  'cmdtip.arrange.rotateRight': "Ruota l'oggetto di un quarto di giro a destra.",
+  'cmdtip.document.setup': 'Cambia dimensione, unità e risoluzione del documento.',
+  'cmdtip.edit.redo': 'Ripristina ciò che hai appena annullato.',
+  'cmdtip.geometry.divide': 'Taglia le forme dove si incrociano.',
+  'cmdtip.geometry.exclude': 'Mantiene solo le zone che non si sovrappongono.',
+  'cmdtip.geometry.intersect': 'Mantiene solo la zona comune alle forme.',
+  'cmdtip.geometry.subtract': 'Rimuove dalla forma inferiore la zona coperta da quella superiore.',
+  'cmdtip.geometry.unite': 'Fonde le forme in una sola.',
+  'cmdtip.layer.addMask': 'Aggiunge una maschera per nascondere una parte del livello senza cancellarla.',
+  'cmdtip.layer.clip': 'Limita il livello alla forma del livello sottostante.',
+  'cmdtip.layer.group': 'Mette i livelli scelti in un gruppo.',
+  'cmdtip.layer.newPixel': 'Crea un livello vuoto su cui dipingere.',
+  'cmdtip.pages.addMaster': 'Aggiunge una pagina mastro, ripetuta sulle altre pagine.',
+  'cmdtip.select.invert': 'Seleziona tutto ciò che non è selezionato.',
+  'cmdtip.slices.export': 'Esporta le sezioni come file immagine.',
+  'cmdtip.slices.fromArtboards': 'Crea una sezione per ogni area di lavoro.',
+  'cmdtip.slices.fromSelection': 'Crea una sezione attorno alla selezione.',
+  'cmdtip.text.link': "Collega due riquadri: il testo continua dall'uno all'altro.",
+  'tip.gradient.desc': 'Applica una sfumatura al riempimento degli oggetti selezionati.',
+  'tip.gradient.how':
+    "**Trascina** sull'oggetto per regolare la direzione della sfumatura, **+Maiusc** a passi di 45°. **Clic** su un oggetto per selezionarlo.",
+  'tip.transparency.desc': 'Sfuma gradualmente il riempimento fino alla trasparenza.',
+  'tip.transparency.how':
+    "**Trascina** sull'oggetto: dal lato opaco al lato trasparente, **+Maiusc** a passi di 45°.",
+  'tip.contour.desc': 'Ingrandisci o riduci la forma degli oggetti spostando il loro tracciato.',
+  'tip.contour.how':
+    "**Trascina** verso destra per ingrandire, verso sinistra per ridurre. **+Alt** mantiene l'originale e crea il contorno accanto.",
+  'tip.strokeWidth.desc': 'Fai variare lo spessore del tratto lungo il tracciato.',
+  'tip.strokeWidth.how':
+    '**Trascina** da un punto del tratto: più lontano, il tratto è più spesso in quel punto, più vicino è più sottile.',
+  'tip.select.desc': 'Seleziona oggetti, spostali, ruotali e ridimensionali.',
+  'tip.select.how':
+    '**Clic** su un oggetto per selezionarlo, **+Maiusc** per aggiungerlo alla selezione. **Trascina** nel vuoto per selezionare con un riquadro. **Trascina**+**Alt** su un oggetto lo duplica. **Clic** nel vuoto deseleziona.',
+  'tip.direct.desc': 'Modifica i nodi e le curve dei tracciati.',
+  'tip.direct.how':
+    '**Clic** su un nodo per selezionarlo, **+Maiusc** per aggiungerlo. **Clic** sul tratto aggiunge un nodo, **+Alt** raddrizza il segmento, **+Ctrl** lo elimina. **Clic**+**Alt** su un nodo lo rende angolare. **Trascina** nel vuoto: riquadro di selezione, **+Alt**: lazo. **Trascina**+**clic destro** rimuove i nodi. **[** e **]**: nodo precedente o successivo. **Clic destro** su un nodo: le sue azioni.',
+  'tip.artboard.desc': 'Aggiungi aree di lavoro al documento, spostale e ridimensionale.',
+  'tip.artboard.how':
+    "**Trascina** nel vuoto per creare un'area di lavoro. **Trascina** un'area di lavoro per spostarla.",
+  'tip.pen.how':
+    "**Clic** per posizionare un nodo angolare, **trascina** per un nodo morbido. **+Maiusc** vincola l'angolo. **Clic** sul primo nodo chiude il tracciato. **Invio** o **Esc** per terminare.",
+  'tip.pencil.desc': 'Disegna a mano libera; il tracciato viene smussato.',
+  'tip.rect.how':
+    "**Trascina** per creare, **+Maiusc** per proporzioni uguali, **+Ctrl** dal centro, **+Alt** ignora l'aggancio.",
+  'tip.line.how': '**Trascina** per creare, **+Maiusc** per angoli di 45°.',
+  'tip.scissors.how': '**Clic** sul contorno di un tracciato per aprirlo in quel punto.',
+  'tip.knife.how': '**Trascina** attraverso le forme per tagliarle, **+Maiusc** per angoli di 45°.',
+  'tip.corner.desc': 'Arrotonda o smussa gli angoli dei tracciati.',
+  'tip.corner.how':
+    '**Trascina** da un angolo per arrotondarlo, **+Alt** per tutti gli angoli insieme. **Clic** su un angolo applica il raggio scelto.',
+  'tip.shapeBuilder.how':
+    '**Trascina** attraverso le forme per unirle, **+Alt** per rimuovere le parti attraversate.',
+  'tip.text.desc': 'Scrivi testo artistico o testo in un riquadro.',
+  'tip.text.how':
+    "**Clic** per un testo artistico, **trascina** per un'area di testo. **Clic** su un testo esistente per modificarlo.",
+  'tip.eyedropper.how': '**Clic** per prelevare il colore e applicarlo alla selezione.',
+  'tip.hand.how': '**Trascina** per spostare la vista. **Spazio** attiva la vista da qualsiasi strumento.',
+  'tip.zoom.how': '**Clic** per ingrandire, **+Alt** per ridurre.',
+  'tip.marqueeRect.desc': "Seleziona un'area rettangolare di pixel.",
+  'tip.marqueeEllipse.desc': "Seleziona un'area ellittica di pixel.",
+  'tip.marqueeRow.desc': 'Seleziona una riga di pixel su tutta la larghezza.',
+  'tip.marqueeCol.desc': "Seleziona una colonna di pixel su tutta l'altezza.",
+  'tip.lasso.desc': "Seleziona un'area di pixel a mano libera.",
+  'tip.polyLasso.desc': "Seleziona un'area di pixel come poligono.",
+  'tip.magicWand.desc': 'Seleziona i pixel di colore simile.',
+  'tip.quickSelect.desc': 'Dipingi per selezionare una zona; i suoi bordi vengono trovati automaticamente.',
+  'tip.magicEraser.desc': 'Cancella un oggetto ricostruendo lo sfondo attorno.',
+  'tip.heal.desc': 'Correggi gli errori sfumando la texture vicina.',
+  'tip.clone.how': '**Clic**+**Alt** per scegliere la sorgente, poi **trascina** per dipingere.',
+  'tip.straighten.how': '**Trascina** lungo una linea che deve essere dritta.',
+  'node.transform': 'Trasforma i nodi selezionati con un riquadro',
+  'node.orientation': 'Mostra la direzione del tracciato (ultimo segmento in rosso)',
+  'node.joinNothing': 'Niente da unire: seleziona due estremità di curve aperte.',
+  'tour.s1.text':
+    'Foto per ordinare le tue foto, Vettoriale per disegnare, Pixel per ritoccare, Impaginazione per i documenti ed Esporta per consegnare. Gli strumenti cambiano con la scheda.',
+  'tour.s2.text':
+    "Digita ciò che vuoi fare («sfocatura», «esporta», «penna»): Poulpe trova lo strumento o l'azione, con la sua scorciatoia. Il campo in alto a destra fa lo stesso.",
+  'tour.s3.text':
+    'Colore, livelli, cronologia… Trascina un pannello dove vuoi, o nascondilo dal menu Finestra. La tua disposizione viene ricordata.',
+  'tour.s4.text':
+    'Il «+» accanto al nome del documento apre una nuova scheda: ogni progetto conserva il suo contenuto. Aprire un file non cancella più ciò su cui lavoravi.',
+  'tour.s5.text':
+    'Vieni da Photoshop o Illustrator? Una pagina indica dove trovare ogni strumento, e i tasti dei loro strumenti si scelgono in Aiuto > Scorciatoie da tastiera.',
+  'tour.s5.link': 'Apri «Vengo da Photoshop / Illustrator»',
+  'tour.s6.text':
+    'Ctrl+S salva il tuo progetto (.poulpe), il pulsante Esporta in alto a destra crea PNG, JPEG, SVG, PDF o PSD. Rivedi questo tour quando vuoi dal menu Aiuto.',
+  'loaderr.text':
+    "Impossibile caricare questa finestra. L'app è forse stata appena aggiornata: ricarica la pagina per continuare. Il tuo lavoro non va perso finché la pagina resta aperta.",
+  'smart.modelMissing': 'Il modello di ritaglio non è presente in questa installazione.',
+  'ext.intro':
+    "Un'estensione aggiunge comandi al menu Estensioni. Gira isolata: può modificare il documento aperto, ma non ha accesso ai tuoi file né a Internet.",
+  'ext.safety':
+    'Installa solo estensioni di persone di cui ti fidi: possono modificare o eliminare oggetti del documento (Ctrl+Z annulla).',
+  'ext.invalid': "Questo file non è un'estensione valida: {message}",
+  'ext.loadFailed': "Impossibile avviare l'estensione «{name}».",
+  'ext.noDocumentAccess': 'Il documento si può modificare solo durante un comando.',
+  'ext.noManifest': 'Manca la chiamata poulpe.extension({ id, name, version }).',
+  'macro.help':
+    "Fai clic su Registra, esegui le tue operazioni (filtri, regolazioni, comandi di menu), poi su Termina. La macro si riproduce poi con un clic su un'altra immagine o un altro oggetto.",
+  'macro.playedSkipped': 'Macro «{name}» riprodotta; {n} passaggi non erano applicabili qui.',
+  'macro.invalid': 'Questo file non è una macro di Poulpe Design.',
+  'shortcuts.hint':
+    'Fai clic su una scorciatoia e premi i tasti desiderati. Backspace rimuove la scorciatoia, Esc annulla.',
+  'shortcuts.needModifier': 'Aggiungi Ctrl o Alt: le singole lettere sono riservate agli strumenti.',
+  'update.available': 'Poulpe Design {version} è disponibile. Hai la versione {current}.',
+  'update.none': 'Poulpe Design è aggiornato (versione {version}).',
+  'update.error': "Impossibile verificare o installare l'aggiornamento. Riprova più tardi.",
+  'update.web': 'La versione online di Poulpe Design è sempre aggiornata.',
+  'tip.roundRect.desc': 'Disegna rettangoli con gli angoli arrotondati.',
+  'tip.callout.desc': 'Disegna fumetti.',
+  'tip.pie.desc': 'Disegna spicchi.',
+  'tip.vectorBrush.desc': 'Dipingi a mano libera tratti vettoriali di spessore variabile.',
+  'tip.vectorFill.desc': 'Riempi una zona chiusa formata da più oggetti: diventa una nuova forma.',
+  'tip.vectorCrop.desc': 'Ritaglia qualsiasi oggetto o gruppo senza cancellare nulla.',
+  'tip.stylePicker.desc': 'Copia lo stile di un oggetto (colori, contorno, effetti) e applicalo ad altri.',
+  'tip.frameText.desc':
+    'Crea riquadri di testo: il testo va a capo e può scorrere da un riquadro al successivo.',
+  'tip.pictureFrameRect.desc': "Crea riquadri rettangolari che accolgono un'immagine.",
+  'tip.pictureFrameEllipse.desc': "Crea riquadri rotondi che accolgono un'immagine.",
+  'tip.pixelGradient.desc': 'Dipingi una sfumatura nel livello.',
+  'tip.sponge.desc': 'Satura o desatura i colori con il pennello.',
+  'tip.backgroundEraser.desc': 'Cancella lo sfondo attorno a un soggetto, mantenendone i bordi.',
+  'tip.floodEraser.desc': 'Cancella con un clic una zona di colore simile.',
+  'tip.colorReplace.desc': 'Sostituisci un colore con quello scelto, mantenendo ombre e luci.',
+  'tip.patch.desc': "Correggi una zona sostituendola con un'altra parte dell'immagine.",
+  'tip.blemish.desc': 'Fai sparire i piccoli difetti (brufoli, polvere) con un clic.',
+  'tip.redEye.desc': 'Correggi gli occhi rossi con un clic.',
+  'path.title.open': 'Apri un file dal suo percorso',
+  'path.hint':
+    'Incolla il percorso completo del file, ad esempio /home/io/manifesto.poulpe o C:\\Immagini\\manifesto.psd.',
+  'comps.hint': 'Salva lo stato dei livelli (visibilità, opacità, posizione) per ripristinarlo con un clic.',
+  'file.saveAsPsd': 'Salva come PSD (Photoshop, Affinity)…',
+  'psdSave.savedActive':
+    "Salvato: il PSD mostra l'area di lavoro attiva, Poulpe Design conserva l'intero documento",
+  'shapeBlend.hint':
+    'Crea forme intermedie tra le due forme scelte: forma, colore, tratto e opacità cambiano gradualmente.',
+  'recolor.hintSelection': 'Cambia ogni colore della selezione, o spostali tutti insieme.',
+  'recolor.hintArtboard': "Niente selezionato: tutta l'area di lavoro viene ricolorata, sfondo compreso.",
+  'format.tiktok': 'Video verticale (TikTok, Reels, Shorts)',
+  'format.facebookEvent': 'Copertina di evento Facebook',
+  'mytpl.deleteConfirm': 'Eliminare il modello «{name}»?',
+  'mytpl.empty':
+    'Ancora nessun modello. Crea un design, poi File › Salva come modello, o importa un modello ricevuto.',
+  'mytpl.error': 'Impossibile salvare il modello.',
+  'panel.tabHint':
+    'Trascina la scheda fuori dal gruppo per farne una finestra, o su un altro gruppo per metterla lì (doppio clic: stacca)',
+  'prefs.uiScaleWeb':
+    "Dimensione dell'interfaccia: nel browser usa il suo zoom (Ctrl + e Ctrl −, o Cmd su Mac).",
+  'brushEditor.tryHint': 'Dipingi sul documento per provarlo: la finestra resta aperta.',
+  'brushEditor.saved': 'Pennello salvato nel pannello Pennelli',
+  'brushEditor.emptyImage': 'Questa immagine non contiene nulla da dipingere',
+  'brushEditor.abrNone': 'Nessuna forma leggibile in questo file',
+  'brushEditor.penEraser': "L'estremità gomma della penna cancella con il pennello.",
+  'brushEditor.padHint': 'Disegna qui con la tua penna per verificare pressione e inclinazione.',
+  'brushEditor.padPen': 'Penna: pressione {p} %, inclinazione {x}° / {y}°',
+  'brushEditor.padOk': 'La pressione della penna viene ricevuta correttamente.',
+  'brushEditor.padFlat':
+    "Penna rilevata ma senza pressione: verifica il driver della tavoletta (Windows Ink, Wacom) e riavvia l'app.",
+  'brushPacks.shareHint': 'Salva i tuoi pennelli e le loro forme in un file .poulpebrushes',
+  'brushPacks.installed': '«{name}» installato: {n} pennelli',
+  'brushPacks.invalid': 'Nessun pennello leggibile in questo file',
+  'brushPacks.freeHint':
+    'Pennelli MyPaint di David Revoy, Ramón Miranda, Tanda, Kaerhon… (pubblico dominio, CC0). Si rimuovono come gli altri pacchetti.',
+  'tip.brush.how':
+    '**Trascina** per dipingere, **Maiusc**+**clic** per un tratto dritto dal punto precedente. **Alt**+**trascina** preleva il colore. **Ctrl**+**Alt**+**trascina**: dimensione e durezza. **[** **]**: dimensione, **Maiusc**+**[** **]**: durezza. Da **1** a **0**: opacità, **Maiusc**+**1** a **0**: flusso.',
+  'tip.eraser.how':
+    '**Trascina** per cancellare, **Maiusc**+**clic** per un tratto dritto. **Ctrl**+**Alt**+**trascina**: dimensione e durezza. **[** **]**: dimensione, **Maiusc**+**[** **]**: durezza.',
+  'tip.fill.how':
+    '**Clic** per riempire la zona di colore simile. **Alt**+**clic** preleva il colore. Modalità di riempimento e sorgente (livello o tutti i livelli) nella barra.',
+  'tip.heal.how':
+    '**Clic**+**Alt** per scegliere la sorgente, poi **trascina** sul difetto. **Maiusc**+**clic**: tratto dritto.',
+  'tip.dodge.how':
+    '**Trascina** per schiarire ombre, mezzitoni o luci (intervallo tonale nella barra). **Maiusc**+**clic**: tratto dritto.',
+  'tip.burn.how':
+    '**Trascina** per scurire ombre, mezzitoni o luci (intervallo tonale nella barra). **Maiusc**+**clic**: tratto dritto.',
+  'tip.blurBrush.how': '**Trascina** per sfocare. **Maiusc**+**clic**: tratto dritto.',
+  'tip.sharpenBrush.how': '**Trascina** per aumentare la nitidezza. **Maiusc**+**clic**: tratto dritto.',
+  'tip.smudge.how': '**Trascina** per sfumare. **Maiusc**+**clic**: tratto dritto.',
+  'tip.marqueeRect.how':
+    "**Trascina** per selezionare, **+Maiusc** per un quadrato, **+Alt** durante il trascinamento dal centro. **Maiusc** all'inizio aggiunge, **Alt** rimuove.",
+  'tip.marqueeEllipse.how':
+    "**Trascina** per selezionare, **+Maiusc** per un cerchio, **+Alt** durante il trascinamento dal centro. **Maiusc** all'inizio aggiunge, **Alt** rimuove.",
+  'tip.marqueeRow.how':
+    '**Clic** per selezionare la riga di pixel sotto il puntatore. **Maiusc** aggiunge, **Alt** rimuove.',
+  'tip.marqueeCol.how':
+    '**Clic** per selezionare la colonna di pixel sotto il puntatore. **Maiusc** aggiunge, **Alt** rimuove.',
+  'tip.lasso.how':
+    'Mano libera: **trascina** attorno alla zona. Poligonale: **clic** per ogni vertice. Magnetico: **clic**, poi segui il bordo. **Doppio clic** o **Invio** chiude, **Backspace** rimuove un punto. **L**: strumento.',
+  'tip.magicWand.how':
+    '**Clic** per selezionare i pixel di colore simile, **trascina** a destra o a sinistra per regolare la tolleranza. **Maiusc** aggiunge, **Alt** rimuove.',
+  'hint.marqueeRow': 'Il clic seleziona una riga di pixel. Maiusc aggiunge, Alt rimuove.',
+  'hint.marqueeCol': 'Il clic seleziona una colonna di pixel. Maiusc aggiunge, Alt rimuove.',
+  'brushes.magneticHint': 'Clic, segui il bordo; doppio clic o Invio per chiudere',
+  'brushes.wandHint': 'Trascina dopo il clic: tolleranza',
+  'brushes.sizeHardness': '{size} px · durezza {hardness} %',
+  'refine.note': "L'anteprima appare sull'area di lavoro. Valori in pixel del documento.",
+  'tip.pictureFrameRect.how':
+    "**Trascina** per creare un riquadro vuoto, **+Maiusc** per un quadrato, **+Ctrl** dal centro, **+Alt** ignora l'aggancio. **Trascina** un'immagine sul riquadro per inserirla.",
+  'tip.pictureFrameEllipse.how':
+    "**Trascina** per creare un riquadro vuoto, **+Maiusc** per un cerchio, **+Ctrl** dal centro, **+Alt** ignora l'aggancio. **Trascina** un'immagine sul riquadro per inserirla.",
+  'tip.image.how':
+    "Scegli un file, poi **clic** per posizionare l'immagine a dimensione originale, o **trascina** per sceglierne la dimensione (**+Maiusc**: proporzioni libere). **Clic** su un riquadro immagine per inserirla. **Esc** per annullare.",
+  'tip.table.how':
+    '**Trascina** per creare una tabella, **clic** su una cella per scrivere. **Tab** e **Maiusc+Tab**: cella successiva o precedente. **Trascina** sulle celle per selezionarle.',
+  'hint.pictureFrameRect': "Trascina per creare un riquadro immagine vuoto, poi trascinaci un'immagine.",
+  'hint.pictureFrameEllipse':
+    "Trascina per creare un riquadro immagine ellittico, poi trascinaci un'immagine.",
+  'hint.table': 'Trascina per creare una tabella, fai clic su una cella per scrivere, Tab per la successiva.',
+  'frames.frameHint':
+    "Trascina per disegnare un riquadro immagine, poi mettici un'immagine o usa «Inserisci immagine».",
+  'frames.imageHint':
+    "Scegli un'immagine: un clic la posiziona a dimensione originale, trascinando scegli la dimensione.",
+  'frames.imagePending':
+    "Clic per posizionare l'immagine a dimensione originale, trascina per sceglierne la dimensione (Maiusc: proporzioni libere). Esc per annullare.",
+  'frames.addRowTip': 'Aggiungi una riga sotto la cella scelta',
+  'frames.removeRowTip': 'Elimina la riga della cella scelta',
+  'frames.addColTip': 'Aggiungi una colonna a destra della cella scelta',
+  'frames.removeColTip': 'Elimina la colonna della cella scelta',
+  'frames.tableHint':
+    'Trascina per creare una tabella; fai clic su una cella per scrivere, Tab per la successiva.',
+  'frames.keepOnePage': 'Il documento deve conservare almeno una pagina.',
+  'frames.detached': 'Oggetto della pagina mastro staccato su questa pagina.',
+  'frames.detachHint':
+    'Fai doppio clic su un oggetto della pagina mastro per staccarlo sulla pagina e modificarlo solo lì.',
+  'tip.vectorCrop.how':
+    '**Clic** su un oggetto o un gruppo, poi **trascina** una maniglia per ritagliarlo, **+Maiusc** per proporzioni uguali. **Trascina** al suo interno per spostare il contenuto. **Doppio clic** o **Invio** per terminare.',
+  'tip.stylePicker.how':
+    '**Clic** su un oggetto per prelevare il suo stile, poi **clic** su altri oggetti per applicarlo. **Clic**+**Alt** per prelevare un altro stile. **Esc** scarica lo stile.',
+  'hint.vectorCrop':
+    "Trascina le maniglie per ritagliare l'oggetto senza cancellare nulla; trascina al suo interno per spostare il contenuto.",
+  'hint.stylePicker':
+    'Fai clic su un oggetto per prelevare il suo stile, poi su altri oggetti per applicarlo.',
+  'move.origin': 'Mostra il punto di origine della trasformazione',
+  'move.separately': 'Trasforma gli oggetti uno per uno',
+  'vcrop.hint': "Trascina le maniglie per ritagliare, trascina all'interno per spostare il contenuto.",
+  'vcrop.empty': 'Fai clic su un oggetto o un gruppo per ritagliarlo.',
+  'stylePicker.empty': 'Fai clic su un oggetto per prelevare il suo stile.',
+  'tip.mesh.desc': 'Riempi un oggetto con una rete di punti colorati i cui colori si fondono.',
+  'tip.mesh.how':
+    "**Clic** nell'oggetto per posizionare un punto (una riga e una colonna). **Trascina** un punto per spostarlo; scegli il suo colore nella barra degli strumenti o nel pannello Colore. **Canc** rimuove il punto scelto.",
+  'hint.gradient':
+    "Trascina sull'oggetto per tracciare la sfumatura; trascina maniglie e arresti, il clic sulla linea aggiunge un arresto.",
+  'hint.transparency': 'Trascina dal lato opaco al lato trasparente; maniglie e arresti si regolano poi.',
+  'hint.contour':
+    "Trascina verso destra per ingrandire la forma, verso sinistra per ridurla. Alt mantiene l'originale.",
+  'hint.strokeWidth':
+    'Trascina dal tratto per posizionare un punto di larghezza; trascina un punto per spostarlo, Canc per rimuoverlo.',
+  'paint.fillHint': 'Trascina per tracciare · Clic sulla linea: nuovo arresto',
+  'paint.transHint': "Trascina dall'opaco al trasparente",
+  'paint.contourHint': 'Trascina: verso destra per ingrandire, verso sinistra per ridurre',
+  'paint.widthHint': 'Trascina dal tratto per posizionare un punto di larghezza',
+  'hint.mesh': "Clic nell'oggetto posiziona un punto; trascina un punto per spostarlo, Canc per rimuoverlo.",
+  'paint.meshHint': "Clic nell'oggetto: nuovo punto",
+  'paths.rubberBandTip': "Anteprima del segmento successivo, dall'ultimo nodo al puntatore",
+  'paths.penHint.pen':
+    "Clic: nodo angolare, trascina: curva. Fai clic sull'estremità di una curva selezionata per prolungarla. Ctrl: sposta il nodo.",
+  'paths.penHint.smart':
+    'Ogni clic posiziona un nodo intelligente: la curva si addolcisce da sola. Ctrl: sposta il nodo.',
+  'paths.penHint.polygon':
+    'Ogni clic posiziona un nodo angolare: solo segmenti dritti. Maiusc: angoli di 45°.',
+  'paths.penHint.line': 'Trascina per tracciare un segmento dritto; ogni trascinamento crea una nuova linea.',
+  'paths.autoCloseTip': 'Un tratto che torna vicino al suo punto di partenza viene chiuso',
+  'paths.pressureTip': 'Con una penna, la pressione regola lo spessore del tratto (profilo di larghezza)',
+  'paths.sculptTip':
+    "Un tratto che parte dall'estremità di una curva selezionata la prolunga; se parte dalla curva e vi ritorna, ne sostituisce il tratto",
+  'paths.pencilHint': 'Disegna a mano libera; il tratto viene smussato al rilascio.',
+  'paths.brushHint': 'Dipingi tratti vettoriali con il colore del contorno. [ e ] cambiano la larghezza.',
+  'paths.knifeHint': 'Disegna a mano libera attraverso le forme per tagliarle; Maiusc per una linea dritta.',
+  'paths.builderHint.add': 'Fai clic o trascina attraverso le zone per unirle in una forma. Alt: sottrai.',
+  'paths.builderHint.subtract': 'Fai clic o trascina attraverso le zone per rimuoverle dalle forme.',
+  'paths.builderHint.create': 'Fai clic su una zona per farne una nuova forma; le forme originali restano.',
+  'paths.builderNeedsTwo': 'Seleziona almeno due forme che si sovrappongono (Maiusc + clic per aggiungere).',
+  'paths.fillHint': 'Fai clic in una zona chiusa da forme o tratti per riempirla.',
+  'paths.fillNothing': "Qui non c'è nessuna zona chiusa",
+  'paths.fillNeedsSelection': 'Seleziona gli oggetti che formano le zone',
+  'hint.vectorBrush': 'Dipinge tratti vettoriali; [ e ] cambiano la larghezza.',
+  'hint.knife': 'Traccia attraverso le forme per tagliarle; Maiusc per una linea dritta.',
+  'hint.scissors': 'Fai clic sul contorno di un tracciato per aprirlo in quel punto.',
+  'hint.shapeBuilder':
+    'Fai clic o trascina sulle zone delle forme selezionate; + aggiunge, - sottrae, * crea.',
+  'hint.vectorFill': 'Il clic in una zona chiusa la riempie.',
+  'tip.vectorBrush.how':
+    '**Trascina** per dipingere, con il colore del contorno. **[** e **]** per la larghezza. Una penna regola lo spessore con la pressione.',
+  'tip.vectorFill.how': '**Clic** in una zona chiusa da forme o tratti per riempirla.',
+  'tip.crop.how':
+    "**Trascina** le maniglie per ritagliare, al loro interno per spostare il riquadro, all'esterno per crearne uno nuovo, **+Maiusc** mantiene le proporzioni. **Invio** applica, **Esc** annulla.",
+  'tip.pixelGradient.how':
+    '**Trascina** dal colore primo piano al colore sfondo, **+Maiusc** a passi di 15°. **X** scambia i colori.',
+  'tip.sponge.how': '**Trascina** per saturare o desaturare (modalità nella barra contestuale).',
+  'tip.backgroundEraser.how':
+    '**Trascina** mantenendo il centro del pennello sullo sfondo: solo il suo colore viene cancellato.',
+  'tip.floodEraser.how': '**Clic** su una zona di colore per cancellarla.',
+  'tip.colorReplace.how':
+    '**Trascina** sul colore da sostituire: assume il colore di primo piano, ombre e luci restano.',
+  'tip.patch.how':
+    "**Trascina** attorno al difetto, poi **trascina** la zona su una parte pulita dell'immagine. **Esc** cancella la zona.",
+  'tip.blemish.how':
+    '**Clic** su un difetto leggermente più piccolo del pennello. **[ ]** ne cambiano la dimensione.',
+  'tip.redEye.how': '**Clic** su un occhio rosso, o **trascina** un riquadro attorno.',
+  'hint.cropTool':
+    "Trascina le maniglie per ritagliare il documento, Raddrizza per sistemare l'orizzonte. Invio applica, Esc annulla.",
+  'hint.pixelGradient':
+    'Trascina per dipingere una sfumatura dal colore primo piano al colore sfondo. X scambia i colori.',
+  'hint.sponge': 'Dipingi per saturare o desaturare i colori.',
+  'hint.backgroundEraser':
+    'Dipingi mantenendo il centro del pennello sullo sfondo: solo il suo colore viene cancellato.',
+  'hint.floodEraser': 'Il clic cancella la zona di colore simile; la tolleranza si regola in alto.',
+  'hint.colorReplace': 'Dipingi su un colore per sostituirlo con il colore di primo piano.',
+  'hint.patch': "Cerchia il difetto, poi trascina la zona su una parte pulita dell'immagine.",
+  'hint.blemish': 'Il clic su un piccolo difetto lo cancella. [ e ] cambiano la dimensione.',
+  'hint.redEye': 'Clic su un occhio rosso, o trascina un riquadro attorno.',
+  'pixel.crop.straightenHint': "Trascina una linea lungo l'orizzonte per allinearlo.",
+  'pixel.patch.dragHint': 'Trascina la zona su una parte pulita · Esc per cancellare',
+  'pixel.blemishEdge': "Difetto troppo vicino al bordo dell'immagine.",
+  'pixel.redEye.hint': "Fai clic sull'occhio o trascina un riquadro attorno",
+  'pixel.quickMask.tip': 'Pennello e gomma dipingono la selezione: il bianco aggiunge, il nero rimuove.',
+  'corner.hint': 'Trascina da un angolo, Alt per tutti; un clic imposta il raggio',
+  'hint.corner':
+    'Trascina da un angolo per arrotondarlo, Alt per tutti gli angoli; un clic imposta il raggio della barra. Raggio zero: angolo rimosso.',
+  'hint.frameText':
+    'Trascina per tracciare un riquadro di testo, clic per un riquadro di dimensione predefinita. Esc termina la modifica.',
+  'tip.frameText.how':
+    '**Trascina** per tracciare un riquadro di testo, **+Maiusc** per un quadrato, **+Ctrl** dal centro, **+Alt** senza aggancio. **Clic** per un riquadro di dimensione predefinita. Il testo che non entra scorre in un riquadro collegato.',
+  'tx.justifyLeft': 'Giustificato, ultima riga a sinistra',
+  'tx.justifyCenter': 'Giustificato, ultima riga centrata',
+  'tx.justifyRight': 'Giustificato, ultima riga a destra',
+  'tf.wrapTitle': "Disposizione del testo: come l'oggetto sposta il testo dei riquadri sottostanti",
+  'tf.wrap.tight': 'Stretta (il più vicino possibile al contorno)',
+  'tf.wrap.jump': 'Salta (niente a sinistra né a destra)',
+  'tf.wrap.through': 'Attraverso (il testo scorre sotto)',
+  'tf.wrapNote': "Agisce sui riquadri di testo sotto l'oggetto nei livelli della pagina.",
+  'tf.hideOverflow': 'Nascondi il testo in eccesso (senza visualizzazione)',
+  'tf.autoFlowHint':
+    'Aggiunge pagine e riquadri della stessa dimensione finché tutto il testo non entra (Maiusc+clic sul «+» rosso).',
+  'tf.autoFlowDone': 'Flusso di testo automatico: {n} pagina/e aggiunta/e.',
+  'tf.autoFlowNone': 'Nessuna pagina aggiunta: il testo non entra in un riquadro di questa dimensione.',
 };
 
 export default it;
