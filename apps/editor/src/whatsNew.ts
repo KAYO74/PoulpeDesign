@@ -13,6 +13,25 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.13.0',
+    fr: [
+      'Pinceau mélangeur : il peint la couleur principale et la mélange au calque.',
+      'Nouveaux outils : Compteur, Cote (longueur écrite sur le trait) et Note (commentaires gardés dans le fichier, jamais exportés).',
+      'Grille de perspective avec points de fuite et horizon.',
+      'Colonne d’outils à gauche par défaut, comme Photoshop et Affinity, avec leurs touches Tab, X et D.',
+      'Fichiers récents sur l’écran d’accueil et dans Fichier (appli de bureau).',
+      'Flou de mouvement et flou radial environ 9 fois plus rapides.',
+    ],
+    en: [
+      'Mixer brush: it paints the main colour and blends it into the layer.',
+      'New tools: Counter, Dimension (length written on the line) and Note (comments kept in the file, never exported).',
+      'Perspective grid with vanishing points and horizon.',
+      'Tool column on the left by default, like Photoshop and Affinity, with their Tab, X and D keys.',
+      'Recent files on the start screen and in File (desktop app).',
+      'Motion blur and radial blur about 9 times faster.',
+    ],
+  },
+  {
     version: '1.12.1',
     fr: ['Appli de bureau : la souris ne se décale plus à 100 % de zoom.'],
     en: ['Desktop app: the mouse no longer drifts at 100% zoom.'],
