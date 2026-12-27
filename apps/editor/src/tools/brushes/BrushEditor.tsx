@@ -325,6 +325,7 @@ export function BrushEditor() {
               value={b.pressureCurve ?? 0}
               min={-100}
               max={100}
+              unit="%"
               testId="brush-pressure-curve"
               onChange={(pressureCurve) => setBrush({ pressureCurve })}
             />
