@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n';
-import { useEditor, useStore } from '../../store';
+import { editor, useEditor, useStore } from '../../store';
 import { deleteNote, flushDraft, noteStore, setDraft } from './store';
 
 /* Barre contextuelle de l'outil Note : le texte de la note choisie. */
@@ -41,9 +41,16 @@ export function NoteContext() {
             }}
             onBlur={commit}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') {
+              const input = e.target as HTMLInputElement;
+              if (e.key === 'Enter' || e.key === 'Escape') {
                 commit();
-                (e.target as HTMLInputElement).blur();
+                input.blur();
+              }
+              // Champ vide : Ctrl+Z défait la pose de la note, comme hors du champ.
+              if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !input.value) {
+                e.preventDefault();
+                input.blur();
+                editor.undo();
               }
               e.stopPropagation();
             }}

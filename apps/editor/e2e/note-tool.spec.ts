@@ -81,3 +81,14 @@ test('Note : le texte est écrit tout de suite après le clic et reste dans sa n
   expect(list.map((n: any) => n.text)).toEqual(['Premiere', 'Seconde']);
   await expect(page.getByTestId('note-text')).toHaveValue('Premiere');
 });
+
+test('Note : Échap quitte le champ, Ctrl+Z dans un champ vide défait la pose', async ({ page }) => {
+  await page.mouse.click(...(await screen(page, 200, 300)));
+  await page.keyboard.press('Control+z');
+  expect(await notes(page)).toHaveLength(0);
+  await page.mouse.click(...(await screen(page, 200, 300)));
+  await page.keyboard.type('Texte');
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('INPUT');
+  expect((await notes(page))[0].text).toBe('Texte');
+});
