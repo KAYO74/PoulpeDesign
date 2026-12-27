@@ -8,6 +8,7 @@
 
 pub mod adjust;
 pub mod align;
+pub mod art;
 pub mod blur;
 pub mod cmyk;
 pub mod denoise;

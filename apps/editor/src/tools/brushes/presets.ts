@@ -30,6 +30,13 @@ const DYNAMICS: Partial<BrushSettings> = {
   sizeJitter: undefined,
   angleJitter: undefined,
   scatter: undefined,
+  pressureSize: undefined,
+  pressureFlow: undefined,
+  pressureCurve: undefined,
+  minSize: undefined,
+  angleMode: undefined,
+  tiltFlatten: undefined,
+  flowJitter: undefined,
 };
 
 /** Les réglages d'un pinceau, sans le nom ni l'identifiant d'un préréglage. */

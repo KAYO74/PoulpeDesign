@@ -4527,3 +4527,8 @@ svg.i.lucide {
   align-self: flex-start;
   margin-top: 10px;
 }
+.tablet-pad {
+  touch-action: none;
+  cursor: crosshair;
+  color: var(--text);
+}
