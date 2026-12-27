@@ -65,7 +65,24 @@ function useWheelScroll() {
       e.preventDefault();
     };
     el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
+    // Un fondu aux bords montre qu'il reste des réglages à gauche ou à droite.
+    const mark = () => {
+      const more = el.scrollWidth - el.clientWidth > 1;
+      el.dataset.moreStart = String(more && el.scrollLeft > 1);
+      el.dataset.moreEnd = String(more && el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    };
+    mark();
+    el.addEventListener('scroll', mark, { passive: true });
+    const ro = new ResizeObserver(mark);
+    ro.observe(el);
+    const mo = new MutationObserver(mark);
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('scroll', mark);
+      ro.disconnect();
+      mo.disconnect();
+    };
   }, []);
   return ref;
 }
