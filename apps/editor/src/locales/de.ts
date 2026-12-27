@@ -2010,6 +2010,727 @@ const de: Record<string, string> = {
   'tf.ignoreWrap': 'Umfluss ignorieren',
   'tf.autoFlow': 'Automatischer Textfluss',
   'tf.toTextFrame': 'In Textrahmen umwandeln',
+  'file.recentMissing':
+    '{path} kann nicht geöffnet werden. Die Datei wurde vielleicht verschoben oder gelöscht; sie wird aus der Liste entfernt.',
+  'file.unsaved': 'Das Dokument hat nicht gespeicherte Änderungen. Trotzdem fortfahren?',
+  'file.psdSkipped': '{n} Photoshop-Einstellungsebene(n) haben kein Gegenstück und werden ignoriert.',
+  'file.invalid': 'Diese Datei ist kein gültiges Poulpe-Design-Dokument.',
+  'file.tooNew':
+    'Dieses Dokument wurde mit einer neueren Version von Poulpe Design erstellt. Aktualisiere die App, um es zu öffnen.',
+  'tool.groupMore': 'Weitere Werkzeuge der Gruppe (Rechtsklick oder langes Drücken)',
+  'workspace.empty':
+    'Erstelle deinen eigenen Bereich: Werkzeuge, Bedienfelder und Anordnung nach deinem Geschmack.',
+  'workspace.toolsHint':
+    'Mische frei: Ein Pixelwerkzeug schaltet das Dokument in den Foto-Modus, ein Vektorwerkzeug zurück in den Zeichenmodus, ohne deinen Bereich zu verlassen.',
+  'workspace.mixedHint': 'Gemischter Bereich: Vektor und Pixel in derselben Spalte.',
+  'workspace.layoutHint':
+    'Die aktuelle Anordnung der Bedienfelder (angedockt oder schwebend, Positionen und Größen) wird mit dem Bereich gespeichert und aktualisiert, solange er geöffnet ist.',
+  'panel.floatHint': 'Ziehen, um das Bedienfeld zu lösen (Doppelklick: lösen)',
+  'panel.dockHint': 'Ziehen zum Verschieben, an den Rand ziehen zum Andocken (Doppelklick: andocken)',
+  'help.aboutText': 'Poulpe Design {version}, freie Grafik-App unter MPL-2.0-Lizenz.',
+  'hint.select':
+    'Klicken zum Auswählen, ziehen zum Verschieben. Umschalt fügt zur Auswahl hinzu, Alt + Ziehen dupliziert, Doppelklick auf einen Text zum Bearbeiten.',
+  'hint.direct':
+    'Auf einem Pfad verschiebt es Knoten und Griffe; Klick auf ein Segment fügt einen Knoten hinzu, Doppelklick wechselt zwischen spitz/glatt. Sonst wählt es innerhalb einer Gruppe aus.',
+  'hint.pen':
+    'Klick für einen spitzen Knoten, ziehen für eine Kurve; Klick auf den ersten Knoten schließt, Eingabe beendet.',
+  'hint.pencil': 'Zeichnet freihändig; der Strich wird beim Loslassen geglättet.',
+  'hint.artboard':
+    'Ziehen, um eine Zeichenfläche zu zeichnen, oder auf eine Zeichenfläche klicken, um sie auszuwählen.',
+  'hint.shape': 'Ziehen zum Zeichnen. Umschalt behält die Proportionen, Alt zeichnet von der Mitte aus.',
+  'hint.text': 'Klick für einen Grafiktext, ziehen für einen Textblock. Esc beendet die Bearbeitung.',
+  'hint.hand': 'Ziehen zum Verschieben. Leertaste aktiviert die Hand von jedem Werkzeug aus.',
+  'hint.zoom': 'Klick zum Vergrößern, Alt + Klick zum Verkleinern.',
+  'hint.eyedropper': 'Klick, um eine Farbe aufzunehmen und auf die Füllung der Auswahl anzuwenden.',
+  'color.stopHint': 'Klick auf die Leiste fügt einen Stopp hinzu, ziehen verschiebt ihn, Entf entfernt ihn.',
+  'color.nothing': 'Wähle ein Objekt aus oder stelle die Farbe neuer Objekte ein.',
+  'char.noText': 'Wähle einen Text aus, um seine Zeichen einzustellen.',
+  'export.pdfFonts': 'Im PDF verwenden Texte vorerst eine ähnliche Standardschrift.',
+  'hint.crop':
+    'Griffe ziehen zum Zuschneiden, das Bild ziehen, um es im Rahmen zu verschieben. Eingabe oder Esc zum Beenden.',
+  'draft.body':
+    'Poulpe Design hat eine Kopie von „{name}“ ({date}) aufbewahrt, die nicht gespeichert wurde, wahrscheinlich weil das Fenster geschlossen wurde. Möchtest du sie wieder öffnen?',
+  'export.pdfFontsMissing':
+    'PDF erstellt. Schrift nicht eingebettet, durch eine Standardschrift ersetzt: {fonts}.',
+  'library.framesHint': 'Ziehe ein Foto auf einen Rahmen, um es darin zu platzieren.',
+  'library.photosHint':
+    'Eine Bank freier Fotos kommt in einer späteren Version. Bis dahin importiere deine Fotos oder ziehe sie auf die Zeichenfläche.',
+  'library.templateHint':
+    'Eine Vorlage füllt die Zeichenfläche, wenn sie leer ist; sonst landet sie auf einer neuen Zeichenfläche.',
+  'library.palettesHint':
+    'Klicken, um die Zeichenfläche (oder die Auswahl) umzufärben. Noch einmal klicken für eine andere Kombination.',
+  'library.fontsHint':
+    'Klicken, um sie auf die Texte der Zeichenfläche (oder der Auswahl) anzuwenden. Ohne Text wird eine Überschrift hinzugefügt.',
+  'library.dragHint': 'Klicken zum Hinzufügen, oder auf die Zeichenfläche ziehen.',
+  'resize.hint':
+    'Der Inhalt wird neu angeordnet: Hintergründe dehnen sich auf das neue Format aus, Objekte bleiben nahe an ihrem Rand und der Text behält seine Proportionen.',
+  'vector.booleanUnsupported':
+    'Dieser Vorgang braucht Formen: Wandle zuerst Texte in Kurven um (Bilder werden nicht unterstützt).',
+  'vector.fontMissing': 'Schrift für die Vektorisierung nicht gefunden: {fonts}',
+  'offset.hint':
+    'Erstellt eine Kopie der Kontur, vergrößert (positiver Abstand) oder verkleinert (negativer Abstand). Eine Linie oder ein offener Pfad wird zur Kontur seines Strichs.',
+  'stroke.arrowHint':
+    'Pfeile erscheinen an den Enden von Linien und offenen Pfaden. Striche und Lücken sind Vielfache der Stärke.',
+  'effects.none': 'Wähle ein Objekt aus, um Effekte hinzuzufügen.',
+  'ctx.penHint': 'Klick: Ecke · Ziehen: Kurve · Klick auf den ersten Knoten: schließen · Eingabe: beenden',
+  'ctx.pencilHint': 'Zeichne freihändig; endet der Strich nahe dem Anfang, wird die Form geschlossen.',
+  'ctx.nodeHint':
+    'Klick auf den Strich: Knoten hinzufügen · Alt+Klick: begradigen · Strg+Klick: löschen · [ ]: vorheriger / nächster Knoten',
+  'ctx.frameHint': 'Textrahmen: Die Höhe bleibt fest und überschüssiger Text läuft in den nächsten Rahmen',
+  'docsetup.size': 'Aktive Seite: {w} × {h} mm ({pw} × {ph} px)',
+  'docsetup.dpiHint':
+    'Die Auflösung bestimmt die Druckgröße; der Inhalt ändert sich nicht. Druckformate haben 300 dpi.',
+  'docsetup.bleedHint':
+    'Bereich, der über die Seite hinausragt und von der Druckerei abgeschnitten wird (oft 3 mm). Lass Hintergründe und Bilder dorthin überstehen.',
+  'export.noBleed': 'Beschnitt (in den Dokumenteinstellungen festlegen)',
+  'pages.noMaster':
+    'Eine Musterseite enthält, was sich auf mehreren Seiten wiederholt (Kopfzeile, Seitenzahl). Ziehe sie auf eine Seite, um sie anzuwenden.',
+  'param.curvesHint':
+    'Einen Punkt ziehen zum Verschieben, klicken zum Hinzufügen, doppelklicken zum Entfernen.',
+  'hint.marqueeRect':
+    'Ziehen zum Auswählen. Umschalt fügt hinzu, Alt entfernt, Umschalt + Alt behält die Schnittmenge.',
+  'hint.marqueeEllipse':
+    'Ziehen zum Auswählen. Umschalt fügt hinzu, Alt entfernt, Umschalt + Alt behält die Schnittmenge.',
+  'hint.lasso': 'Ziehen, um den auszuwählenden Bereich zu umkreisen. Umschalt fügt hinzu, Alt entfernt.',
+  'hint.magicWand': 'Klick wählt Pixel ähnlicher Farbe aus; die Toleranz wird oben eingestellt.',
+  'hint.brush': 'Malt mit der Vordergrundfarbe. [ und ] ändern die Größe, X tauscht die Farben.',
+  'hint.eraser': 'Löscht Pixel der Ebene (in einer Maske: verbirgt).',
+  'hint.fill': 'Klick füllt den Bereich ähnlicher Farbe.',
+  'hint.magicEraser':
+    'Male über das, was verschwinden soll, und lasse los: Poulpe Design ersetzt es durch die Umgebung.',
+  'hint.clone': 'Alt + Klick wählt die Quelle, dann malen, um sie zu kopieren.',
+  'ctx.magicEraserHint': 'Male über das Objekt, das gelöscht werden soll, und lasse los.',
+  'photo.cloneNeedSource': 'Alt + Klick, um die Stempelquelle zu wählen',
+  'photo.needPixelLayer': 'Wähle zuerst eine Pixelebene (ein Bild).',
+  'adjustpanel.none': 'Wähle eine Einstellungsebene oder füge eine über das Menü Anpassungen hinzu.',
+  'brush.none': 'Wähle ein Malwerkzeug (Pinsel, Radiergummi, Stempel…), um seinen Pinsel einzustellen.',
+  'filter.hint':
+    'Der Filter verändert die Pixel der gewählten Ebene (nur die Auswahl, falls vorhanden). Für eine jederzeit änderbare Anpassung nutze das Menü Anpassungen.',
+  'color.outOfGamut': 'Farbe außerhalb des CMYK-Farbumfangs: Sie wird im Druck matter.',
+  'docsetup.colorHint':
+    'In CMYK öffnet sich der Farbwähler in Cyan, Magenta, Gelb, Schwarz und das PDF wird in CMYK ausgegeben. Ansicht > CMYK-Proof zeigt das gedruckte Ergebnis.',
+  'file.aiNoPdf':
+    'Diese Illustrator-Datei hat keinen PDF-Teil. Speichere sie in Illustrator mit „PDF-kompatible Datei erstellen“.',
+  'file.pdfOpened': 'Datei geöffnet: Texte, Pfade und Bilder sind bearbeitbar.',
+  'file.pdfRasterPages': 'Datei geöffnet. {n} zu komplexe Seite(n) als Bild importiert.',
+  'export.pdfx': 'PDF/X-4 für die Druckerei (CMYK, Profil FOGRA39)',
+  'export.cmykHint':
+    'Die Farben werden in CMYK mit einem Profil nahe dem gestrichenen Offsetpapier (FOGRA39) umgewandelt. In CMYK eingegebene Farben behalten ihre Werte, reines Schwarz wird zu 100 % Schwarz.',
+  'export.pdfxFontsMissing':
+    'PDF erstellt, aber nicht ganz PDF/X-konform: Schrift nicht eingebettet ({fonts}). Vektorisiere diese Texte oder wähle eine andere Schrift.',
+  'export.rgbImages': 'PDF erstellt. {n} Bild(er) konnten nicht in CMYK umgewandelt werden.',
+  'export.psdHint':
+    'Eine Photoshop-Ebene pro Objekt, Gruppen als Ebenengruppen. Texte und Formen werden zu Pixeln.',
+  'export.batchHint': 'Wähle die Seiten, Formate und Größen: Alles wird in einer ZIP-Datei zusammengefasst.',
+  'hint.polyLasso':
+    'Klick setzt jede Ecke; Doppelklick, Eingabe oder Klick auf den ersten Punkt schließt. Rücktaste entfernt den letzten Punkt.',
+  'hint.quickSelect': 'Über den Bereich malen: Die Auswahl erweitert sich auf ähnliche Farben. Alt entfernt.',
+  'hint.heal':
+    'Alt + Klick wählt die Quelle, dann malen: Die Textur wird kopiert und übernimmt das Licht der retuschierten Stelle.',
+  'hint.smudge': 'Malen, um Farben zu verwischen, wie mit dem Finger.',
+  'hint.liquify':
+    'Malen zum Verformen: schieben, Strudel, aufblähen oder zusammenziehen (Tasten 1 bis 4). Alt kehrt um.',
+  'hint.straighten':
+    'Ziehe eine Linie entlang des Horizonts oder einer Wand: Die Ebene dreht sich, bis sie gerade ist.',
+  'hint.perspective':
+    'Klick auf die Ebene, dann die vier Ecken auf ein Objekt setzen, das rechteckig sein sollte, und Eingabe drücken.',
+  'ctx.perspectiveDrag': 'Setze die Ecken auf das Objekt und dann Anwenden (Eingabe).',
+  'lut.invalid': 'Diese LUT-Datei konnte nicht gelesen werden (nur 3D-.cube-Dateien werden unterstützt).',
+  'size.resampleHint':
+    'Die Pixelebenen werden auf die neue Größe neu berechnet (die Datei wird beim Verkleinern leichter).',
+  'size.imageHint': 'Der gesamte Inhalt der Zeichenfläche wird vergrößert oder verkleinert.',
+  'size.canvasHint':
+    'Die Zeichenfläche ändert ihre Größe, der Inhalt bewegt sich relativ zum Ankerpunkt nicht.',
+  'ctx.cornerHint': 'Von einer Ecke ziehen, um sie abzurunden, Alt für alle Ecken',
+  'ctx.scissorsHint': 'Klicke auf eine Kontur, um sie an dieser Stelle zu öffnen',
+  'ctx.knifeHint': 'Ziehe eine Linie quer durch eine Form, um sie zu teilen',
+  'ctx.shapeBuilderHint':
+    'Ziehe eine Linie quer durch mehrere Formen, um sie zu vereinen, Alt zum Subtrahieren',
+  'library.docStylesHint': 'Das Aussehen eines Objekts, mit einem Klick erneut anwendbar.',
+  'library.symbolsHint': 'Ein wiederverwendbarer Inhalt: einmal ändern, alle Kopien folgen.',
+  'char.featureExportOnly':
+    'Diese Funktionen erscheinen beim Export (SVG, PDF) und in Kurven, nicht auf dem Bildschirm.',
+  'char.columnsFixed': 'Spalten brauchen einen Rahmen mit fester Breite.',
+  'ai.intro':
+    'Verbinde eine Online-KI mit deinem eigenen API-Schlüssel oder ein auf diesem Computer installiertes Modell (Ollama, LM Studio). Die Schlüssel bleiben auf diesem Computer.',
+  'ai.keyDesktop': 'Die Schlüssel werden im sicheren Schlüsselbund des Systems abgelegt.',
+  'ai.keyBrowser':
+    'Browserversion: Die Schlüssel werden in diesem Browser gespeichert. Nutze auf einem gemeinsam genutzten Computer lieber die Desktop-App.',
+  'ai.testOk': 'Verbindung erfolgreich: {n} Modelle',
+  'ai.needProvider': 'Verbinde zuerst eine KI unter Einstellungen › KI.',
+  'ai.needImageProvider':
+    'Keine Bild-KI verbunden. OpenAI, Google Gemini oder ein OpenAI-kompatibler Dienst können Bilder generieren.',
+  'aiupscale.hint':
+    'Fügt der Ebene Pixel und Details hinzu (ihre Abmessungen im Dokument ändern sich nicht). Berechnung auf deinem Computer: mehrere Minuten für ein großes Bild.',
+  'aiupscale.tooBig': 'Bild zu groß für diese Vergrößerung (mehr als 6 Millionen Pixel).',
+  'aiupscale.failed': 'Die Vergrößerung konnte nicht durchgeführt werden.',
+  'aiupscale.modelMissing': 'Das Vergrößerungsmodell fehlt in dieser Installation.',
+  'anim.noSelection': 'Wähle Objekte zum Animieren. Wiedergabe und Export zeigen die ganze Zeichenfläche.',
+  'anim.empty': 'Kein Objekt dieser Zeichenfläche ist animiert.',
+  'anim.tooLong': 'Das GIF endet bei {s} s (darüber wäre es zu groß).',
+  'fgal.hint': 'Wähle einen Filter: Danach stellst du seinen Effekt mit einer Vorschau auf dem Foto ein.',
+  'colorvar.hint':
+    'Eine Variable hat pro Modus eine Farbe (hell, dunkel…). Verknüpfe Objekte im Farbbedienfeld: Ein Moduswechsel färbt sie alle auf einmal um.',
+  'colorvar.empty': 'Keine Variable. Füge eine hinzu und verknüpfe dann Objekte im Farbbedienfeld.',
+  'colorvar.new': 'Neue Variable dieser Farbe',
+  'edit.contentAwareScale': 'Inhaltsbasiertes Skalieren…',
+  'history.contentScale': 'Inhaltsbasiertes Skalieren',
+  'contentscale.title': 'Inhaltsbasiertes Skalieren',
+  'contentscale.hint':
+    'Ändert die Größe der Ebene und lässt Details (Gesichter, Objekte) unberührt: Himmel und einfarbige Hintergründe nehmen die Änderung auf.',
+  'contentscale.failed': 'Das Skalieren konnte nicht durchgeführt werden.',
+  'hint.counter': 'Klick setzt eine nummerierte Marke, ziehen verschiebt sie, Alt+Klick entfernt sie.',
+  'tip.counter.desc': 'Zähle Objekte auf einem Bild.',
+  'tip.counter.how':
+    '**Klicken**, um eine Marke zu setzen, **ziehen**, um sie zu verschieben, **Alt**+**Klick**, um sie zu entfernen, **Entf**, um alles zu löschen.',
+  'depthblur.hint':
+    'Klicke in die Vorschau, um zu wählen, was scharf bleibt: Näheres oder Entfernteres wird unscharf. Berechnung auf deinem Computer.',
+  'depthblur.preview': 'Vorschau: klicken, um die scharfe Ebene zu wählen',
+  'depthblur.failed': 'Die Tiefenunschärfe konnte nicht durchgeführt werden.',
+  'depthblur.modelMissing': 'Das Tiefenmodell fehlt in dieser Installation.',
+  'develop.hint': 'Bewege einen Regler: Über dem Foto wird eine Ebene „Entwickeln“ erstellt.',
+  'hint.dimension':
+    'Von Punkt zu Punkt ziehen, um eine Bemaßung zu setzen. Umschalt rastet den Winkel in 15°-Schritten ein.',
+  'tip.dimension.desc': 'Setze eine Bemaßung: eine Linie mit ihrer Länge als Text.',
+  'tip.dimension.how':
+    '**Ziehen** von Punkt zu Punkt. **Umschalt** rastet den Winkel in 15°-Schritten ein. Die Bemaßung ist eine Gruppe: Ändere Text oder Farbe wie bei allem anderen.',
+  'file.unsavedAll': 'Einige Dokumente haben nicht gespeicherte Änderungen. Trotzdem fortfahren?',
+  'file.dropUnsupported': 'Nicht unterstütztes Format: {name}',
+  'envelope.hint':
+    'Die ausgewählten Formen und Pfade folgen der gewählten Kurve. Texte und Bilder werden nicht verzerrt.',
+  'repeat.hint': 'Erstellt Kopien der Auswahl in einer Gruppe darüber. Die Originale bewegen sich nicht.',
+  'fusion.hintExposure':
+    'Mischt Fotos desselben Ausschnitts mit unterschiedlichen Belichtungen: Das Beste jedes Fotos bleibt erhalten.',
+  'fusion.hintFocus':
+    'Stapelt Fotos desselben Ausschnitts mit unterschiedlichen Fokusabständen: Jeder Bereich stammt aus dem Bild, in dem er scharf ist.',
+  'hint.perspectiveGrid':
+    'Klick setzt das Raster, ziehe einen Fluchtpunkt oder den Horizont zum Verschieben, Alt+Klick entfernt es.',
+  'tip.perspectiveGrid.desc': 'Fluchtlinien zum Zeichnen in Perspektive.',
+  'tip.perspectiveGrid.how':
+    '**Klicken**, um das Raster zu setzen, einen Fluchtpunkt oder den Horizont **ziehen**, um sie zu verschieben, **Alt**+**Klick**, um es zu entfernen.',
+  'heic.unreadable': 'Dieses HEIC-Foto ist unlesbar oder beschädigt.',
+  'heic.tooBig': 'Dieses HEIC-Foto ist zu groß (mehr als 100 Millionen Pixel).',
+  'heic.unsupported':
+    'Dieses HEIC-Foto verwendet eine noch nicht unterstützte Variante (z. B. 10 Bit oder ein zusammengesetztes Bild). Exportiere es auf deinem Gerät als JPEG.',
+  'help.tab.switch': 'Ich komme von Photoshop / Illustrator',
+  'switch.using': 'Die Tasten von {app} sind aktiv.',
+  'switch.c1':
+    'Die Personas (Vektor, Pixel, Layout) ersetzen den Wechsel zwischen Apps: gleiches Dokument, andere Werkzeuge.',
+  'switch.c2': 'Einstellungsebenen und dynamische Filter bleiben bearbeitbar, wie in Photoshop.',
+  'switch.c3': 'Strg+K sucht jeden Befehl nach seinem Namen.',
+  'switch.c4': 'PSD- und .ai-Dateien lassen sich öffnen; Speichern als PSD ist möglich.',
+  'livefilter.hint':
+    'Der Filter wirkt nur auf diese Ebene und bleibt änderbar: Doppelklicke ihn im Ebenenbedienfeld, um ihn erneut einzustellen.',
+  'history.removeLiveFilter': 'Löschen des dynamischen Filters',
+  'link.missing': '{n} verknüpfte(s) Bild(er) nicht gefunden: Das eingebettete Bild bleibt erhalten.',
+  'raw.beforeAfterHint': 'Vergleicht mit dem Originalfoto (Taste \\)',
+  'raw.copyHint': 'Behält diese Einstellungen, um sie in ein anderes RAW-Foto einzufügen',
+  'raw.pasteHint': 'Wendet die kopierten Einstellungen auf dieses Foto an',
+  'raw.localHint': 'Ziehe auf dem Foto, um die Maske zu platzieren.',
+  'raw.unreadable': 'Diese RAW-Datei wird nicht erkannt (Kamera oder Format noch nicht unterstützt).',
+  'contentfill.hint':
+    'Die Auswahl wird aus dem Bild um sie herum rekonstruiert. Die Vorschau erscheint im Dokument.',
+  'blend.hint':
+    'Die Ebene wird dort ausgeblendet, wo ihre Helligkeit oder die des Darunterliegenden außerhalb der Bereiche liegt. Ziehe die beiden Hälften eines Griffs auseinander für einen weichen Übergang.',
+  'warp.hint':
+    'Ziehe an den Rasterpunkten: Das Bild folgt. Wähle ein feineres Raster für lokalere Korrekturen.',
+  'slices.fromSelection': 'Slices der ausgewählten Ebenen',
+  'slices.empty':
+    'Ein Slice ist eine Ebene oder Zeichenfläche, die mit einem Klick in mehreren Formaten und Größen exportiert wird. Wähle Ebenen aus und erstelle ihre Slices.',
+  'slices.export': 'Slices exportieren ({n} Dateien)',
+  'snapshot.empty': 'Kein Schnappschuss. Die Schaltfläche + speichert den aktuellen Zustand des Dokuments.',
+  'channels.load': 'Als Auswahl laden (Umschalt: hinzufügen, Alt: entfernen)',
+  'channels.save': 'Auswahl als Kanal speichern',
+  'channels.empty': 'Kein Alphakanal. Die Schaltfläche + speichert die Auswahl.',
+  'hint.colorSampler':
+    'Klick setzt einen Messpunkt (höchstens 4), ziehen verschiebt ihn, Alt+Klick entfernt ihn.',
+  'hint.ruler': 'Ziehen, um Abstand und Winkel zu messen. Umschalt rastet den Winkel in 15°-Schritten ein.',
+  'tip.colorSampler.desc': 'Verfolge die Farbe von vier Punkten gleichzeitig.',
+  'tip.colorSampler.how':
+    '**Klicken**, um einen Punkt zu setzen, **ziehen**, um ihn zu verschieben, **Alt+Klick**, um ihn zu entfernen.',
+  'tip.ruler.desc': 'Messe Abstand und Winkel.',
+  'tip.ruler.how': '**Ziehen** zum Zeichnen. **Umschalt** rastet den Winkel in 15°-Schritten ein.',
+  'measure.empty': 'Kein Punkt: Klicke auf das Bild.',
+  'measure.rulerEmpty': 'Ziehe auf dem Bild, um zu messen.',
+  'hint.mixer': 'Ziehen, um die Vordergrundfarbe zu malen und mit den Farben der Ebene zu mischen.',
+  'tip.mixer.desc': 'Mische die Farbe mit den Farben des Bildes, wie frische Farbe.',
+  'tip.mixer.how':
+    '**Ziehen** zum Malen und Mischen. **Feuchtigkeit**: Je höher, desto mehr nimmt der Pinsel die durchfahrenen Farben auf. **Umschalt**+**Klick**: gerader Strich.',
+  'hint.note': 'Klick setzt eine Notiz, ziehen verschiebt sie, Alt+Klick entfernt sie.',
+  'tip.note.desc': 'Hinterlasse einen Kommentar im Dokument, der nie exportiert wird.',
+  'tip.note.how':
+    '**Klicken**, um eine Notiz zu setzen und in der oberen Leiste zu schreiben, **ziehen**, um sie zu verschieben, **Alt**+**Klick** oder die Schaltfläche Löschen, um sie zu entfernen.',
+  'note.empty': 'Klicke auf das Bild, um eine Notiz zu setzen.',
+  'hint.objectSelect':
+    'Klicke auf ein Objekt: Es wird per KI ausgewählt. Umschalt fügt hinzu, Alt entfernt. Beim ersten Mal wird das Bild analysiert.',
+  'tip.objectSelect.desc': 'Klicke auf ein Objekt, um es auszuwählen; die KI findet seine Konturen.',
+  'smart.objectModelMissing': 'Die Modelle zur Objektauswahl fehlen in dieser Installation.',
+  'palette.placeholder':
+    'Gib ein Werkzeug, ein Menü oder eine Aktion ein (z. B. Unschärfe, exportieren, Zeichenstift)…',
+  'palette.hint': '↑ ↓ zum Wählen · Eingabe zum Ausführen · Esc zum Schließen',
+  'panorama.hint':
+    'Wähle nacheinander aufgenommene Fotos, die sich teilweise überlappen (mindestens ein Drittel). Sie werden von links nach rechts und dann von oben nach unten zusammengesetzt.',
+  'panorama.exposure': 'Helligkeit zwischen den Fotos angleichen',
+  'panorama.perspective': 'Perspektive korrigieren (Fotos durch Drehen der Kamera aufgenommen)',
+  'panorama.wide': 'Sehr weite Ansicht (mehr als 100°, bis 360°): zylindrische Projektion',
+  'panorama.noOverlap': 'Die Fotos {a} und {b} überlappen sich nicht genug.',
+  'panorama.tooFew': 'Wähle mindestens zwei Fotos.',
+  'plib.openFolderHint': 'Arbeitet direkt im Ordner: Nichts wird kopiert, die Fotos bleiben, wo sie sind.',
+  'plib.importing': 'Fotos werden importiert: {done} von {total}',
+  'plib.importFailed': '{n} Datei(en) ignoriert (kein Foto oder unlesbar)',
+  'plib.emptyHint':
+    'Importiere Fotos oder einen Ordner oder ziehe sie hierher. Sie bleiben beim nächsten Start in der Bibliothek.',
+  'plib.noMatch': 'Kein Foto entspricht den Filtern.',
+  'plib.search': 'Suchen (Name, Stichwort, Kamera)',
+  'plib.removeConfirm':
+    '{n} Foto(s) aus der Bibliothek entfernen? Die Dateien auf deiner Festplatte bleiben unberührt.',
+  'plib.missing':
+    'Foto nicht gefunden (verschoben, umbenannt oder Zugriff verweigert): Öffne den Ordner erneut.',
+  'plib.exportHint':
+    '{n} Foto(s) werden entwickelt, verkleinert und in einer ZIP-Datei zusammengefasst. Die Originale bleiben unberührt.',
+  'plib.exportWatermarkHint': 'Text unten rechts (optional)',
+  'plib.exportCopied': 'RAW: kopierte Einstellungen anwenden',
+  'plib.exporting': 'Fotos werden exportiert: {done} von {total}',
+  'plib.exportedSome': '{n} Foto(s) exportiert, {failed} ignoriert',
+  'plib.exportFailed': 'Kein Foto exportiert ({n} unlesbar)',
+  'plib.shortcuts':
+    'Tastenkürzel: 0 bis 5 Bewertung · P auswählen · X ablehnen · U ohne Markierung · 6 bis 9 Farbe · Eingabe öffnen · Entf entfernen',
+  'prefs.memoryBudgetNote':
+    'Darüber gibt Poulpe Design die ältesten Rückgängig-Schritte und seine Caches frei. Die Messung ist unter Windows und in Chrome oder Edge real; unter macOS und Linux gelten nur das Verlaufslimit und der Cache.',
+  'prefs.memoryFreed': 'Speicher fast voll: Die ältesten Rückgängig-Schritte wurden freigegeben.',
+  'prefs.historyNote': '0: unbegrenzt. Weniger Schritte bedeuten weniger belegten Speicher.',
+  'prefs.gpu.cpu': 'Nur Prozessor (ohne Grafikkarte)',
+  'prefs.gpuNoteDesktop':
+    'Die Rust-Engine (Filter und Anpassungen großer Bilder) wechselt sofort die Karte. Die Anzeige beim nächsten Start: Unter Windows und Linux fragt Poulpe Design die Anzeige-Engine, unter macOS wählt das System selbst.',
+  'prefs.gpuNoteWeb':
+    'In einem Browser wählt dieser die Grafikkarte: Einstellung in der Desktop-App verfügbar.',
+  'prefs.restartNeeded': 'Starte Poulpe Design neu, um diese Änderung anzuwenden.',
+  'prefs.threadsNote': 'Verwendet von der automatischen Freistellung ({cores} Kerne auf diesem Computer).',
+  'prefs.threadsNative':
+    'Schwere Filter und Anpassungen laufen über die Rust-Engine, die alle {cores} Kerne nutzt. Der Rest wird in einem einzigen Thread berechnet.',
+  'prefs.threadsUnavailable':
+    'Berechnung auf mehreren Kernen ist hier nicht verfügbar: Es wird ein einziger Thread verwendet.',
+  'prefs.autosaveNote':
+    'Ein nicht gespeichertes Dokument wird beim erneuten Öffnen angeboten, falls Poulpe Design sich schließt.',
+  'prefs.perfMeter': 'Bilder pro Sekunde und Speicher in der Statusleiste',
+  'prefs.layersOrderNote':
+    'Ziehe Ebenen im Ebenenbedienfeld, um sie neu zu ordnen, oder nutze diese Befehle (Menüs Ebene > Reihenfolge und Anordnen, und Rechtsklick). Klicke auf ein Tastenkürzel, um es zu ändern.',
+  'prefs.importError': 'Diese Datei enthält keine Poulpe-Design-Einstellungen.',
+  'prefs.backupNote':
+    'Einstellungen, Tastenkürzel, Sprache, Bedienfelder und Arbeitsbereiche, um sie auf einem anderen Computer wiederzufinden.',
+  'prefs.resetAllConfirm':
+    'Alle Einstellungen, Tastenkürzel, Bedienfelder und Arbeitsbereiche wie bei der Installation zurücksetzen? Deine Dokumente bleiben unberührt.',
+  'diag.intro': 'Prüft Grafikkarte, Prozessor und Speicher, wie Poulpe Design sie sieht.',
+  'diag.software':
+    'Software-Rendering: Es wird keine Grafikkarte verwendet. Aktualisiere den Treiber oder prüfe die Hardwarebeschleunigung.',
+  'diag.engineWasm': 'Version {version} · {n} Berechnungen, {ms} ms im Durchschnitt',
+  'diag.gpuMasked': 'Name von der Web-Engine verborgen (siehe Rust-Engine unten)',
+  'diag.cacheUse': '{used} MB von {budget} MB belegt ({n} Bilder)',
+  'diag.benchNote': 'Zeichnet 1 000 Objekte mehrmals und lässt dein Dokument danach unverändert.',
+  'help.start.1':
+    'Poulpe Design hat drei Personas, wie Affinity: Zeichnen (Vektor), Foto (Pixel und Retusche) und Layout (Seiten und Texte). Wechsle mit den Schaltflächen oben links oder dem Menü Ansicht.',
+  'help.start.2':
+    'Die Werkzeuge befinden sich in der linken Spalte (oder rechts: Ansicht > Werkzeuge). Die Bedienfelder (Ebenen, Farbe, Effekte…) lassen sich verschieben, lösen und skalieren.',
+  'help.start.3':
+    'Speichere im .poulpe-Format, damit alles bearbeitbar bleibt. Datei > Exportieren erstellt PNG, JPEG, SVG, PDF oder PSD.',
+  'help.start.4':
+    'Alle Einstellungen der App (Speicher, Grafikkarte, Tastenkürzel, Design) findest du unter Bearbeiten > Einstellungen.',
+  'help.faq.a1':
+    'Ziehe sie im Ebenenbedienfeld, oder nutze Ebene > Reihenfolge (oder Anordnen): In den Vordergrund, Nach vorne, Nach hinten, In den Hintergrund, auch per Rechtsklick.',
+  'help.faq.a2':
+    'Öffne Bearbeiten > Einstellungen > Diagnose, um zu prüfen, ob die Grafikkarte verwendet wird. Wähle unter Leistung das Profil Leistung, oder senke auf einem schwächeren Computer die Vorschauqualität und die Zahl der Rückgängig-Schritte.',
+  'help.faq.q3': 'Ich habe ohne Speichern geschlossen, ist meine Arbeit verloren?',
+  'help.faq.a3':
+    'Nein, wenn das automatische Speichern von Entwürfen aktiv ist (Einstellungen > Leistung): Poulpe Design bietet beim nächsten Start an, das Dokument wieder zu öffnen.',
+  'help.faq.a4':
+    'Hilfe > Tastenkürzel oder Einstellungen > Tastenkürzel: Klicke auf das Kürzel und drücke die neuen Tasten.',
+  'help.faq.q5': 'Wie finde ich meine Einstellungen auf einem anderen Computer wieder?',
+  'help.faq.a5':
+    'Einstellungen > Erweitert > Einstellungen exportieren, dann auf dem anderen Computer importieren.',
+  'help.faq.q6': 'Sendet Poulpe Design meine Dateien ins Internet?',
+  'help.faq.a6':
+    'Nein. Alles geschieht auf deinem Computer, auch der magische Radierer und die Freistellung. Nur die Suche nach Updates verbindet sich mit GitHub.',
+  'help.perf.1':
+    'Speicher: Poulpe Design kann keinen Speicher reservieren wie Photoshop, hält aber ein Budget ein. Darüber vergisst es die ältesten Rückgängig-Schritte und leert seine Caches.',
+  'help.perf.2':
+    'Grafikkarte: Die Anzeige läuft über die Web-Engine deines Systems. Unter Windows und Linux kann die Desktop-App die dedizierte Karte oder den Energiesparmodus anfordern oder die Beschleunigung deaktivieren, falls ein Treiber Probleme macht. Unter macOS wählt das System selbst.',
+  'help.perf.3':
+    'Prozessor: Schwere Berechnungen (Freistellung) laufen außerhalb der Oberfläche und können mehrere Kerne nutzen.',
+  'help.perf.4':
+    'Die Diagnose (Hilfe > Einstellungen, Tab Diagnose) zeigt, was Poulpe Design von deinem Computer sieht, und lässt sich kopieren, um ein Problem zu melden.',
+  'hint.rotateView':
+    'Ziehen, um die Arbeitsfläche zu drehen, Umschalt rastet in 15°-Schritten ein, Doppelklick stellt sie wieder gerade.',
+  'tip.rotateView.desc': 'Drehe die Arbeitsfläche, ohne das Dokument zu berühren.',
+  'tip.rotateView.how':
+    '**Ziehen** zum Drehen, **Umschalt** zum Einrasten in 15°-Schritten, **Doppelklick** zum Geradestellen.',
+  'rotate.hint': 'Nur die Ansicht dreht sich, nicht das Dokument.',
+  'selbar.label': 'Schnellaktionen für die Auswahl',
+  'selbar.pref': 'Aktionsleiste unter der Auswahl',
+  'cursors.simple': 'Einfache Systemcursor (Klick immer unter der Spitze)',
+  'cmdtip.arrange.alignBottom': 'Richtet die Unterkante der gewählten Objekte aus.',
+  'cmdtip.arrange.alignHCenter': 'Zentriert die gewählten Objekte auf derselben senkrechten Linie.',
+  'cmdtip.arrange.alignLeft': 'Richtet die linke Kante der gewählten Objekte aus.',
+  'cmdtip.arrange.alignRight': 'Richtet die rechte Kante der gewählten Objekte aus.',
+  'cmdtip.arrange.alignTop': 'Richtet die Oberkante der gewählten Objekte aus.',
+  'cmdtip.arrange.alignVCenter': 'Zentriert die gewählten Objekte auf derselben waagerechten Linie.',
+  'cmdtip.arrange.back': 'Schickt das Objekt ganz nach hinten, hinter alle anderen.',
+  'cmdtip.arrange.backward': 'Setzt das Objekt eine Stufe hinter die anderen.',
+  'cmdtip.arrange.distributeH': 'Verteilt die gewählten Objekte gleichmäßig von links nach rechts.',
+  'cmdtip.arrange.distributeV': 'Verteilt die gewählten Objekte gleichmäßig von oben nach unten.',
+  'cmdtip.arrange.flipH': 'Spiegelt das Objekt wie in einem Spiegel, von links nach rechts.',
+  'cmdtip.arrange.flipV': 'Spiegelt das Objekt wie in einem Spiegel, von oben nach unten.',
+  'cmdtip.arrange.forward': 'Setzt das Objekt eine Stufe vor die anderen.',
+  'cmdtip.arrange.front': 'Bringt das Objekt ganz nach vorne, über alle anderen.',
+  'cmdtip.arrange.rotateLeft': 'Dreht das Objekt um eine Vierteldrehung nach links.',
+  'cmdtip.arrange.rotateRight': 'Dreht das Objekt um eine Vierteldrehung nach rechts.',
+  'cmdtip.document.setup': 'Ändert Größe, Einheit und Auflösung des Dokuments.',
+  'cmdtip.edit.redo': 'Stellt wieder her, was du gerade rückgängig gemacht hast.',
+  'cmdtip.geometry.divide': 'Schneidet die Formen dort, wo sie sich kreuzen.',
+  'cmdtip.geometry.exclude': 'Behält nur die Bereiche, die sich nicht überlappen.',
+  'cmdtip.geometry.intersect': 'Behält nur den gemeinsamen Bereich der Formen.',
+  'cmdtip.geometry.subtract': 'Entfernt aus der unteren Form den Bereich, den die obere bedeckt.',
+  'cmdtip.geometry.unite': 'Verschmilzt die Formen zu einer einzigen.',
+  'cmdtip.layer.addMask': 'Fügt eine Maske hinzu, um einen Teil der Ebene zu verbergen, ohne ihn zu löschen.',
+  'cmdtip.layer.clip': 'Begrenzt die Ebene auf die Form der darunterliegenden Ebene.',
+  'cmdtip.layer.group': 'Legt die gewählten Ebenen in einer Gruppe ab.',
+  'cmdtip.layer.newPixel': 'Erstellt eine leere Ebene zum Malen.',
+  'cmdtip.pages.addMaster': 'Fügt eine Musterseite hinzu, die auf den anderen Seiten wiederholt wird.',
+  'cmdtip.select.invert': 'Wählt alles aus, was nicht ausgewählt ist.',
+  'cmdtip.slices.export': 'Exportiert die Slices als Bilddateien.',
+  'cmdtip.slices.fromArtboards': 'Erstellt einen Slice pro Zeichenfläche.',
+  'cmdtip.slices.fromSelection': 'Erstellt einen Slice um die Auswahl.',
+  'cmdtip.text.link': 'Verbindet zwei Rahmen: Der Text läuft von einem zum anderen weiter.',
+  'tip.gradient.desc': 'Wende einen Verlauf auf die Füllung der ausgewählten Objekte an.',
+  'tip.gradient.how':
+    '**Ziehen** auf dem Objekt, um die Verlaufsrichtung einzustellen, **+Umschalt** in 45°-Schritten. **Klicken** auf ein Objekt, um es auszuwählen.',
+  'tip.transparency.desc': 'Blende die Füllung allmählich bis zur Transparenz aus.',
+  'tip.transparency.how':
+    '**Ziehen** auf dem Objekt: von der deckenden zur transparenten Seite, **+Umschalt** in 45°-Schritten.',
+  'tip.contour.desc': 'Vergrößere oder verkleinere die Form von Objekten, indem du ihren Pfad versetzt.',
+  'tip.contour.how':
+    '**Ziehen** nach rechts zum Vergrößern, nach links zum Verkleinern. **+Alt** behält das Original und erstellt die Kontur daneben.',
+  'tip.strokeWidth.desc': 'Lass die Strichstärke entlang des Pfads variieren.',
+  'tip.strokeWidth.how':
+    '**Ziehen** von einem Punkt des Strichs: weiter weg wird der Strich dort dicker, näher heran dünner.',
+  'tip.select.desc': 'Wähle Objekte aus, verschiebe, drehe und skaliere sie.',
+  'tip.select.how':
+    '**Klicken** auf ein Objekt, um es auszuwählen, **+Umschalt**, um es zur Auswahl hinzuzufügen. **Ziehen** im Leeren, um mit einem Rahmen auszuwählen. **Ziehen**+**Alt** auf einem Objekt dupliziert es. **Klicken** ins Leere hebt die Auswahl auf.',
+  'tip.direct.desc': 'Bearbeite die Knoten und Kurven von Pfaden.',
+  'tip.direct.how':
+    '**Klicken** auf einen Knoten, um ihn auszuwählen, **+Umschalt**, um ihn hinzuzufügen. **Klicken** auf den Strich fügt einen Knoten hinzu, **+Alt** begradigt das Segment, **+Strg** löscht es. **Klicken**+**Alt** auf einen Knoten macht ihn spitz. **Ziehen** im Leeren: Auswahlrahmen, **+Alt**: Lasso. **Ziehen**+**Rechtsklick** entfernt Knoten. **[** und **]**: vorheriger oder nächster Knoten. **Rechtsklick** auf einen Knoten: seine Aktionen.',
+  'tip.artboard.desc': 'Füge Zeichenflächen des Dokuments hinzu, verschiebe und skaliere sie.',
+  'tip.artboard.how':
+    '**Ziehen** im Leeren, um eine Zeichenfläche zu erstellen. Eine Zeichenfläche **ziehen**, um sie zu verschieben.',
+  'tip.pen.how':
+    '**Klicken**, um einen spitzen Knoten zu setzen, **Ziehen** für einen glatten Knoten. **+Umschalt** beschränkt den Winkel. **Klicken** auf den ersten Knoten schließt den Pfad. **Eingabe** oder **Esc** zum Beenden.',
+  'tip.pencil.desc': 'Zeichne freihändig; der Pfad wird geglättet.',
+  'tip.rect.how':
+    '**Ziehen** zum Erstellen, **+Umschalt** für gleiche Proportionen, **+Strg** von der Mitte aus, **+Alt** ignoriert das Einrasten.',
+  'tip.line.how': '**Ziehen** zum Erstellen, **+Umschalt** für 45°-Winkel.',
+  'tip.scissors.how': '**Klicken** auf die Kontur eines Pfads, um ihn an dieser Stelle zu durchtrennen.',
+  'tip.knife.how': '**Ziehen** durch die Formen, um sie zu schneiden, **+Umschalt** für 45°-Winkel.',
+  'tip.corner.desc': 'Runde die Ecken von Pfaden ab oder fase sie.',
+  'tip.corner.how':
+    '**Ziehen** von einer Ecke, um sie abzurunden, **+Alt** für alle Ecken zugleich. **Klicken** auf eine Ecke wendet den gewählten Radius an.',
+  'tip.shapeBuilder.how':
+    '**Ziehen** durch die Formen, um sie zu vereinen, **+Alt**, um die durchquerten Teile zu entfernen.',
+  'tip.text.desc': 'Schreibe Grafiktext oder Text in einem Rahmen.',
+  'tip.text.how':
+    '**Klicken** für einen Grafiktext, **Ziehen** für einen Textbereich. **Klicken** auf einen vorhandenen Text, um ihn zu bearbeiten.',
+  'tip.eyedropper.how': '**Klicken**, um die Farbe aufzunehmen und auf die Auswahl anzuwenden.',
+  'tip.hand.how':
+    '**Ziehen**, um die Ansicht zu verschieben. **Leertaste** aktiviert die Ansicht mit jedem Werkzeug.',
+  'tip.zoom.how': '**Klicken** zum Vergrößern, **+Alt** zum Verkleinern.',
+  'tip.marqueeRect.desc': 'Wähle einen rechteckigen Pixelbereich aus.',
+  'tip.marqueeEllipse.desc': 'Wähle einen elliptischen Pixelbereich aus.',
+  'tip.marqueeRow.desc': 'Wähle eine Pixelzeile über die ganze Breite aus.',
+  'tip.marqueeCol.desc': 'Wähle eine Pixelspalte über die ganze Höhe aus.',
+  'tip.lasso.desc': 'Wähle einen Pixelbereich freihändig aus.',
+  'tip.polyLasso.desc': 'Wähle einen Pixelbereich als Polygon aus.',
+  'tip.magicWand.desc': 'Wähle Pixel ähnlicher Farbe aus.',
+  'tip.quickSelect.desc': 'Male, um einen Bereich auszuwählen; seine Ränder werden automatisch gefunden.',
+  'tip.magicEraser.desc': 'Lösche ein Objekt, indem der Hintergrund darum rekonstruiert wird.',
+  'tip.heal.desc': 'Korrigiere Fehler, indem die benachbarte Textur eingeblendet wird.',
+  'tip.clone.how': '**Klicken**+**Alt**, um die Quelle zu wählen, dann **Ziehen** zum Malen.',
+  'tip.straighten.how': '**Ziehen** entlang einer Linie, die gerade sein soll.',
+  'node.transform': 'Ausgewählte Knoten mit einem Rahmen transformieren',
+  'node.orientation': 'Pfadrichtung anzeigen (letztes Segment in Rot)',
+  'node.joinNothing': 'Nichts zu verbinden: Wähle zwei Enden offener Kurven aus.',
+  'tour.s1.text':
+    'Fotos zum Sortieren deiner Fotos, Vektor zum Zeichnen, Pixel zum Retuschieren, Layout für Dokumente und Export zum Ausliefern. Die Werkzeuge ändern sich mit dem Tab.',
+  'tour.s2.text':
+    'Tippe, was du tun möchtest („Unschärfe“, „exportieren“, „Zeichenstift“): Poulpe findet das Werkzeug oder die Aktion samt Tastenkürzel. Das Feld oben rechts tut dasselbe.',
+  'tour.s3.text':
+    'Farbe, Ebenen, Verlauf… Ziehe ein Bedienfeld, wohin du willst, oder blende es im Menü Fenster aus. Deine Anordnung wird gemerkt.',
+  'tour.s4.text':
+    'Das „+“ neben dem Dokumentnamen öffnet einen neuen Tab: Jedes Projekt behält seinen Inhalt. Eine Datei zu öffnen löscht nicht mehr, woran du gearbeitet hast.',
+  'tour.s5.text':
+    'Kommst du von Photoshop oder Illustrator? Eine Seite zeigt, wo du jedes Werkzeug findest, und ihre Werkzeugtasten wählst du unter Hilfe > Tastenkürzel.',
+  'tour.s5.link': '„Ich komme von Photoshop / Illustrator“ öffnen',
+  'tour.s6.text':
+    'Strg+S speichert dein Projekt (.poulpe), die Schaltfläche Exportieren oben rechts erstellt PNG, JPEG, SVG, PDF oder PSD. Sieh dir diese Tour jederzeit im Menü Hilfe erneut an.',
+  'loaderr.text':
+    'Dieses Fenster konnte nicht geladen werden. Vielleicht wurde die App gerade aktualisiert: Lade die Seite neu, um fortzufahren. Deine Arbeit geht nicht verloren, solange die Seite geöffnet bleibt.',
+  'smart.modelMissing': 'Das Freistellungsmodell fehlt in dieser Installation.',
+  'ext.intro':
+    'Eine Erweiterung fügt dem Menü Erweiterungen Befehle hinzu. Sie läuft isoliert: Sie kann das geöffnete Dokument ändern, hat aber keinen Zugriff auf deine Dateien oder das Internet.',
+  'ext.safety':
+    'Installiere nur Erweiterungen von vertrauenswürdigen Personen: Sie können Objekte des Dokuments ändern oder löschen (Strg+Z macht es rückgängig).',
+  'ext.invalid': 'Diese Datei ist keine gültige Erweiterung: {message}',
+  'ext.loadFailed': 'Die Erweiterung „{name}“ konnte nicht gestartet werden.',
+  'ext.noDocumentAccess': 'Das Dokument kann nur während eines Befehls geändert werden.',
+  'ext.noManifest': 'Der Aufruf poulpe.extension({ id, name, version }) fehlt.',
+  'macro.help':
+    'Klicke auf Aufnehmen, nimm deine Einstellungen vor (Filter, Anpassungen, Menübefehle) und dann auf Beenden. Das Makro lässt sich anschließend mit einem Klick auf einem anderen Bild oder Objekt abspielen.',
+  'macro.playedSkipped': 'Makro „{name}“ abgespielt; {n} Schritte waren hier nicht anwendbar.',
+  'macro.invalid': 'Diese Datei ist kein Poulpe-Design-Makro.',
+  'shortcuts.hint':
+    'Klicke auf ein Tastenkürzel und drücke die gewünschten Tasten. Rücktaste entfernt das Kürzel, Esc bricht ab.',
+  'shortcuts.needModifier':
+    'Füge Strg oder Alt hinzu: Einzelne Buchstaben sind für die Werkzeuge reserviert.',
+  'update.available': 'Poulpe Design {version} ist verfügbar. Du hast Version {current}.',
+  'update.none': 'Poulpe Design ist aktuell (Version {version}).',
+  'update.error': 'Das Update konnte nicht geprüft oder installiert werden. Versuche es später erneut.',
+  'update.web': 'Die Online-Version von Poulpe Design ist immer aktuell.',
+  'tip.roundRect.desc': 'Zeichne Rechtecke mit abgerundeten Ecken.',
+  'tip.callout.desc': 'Zeichne Sprechblasen.',
+  'tip.pie.desc': 'Zeichne Tortenstücke.',
+  'tip.vectorBrush.desc': 'Male freihändig Vektorstriche mit variabler Stärke.',
+  'tip.vectorFill.desc':
+    'Fülle einen geschlossenen Bereich, der von mehreren Objekten gebildet wird: Er wird zu einer neuen Form.',
+  'tip.vectorCrop.desc': 'Schneide beliebige Objekte oder Gruppen zu, ohne etwas zu löschen.',
+  'tip.stylePicker.desc':
+    'Kopiere den Stil eines Objekts (Farben, Kontur, Effekte) und wende ihn auf andere an.',
+  'tip.frameText.desc':
+    'Erstelle Textrahmen: Der Text bricht um und kann von einem Rahmen in den nächsten fließen.',
+  'tip.pictureFrameRect.desc': 'Erstelle rechteckige Rahmen, die ein Bild aufnehmen.',
+  'tip.pictureFrameEllipse.desc': 'Erstelle runde Rahmen, die ein Bild aufnehmen.',
+  'tip.pixelGradient.desc': 'Male einen Farbverlauf in die Ebene.',
+  'tip.sponge.desc': 'Sättige oder entsättige Farben mit dem Pinsel.',
+  'tip.backgroundEraser.desc': 'Lösche den Hintergrund um ein Motiv und behalte seine Kanten.',
+  'tip.floodEraser.desc': 'Lösche mit einem Klick einen Bereich ähnlicher Farbe.',
+  'tip.colorReplace.desc': 'Ersetze eine Farbe durch die gewählte und behalte Schatten und Lichter.',
+  'tip.patch.desc': 'Korrigiere einen Bereich, indem du ihn durch einen anderen Teil des Bildes ersetzt.',
+  'tip.blemish.desc': 'Lass kleine Fehler (Pickel, Staub) mit einem Klick verschwinden.',
+  'tip.redEye.desc': 'Korrigiere rote Augen mit einem Klick.',
+  'path.title.open': 'Datei über ihren Pfad öffnen',
+  'path.hint':
+    'Füge den vollständigen Dateipfad ein, zum Beispiel /home/ich/plakat.poulpe oder C:\\Bilder\\plakat.psd.',
+  'comps.hint':
+    'Speichert den Zustand der Ebenen (sichtbar, Deckkraft, Position), um ihn mit einem Klick wiederherzustellen.',
+  'file.saveAsPsd': 'Als PSD speichern (Photoshop, Affinity)…',
+  'psdSave.savedActive':
+    'Gespeichert: Die PSD zeigt die aktive Zeichenfläche, Poulpe Design behält das gesamte Dokument',
+  'shapeBlend.hint':
+    'Erstellt Zwischenformen zwischen den beiden gewählten Formen: Form, Farbe, Strich und Deckkraft ändern sich schrittweise.',
+  'recolor.hintSelection': 'Ändere jede Farbe der Auswahl oder verschiebe sie alle gemeinsam.',
+  'recolor.hintArtboard':
+    'Nichts ausgewählt: Die ganze Zeichenfläche wird umgefärbt, Hintergrund inbegriffen.',
+  'format.tiktok': 'Vertikales Video (TikTok, Reels, Shorts)',
+  'format.facebookEvent': 'Facebook-Veranstaltungstitelbild',
+  'mytpl.deleteConfirm': 'Vorlage „{name}“ löschen?',
+  'mytpl.empty':
+    'Noch keine Vorlage. Erstelle ein Design, dann Datei › Als Vorlage speichern, oder importiere eine erhaltene Vorlage.',
+  'mytpl.error': 'Die Vorlage konnte nicht gespeichert werden.',
+  'panel.tabHint':
+    'Ziehe den Tab aus der Gruppe, um ihn zu einem eigenen Fenster zu machen, oder auf eine andere Gruppe, um ihn dort abzulegen (Doppelklick: lösen)',
+  'prefs.uiScaleWeb':
+    'Größe der Oberfläche: Nutze im Browser dessen Zoom (Strg + und Strg −, oder Cmd auf dem Mac).',
+  'brushEditor.tryHint': 'Male auf das Dokument, um es auszuprobieren: Das Fenster bleibt geöffnet.',
+  'brushEditor.saved': 'Pinsel im Pinsel-Bedienfeld gespeichert',
+  'brushEditor.emptyImage': 'Dieses Bild enthält nichts zum Malen',
+  'brushEditor.abrNone': 'Keine lesbare Form in dieser Datei',
+  'brushEditor.penEraser': 'Das Radierende des Stifts löscht mit dem Pinsel.',
+  'brushEditor.padHint': 'Zeichne hier mit deinem Stift, um Druck und Neigung zu prüfen.',
+  'brushEditor.padPen': 'Stift: Druck {p} %, Neigung {x}° / {y}°',
+  'brushEditor.padOk': 'Der Stiftdruck wird korrekt empfangen.',
+  'brushEditor.padFlat':
+    'Stift erkannt, aber ohne Druck: Prüfe den Treiber des Tabletts (Windows Ink, Wacom) und starte die App neu.',
+  'brushPacks.shareHint': 'Speichert deine Pinsel und ihre Formen in einer .poulpebrushes-Datei',
+  'brushPacks.installed': '„{name}“ installiert: {n} Pinsel',
+  'brushPacks.invalid': 'Kein lesbarer Pinsel in dieser Datei',
+  'brushPacks.freeHint':
+    'MyPaint-Pinsel von David Revoy, Ramón Miranda, Tanda, Kaerhon… (gemeinfrei, CC0). Sie lassen sich wie andere Pakete entfernen.',
+  'tip.brush.how':
+    '**Ziehen** zum Malen, **Umschalt**+**Klick** für einen geraden Strich vom vorherigen Punkt. **Alt**+**Ziehen** nimmt die Farbe auf. **Strg**+**Alt**+**Ziehen**: Größe und Härte. **[** **]**: Größe, **Umschalt**+**[** **]**: Härte. **1** bis **0**: Deckkraft, **Umschalt**+**1** bis **0**: Fluss.',
+  'tip.eraser.how':
+    '**Ziehen** zum Löschen, **Umschalt**+**Klick** für einen geraden Strich. **Strg**+**Alt**+**Ziehen**: Größe und Härte. **[** **]**: Größe, **Umschalt**+**[** **]**: Härte.',
+  'tip.fill.how':
+    '**Klicken**, um den Bereich ähnlicher Farbe zu füllen. **Alt**+**Klick** nimmt die Farbe auf. Füllmethode und Quelle (Ebene oder alle Ebenen) in der Leiste.',
+  'tip.heal.how':
+    '**Klicken**+**Alt**, um die Quelle zu wählen, dann **Ziehen** über den Fehler. **Umschalt**+**Klick**: gerader Strich.',
+  'tip.dodge.how':
+    '**Ziehen**, um Tiefen, Mitteltöne oder Lichter aufzuhellen (Tonwertbereich in der Leiste). **Umschalt**+**Klick**: gerader Strich.',
+  'tip.burn.how':
+    '**Ziehen**, um Tiefen, Mitteltöne oder Lichter abzudunkeln (Tonwertbereich in der Leiste). **Umschalt**+**Klick**: gerader Strich.',
+  'tip.blurBrush.how': '**Ziehen** zum Weichzeichnen. **Umschalt**+**Klick**: gerader Strich.',
+  'tip.sharpenBrush.how': '**Ziehen** zum Schärfen. **Umschalt**+**Klick**: gerader Strich.',
+  'tip.smudge.how': '**Ziehen** zum Verwischen. **Umschalt**+**Klick**: gerader Strich.',
+  'tip.marqueeRect.how':
+    '**Ziehen** zum Auswählen, **+Umschalt** für ein Quadrat, **+Alt** während des Ziehens von der Mitte aus. **Umschalt** am Anfang fügt hinzu, **Alt** entfernt.',
+  'tip.marqueeEllipse.how':
+    '**Ziehen** zum Auswählen, **+Umschalt** für einen Kreis, **+Alt** während des Ziehens von der Mitte aus. **Umschalt** am Anfang fügt hinzu, **Alt** entfernt.',
+  'tip.marqueeRow.how':
+    '**Klicken**, um die Pixelzeile unter dem Zeiger auszuwählen. **Umschalt** fügt hinzu, **Alt** entfernt.',
+  'tip.marqueeCol.how':
+    '**Klicken**, um die Pixelspalte unter dem Zeiger auszuwählen. **Umschalt** fügt hinzu, **Alt** entfernt.',
+  'tip.lasso.how':
+    'Freihand: **Ziehen** um den Bereich. Polygonal: **Klicken** für jeden Eckpunkt. Magnetisch: **Klicken**, dann dem Rand folgen. **Doppelklick** oder **Eingabe** schließt, **Rücktaste** entfernt einen Punkt. **L**: Werkzeug.',
+  'tip.magicWand.how':
+    '**Klicken**, um Pixel ähnlicher Farbe auszuwählen, **Ziehen** nach rechts oder links, um die Toleranz einzustellen. **Umschalt** fügt hinzu, **Alt** entfernt.',
+  'hint.marqueeRow': 'Klick wählt eine Pixelzeile aus. Umschalt fügt hinzu, Alt entfernt.',
+  'hint.marqueeCol': 'Klick wählt eine Pixelspalte aus. Umschalt fügt hinzu, Alt entfernt.',
+  'brushes.magneticHint': 'Klicken, dem Rand folgen; Doppelklick oder Eingabe zum Schließen',
+  'brushes.wandHint': 'Nach dem Klick ziehen: Toleranz',
+  'brushes.sizeHardness': '{size} px · Härte {hardness} %',
+  'refine.note': 'Die Vorschau erscheint auf der Arbeitsfläche. Werte in Pixeln des Dokuments.',
+  'tip.pictureFrameRect.how':
+    '**Ziehen**, um einen leeren Rahmen zu erstellen, **+Umschalt** für ein Quadrat, **+Strg** von der Mitte aus, **+Alt** ignoriert das Einrasten. Ein Bild auf den Rahmen **ziehen**, um es darin zu platzieren.',
+  'tip.pictureFrameEllipse.how':
+    '**Ziehen**, um einen leeren Rahmen zu erstellen, **+Umschalt** für einen Kreis, **+Strg** von der Mitte aus, **+Alt** ignoriert das Einrasten. Ein Bild auf den Rahmen **ziehen**, um es darin zu platzieren.',
+  'tip.image.how':
+    'Wähle eine Datei, dann **Klicken**, um das Bild in Originalgröße zu platzieren, oder **Ziehen**, um seine Größe zu wählen (**+Umschalt**: freie Proportionen). **Klicken** auf einen Bildrahmen, um es darin zu platzieren. **Esc** zum Abbrechen.',
+  'tip.table.how':
+    '**Ziehen**, um eine Tabelle zu erstellen, **Klicken** auf eine Zelle zum Schreiben. **Tab** und **Umschalt+Tab**: nächste oder vorherige Zelle. **Ziehen** über Zellen, um sie auszuwählen.',
+  'hint.pictureFrameRect': 'Ziehen, um einen leeren Bildrahmen zu erstellen, dann ein Bild hineinziehen.',
+  'hint.pictureFrameEllipse':
+    'Ziehen, um einen elliptischen Bildrahmen zu erstellen, dann ein Bild hineinziehen.',
+  'hint.table':
+    'Ziehen, um eine Tabelle zu erstellen, auf eine Zelle klicken zum Schreiben, Tab für die nächste.',
+  'frames.frameHint':
+    'Ziehe, um einen Bildrahmen zu zeichnen, und lege dann ein Bild hinein oder nutze „Bild platzieren“.',
+  'frames.imageHint':
+    'Wähle ein Bild: Ein Klick platziert es in Originalgröße, Ziehen in der gewünschten Größe.',
+  'frames.imagePending':
+    'Klicken, um das Bild in Originalgröße zu platzieren, ziehen, um seine Größe zu wählen (Umschalt: freie Proportionen). Esc zum Abbrechen.',
+  'frames.addRowTip': 'Zeile unter der gewählten Zelle hinzufügen',
+  'frames.removeRowTip': 'Zeile der gewählten Zelle löschen',
+  'frames.addColTip': 'Spalte rechts der gewählten Zelle hinzufügen',
+  'frames.removeColTip': 'Spalte der gewählten Zelle löschen',
+  'frames.tableHint':
+    'Ziehe, um eine Tabelle zu erstellen; klicke in eine Zelle zum Schreiben, Tab für die nächste.',
+  'frames.keepOnePage': 'Das Dokument muss mindestens eine Seite behalten.',
+  'frames.detached': 'Objekt der Musterseite auf dieser Seite gelöst.',
+  'frames.detachHint':
+    'Doppelklicke auf ein Objekt der Musterseite, um es auf der Seite zu lösen und nur dort zu ändern.',
+  'tip.vectorCrop.how':
+    '**Klicken** auf ein Objekt oder eine Gruppe, dann einen Griff **ziehen**, um sie zuzuschneiden, **+Umschalt** für gleiche Proportionen. Darin **ziehen**, um den Inhalt zu verschieben. **Doppelklick** oder **Eingabe** zum Beenden.',
+  'tip.stylePicker.how':
+    '**Klicken** auf ein Objekt, um seinen Stil aufzunehmen, dann auf andere Objekte **klicken**, um ihn anzuwenden. **Klicken**+**Alt**, um einen anderen Stil aufzunehmen. **Esc** entlädt den Stil.',
+  'hint.vectorCrop':
+    'Ziehe an den Griffen, um das Objekt zuzuschneiden, ohne etwas zu löschen; ziehe darin, um den Inhalt zu verschieben.',
+  'hint.stylePicker':
+    'Klicke auf ein Objekt, um seinen Stil aufzunehmen, dann auf andere Objekte, um ihn anzuwenden.',
+  'move.origin': 'Ursprungspunkt der Transformation anzeigen',
+  'move.separately': 'Objekte einzeln transformieren',
+  'vcrop.hint': 'Ziehe an den Griffen zum Zuschneiden, ziehe darin, um den Inhalt zu verschieben.',
+  'vcrop.empty': 'Klicke auf ein Objekt oder eine Gruppe zum Zuschneiden.',
+  'stylePicker.empty': 'Klicke auf ein Objekt, um seinen Stil aufzunehmen.',
+  'tip.mesh.desc': 'Fülle ein Objekt mit einem Netz farbiger Punkte, deren Farben ineinander übergehen.',
+  'tip.mesh.how':
+    '**Klicken** ins Objekt, um einen Punkt zu setzen (eine Zeile und eine Spalte). Einen Punkt **ziehen**, um ihn zu verschieben; seine Farbe in der Werkzeugleiste oder im Farbbedienfeld wählen. **Entf** entfernt den gewählten Punkt.',
+  'hint.gradient':
+    'Auf dem Objekt ziehen, um den Verlauf zu zeichnen; Griffe und Stopps ziehen, Klick auf die Linie fügt einen Stopp hinzu.',
+  'hint.transparency':
+    'Von der deckenden zur transparenten Seite ziehen; Griffe und Stopps lassen sich danach ändern.',
+  'hint.contour':
+    'Nach rechts ziehen, um die Form zu vergrößern, nach links, um sie zu verkleinern. Alt behält das Original.',
+  'hint.strokeWidth':
+    'Vom Strich ziehen, um einen Breitenpunkt zu setzen; einen Punkt ziehen zum Verschieben, Entf zum Entfernen.',
+  'paint.fillHint': 'Ziehen zum Zeichnen · Klick auf die Linie: neuer Stopp',
+  'paint.transHint': 'Von deckend nach transparent ziehen',
+  'paint.contourHint': 'Ziehen: nach rechts zum Vergrößern, nach links zum Verkleinern',
+  'paint.widthHint': 'Vom Strich ziehen, um einen Breitenpunkt zu setzen',
+  'hint.mesh': 'Klick ins Objekt setzt einen Punkt; einen Punkt ziehen zum Verschieben, Entf zum Entfernen.',
+  'paint.meshHint': 'Klick ins Objekt: neuer Punkt',
+  'paths.rubberBandTip': 'Vorschau des nächsten Segments, vom letzten Knoten bis zum Zeiger',
+  'paths.penHint.pen':
+    'Klick: spitzer Knoten, Ziehen: Kurve. Klicke auf das Ende einer ausgewählten Kurve, um sie zu verlängern. Strg: Knoten verschieben.',
+  'paths.penHint.smart':
+    'Jeder Klick setzt einen intelligenten Knoten: Die Kurve glättet sich von selbst. Strg: Knoten verschieben.',
+  'paths.penHint.polygon':
+    'Jeder Klick setzt einen spitzen Knoten: nur gerade Segmente. Umschalt: 45°-Winkel.',
+  'paths.penHint.line': 'Ziehe, um ein gerades Segment zu zeichnen; jedes Ziehen ergibt eine neue Linie.',
+  'paths.autoCloseTip': 'Ein Strich, der nahe an seinen Startpunkt zurückkehrt, wird geschlossen',
+  'paths.pressureTip': 'Mit einem Stift regelt der Druck die Strichstärke (Breitenprofil)',
+  'paths.sculptTip':
+    'Ein Strich, der vom Ende einer ausgewählten Kurve ausgeht, verlängert sie; geht er von der Kurve aus und kehrt darauf zurück, ersetzt er das Stück',
+  'paths.pencilHint': 'Zeichne freihändig; der Strich wird beim Loslassen geglättet.',
+  'paths.brushHint': 'Male Vektorstriche in der Konturfarbe. [ und ] ändern die Breite.',
+  'paths.knifeHint':
+    'Zeichne freihändig durch die Formen, um sie zu schneiden; Umschalt für eine gerade Linie.',
+  'paths.builderHint.add':
+    'Klicke oder ziehe durch Bereiche, um sie zu einer Form zu vereinen. Alt: subtrahieren.',
+  'paths.builderHint.subtract': 'Klicke oder ziehe durch Bereiche, um sie aus den Formen zu entfernen.',
+  'paths.builderHint.create':
+    'Klicke auf einen Bereich, um daraus eine neue Form zu machen; die ursprünglichen Formen bleiben.',
+  'paths.builderNeedsTwo':
+    'Wähle mindestens zwei sich überlappende Formen aus (Umschalt + Klick zum Hinzufügen).',
+  'paths.fillHint': 'Klicke in einen von Formen oder Strichen geschlossenen Bereich, um ihn zu füllen.',
+  'paths.fillNothing': 'Hier gibt es keinen geschlossenen Bereich',
+  'paths.fillNeedsSelection': 'Wähle die Objekte aus, die die Bereiche bilden',
+  'hint.vectorBrush': 'Malt Vektorstriche; [ und ] ändern die Breite.',
+  'hint.knife': 'Zeichne durch die Formen, um sie zu schneiden; Umschalt für eine gerade Linie.',
+  'hint.scissors': 'Klicke auf die Kontur eines Pfads, um ihn an dieser Stelle zu durchtrennen.',
+  'hint.shapeBuilder':
+    'Klicke oder ziehe über die Bereiche der ausgewählten Formen; + fügt hinzu, - subtrahiert, * erstellt.',
+  'hint.vectorFill': 'Klick in einen geschlossenen Bereich füllt ihn.',
+  'tip.vectorBrush.how':
+    '**Ziehen** zum Malen, in der Konturfarbe. **[** und **]** für die Breite. Ein Stift regelt die Stärke über den Druck.',
+  'tip.vectorFill.how':
+    '**Klicken** in einen von Formen oder Strichen geschlossenen Bereich, um ihn zu füllen.',
+  'tip.crop.how':
+    '**Ziehen** an den Griffen zum Zuschneiden, darin zum Verschieben des Rahmens, außerhalb für einen neuen, **+Umschalt** behält die Proportionen. **Eingabe** wendet an, **Esc** bricht ab.',
+  'tip.pixelGradient.how':
+    '**Ziehen** von der Vordergrund- zur Hintergrundfarbe, **+Umschalt** in 15°-Schritten. **X** tauscht die Farben.',
+  'tip.sponge.how': '**Ziehen** zum Sättigen oder Entsättigen (Modus in der Kontextleiste).',
+  'tip.backgroundEraser.how':
+    '**Ziehen**, dabei die Pinselmitte auf dem Hintergrund halten: Nur seine Farbe wird gelöscht.',
+  'tip.floodEraser.how': '**Klicken** auf einen Farbbereich, um ihn zu löschen.',
+  'tip.colorReplace.how':
+    '**Ziehen** über die zu ersetzende Farbe: Sie nimmt die Vordergrundfarbe an, Schatten und Lichter bleiben.',
+  'tip.patch.how':
+    '**Ziehen** um den Fehler, dann den Bereich auf einen sauberen Teil des Bildes **ziehen**. **Esc** löscht den Bereich.',
+  'tip.blemish.how':
+    '**Klicken** auf einen Fehler, der etwas kleiner als der Pinsel ist. **[ ]** ändern seine Größe.',
+  'tip.redEye.how': '**Klicken** auf ein rotes Auge, oder einen Rahmen darum **ziehen**.',
+  'hint.cropTool':
+    'Griffe ziehen, um das Dokument zuzuschneiden, Gerade ausrichten, um den Horizont zu begradigen. Eingabe wendet an, Esc bricht ab.',
+  'hint.pixelGradient':
+    'Ziehen, um einen Verlauf von der Vorder- zur Hintergrundfarbe zu malen. X tauscht die Farben.',
+  'hint.sponge': 'Malen, um Farben zu sättigen oder zu entsättigen.',
+  'hint.backgroundEraser':
+    'Malen und die Pinselmitte auf dem Hintergrund halten: Nur seine Farbe wird gelöscht.',
+  'hint.floodEraser': 'Klick löscht den Bereich ähnlicher Farbe; die Toleranz wird oben eingestellt.',
+  'hint.colorReplace': 'Über eine Farbe malen, um sie durch die Vordergrundfarbe zu ersetzen.',
+  'hint.patch': 'Den Fehler umkreisen, dann den Bereich auf einen sauberen Teil des Bildes ziehen.',
+  'hint.blemish': 'Klick auf einen kleinen Fehler löscht ihn. [ und ] ändern die Größe.',
+  'hint.redEye': 'Klick auf ein rotes Auge, oder einen Rahmen darum ziehen.',
+  'pixel.crop.straightenHint': 'Ziehe eine Linie entlang des Horizonts, um ihn auszurichten.',
+  'pixel.patch.dragHint': 'Ziehe den Bereich auf einen sauberen Teil · Esc zum Löschen',
+  'pixel.blemishEdge': 'Fehler zu nah am Bildrand.',
+  'pixel.redEye.hint': 'Klicke auf das Auge oder ziehe einen Rahmen darum',
+  'pixel.quickMask.tip': 'Pinsel und Radiergummi malen die Auswahl: Weiß fügt hinzu, Schwarz entfernt.',
+  'corner.hint': 'Von einer Ecke ziehen, Alt für alle; ein Klick setzt den Radius',
+  'hint.corner':
+    'Von einer Ecke ziehen, um sie abzurunden, Alt für alle Ecken; ein Klick setzt den Radius der Leiste. Radius null: Ecke entfernt.',
+  'hint.frameText':
+    'Ziehen, um einen Textrahmen aufzuziehen, Klick für einen Rahmen in Standardgröße. Esc beendet die Bearbeitung.',
+  'tip.frameText.how':
+    '**Ziehen**, um einen Textrahmen aufzuziehen, **+Umschalt** für ein Quadrat, **+Strg** von der Mitte aus, **+Alt** ohne Einrasten. **Klicken** für einen Rahmen in Standardgröße. Text, der nicht passt, läuft in einen verknüpften Rahmen.',
+  'tx.justifyLeft': 'Blocksatz, letzte Zeile links',
+  'tx.justifyCenter': 'Blocksatz, letzte Zeile zentriert',
+  'tx.justifyRight': 'Blocksatz, letzte Zeile rechts',
+  'tf.wrapTitle': 'Textumfluss: wie das Objekt den Text der darunterliegenden Rahmen verdrängt',
+  'tf.wrap.tight': 'Eng (möglichst nah an der Kontur)',
+  'tf.wrap.jump': 'Überspringen (nichts links oder rechts)',
+  'tf.wrap.through': 'Durch (Text läuft darunter)',
+  'tf.wrapNote': 'Wirkt auf die Textrahmen unter dem Objekt in den Ebenen der Seite.',
+  'tf.hideOverflow': 'Überschüssigen Text ausblenden (ohne Anzeige)',
+  'tf.autoFlowHint':
+    'Fügt Seiten und Rahmen gleicher Größe hinzu, bis der ganze Text passt (Umschalt+Klick auf das rote „+“).',
+  'tf.autoFlowDone': 'Automatischer Textfluss: {n} Seite(n) hinzugefügt.',
+  'tf.autoFlowNone': 'Keine Seite hinzugefügt: Der Text passt nicht in einen Rahmen dieser Größe.',
 };
 
 export default de;
