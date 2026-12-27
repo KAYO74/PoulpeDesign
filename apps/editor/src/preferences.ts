@@ -3,7 +3,7 @@ import { clearLayoutCache } from '@poulpe/render';
 import { configureNativeEngine, type GpuBackend, type GpuDevice } from './engine';
 import { isDesktop } from './io';
 import { setPerformanceSettings } from './perf';
-import { t } from './i18n';
+import { isLang, t } from './i18n';
 import { editor, toast } from './store';
 
 /*
@@ -350,7 +350,7 @@ export function importPreferences(text: string): boolean {
       if (!(k in data)) continue;
       const v = data[k];
       if (k === 'poulpe.lang') {
-        if (v === 'fr' || v === 'en') localStorage.setItem(k, v);
+        if (isLang(v)) localStorage.setItem(k, v);
       } else if (v && typeof v === 'object')
         localStorage.setItem(k, JSON.stringify(k === 'poulpe.perf' ? sanitize(v) : v));
     }

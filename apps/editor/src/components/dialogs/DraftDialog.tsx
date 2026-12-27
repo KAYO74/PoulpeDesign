@@ -6,7 +6,7 @@ export function DraftDialog() {
   const t = useT();
   const draft = getPendingDraft();
   if (!draft) return null;
-  const date = new Date(draft.savedAt).toLocaleString(getLang() === 'fr' ? 'fr-FR' : 'en-US', {
+  const date = new Date(draft.savedAt).toLocaleString(getLang(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   });

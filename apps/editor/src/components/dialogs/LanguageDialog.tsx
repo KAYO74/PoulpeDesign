@@ -1,12 +1,12 @@
 import { pickStartLanguage } from '../../startLanguage';
-import { getLang } from '../../i18n';
+import { getLang, LANGS } from '../../i18n';
 import { Modal } from './Modal';
 
 /** Premier lancement de l'appli de bureau sans langue choisie à l'installation. */
 export function LanguageDialog() {
   const lang = getLang();
   return (
-    <Modal title="Langue · Language" onClose={() => pickStartLanguage(lang)}>
+    <Modal title="Langue · Language" onClose={() => void pickStartLanguage(lang)}>
       <p>
         Choisissez la langue de Poulpe Design.
         <br />
@@ -17,22 +17,18 @@ export function LanguageDialog() {
         <br />
         You can change it later in Edit &gt; Preferences.
       </p>
-      <footer>
-        <button
-          className={`btn${lang === 'fr' ? ' primary' : ''}`}
-          data-testid="start-lang-fr"
-          onClick={() => pickStartLanguage('fr')}
-        >
-          Français
-        </button>
-        <button
-          className={`btn${lang === 'en' ? ' primary' : ''}`}
-          data-testid="start-lang-en"
-          onClick={() => pickStartLanguage('en')}
-        >
-          English
-        </button>
-      </footer>
+      <div className="lang-grid">
+        {LANGS.map((l) => (
+          <button
+            key={l.code}
+            className={`btn${lang === l.code ? ' primary' : ''}`}
+            data-testid={`start-lang-${l.code}`}
+            onClick={() => void pickStartLanguage(l.code)}
+          >
+            {l.name}
+          </button>
+        ))}
+      </div>
     </Modal>
   );
 }

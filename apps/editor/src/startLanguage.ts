@@ -31,6 +31,9 @@ function usedBefore(): boolean {
   return false;
 }
 
+/** Relevé dès le chargement : l'appli écrit elle-même des réglages au démarrage (nouveautés…). */
+const usedAtLoad = usedBefore();
+
 let chosen: (() => void) | null = null;
 
 /**
@@ -47,14 +50,14 @@ export async function chooseStartLanguage(): Promise<void> {
   const installer = await invoke<string | null>('installer_language').catch(() => null);
   if (installer === 'fr' || installer === 'en') {
     if (read(APPLIED) !== installer) {
-      setLang(installer);
+      await setLang(installer);
       write(APPLIED, installer);
     }
     return;
   }
   if (hasSavedLang()) return;
-  if (usedBefore()) {
-    setLang(getLang());
+  if (usedAtLoad) {
+    await setLang(getLang());
     return;
   }
   await new Promise<void>((resolve) => {
@@ -64,8 +67,8 @@ export async function chooseStartLanguage(): Promise<void> {
 }
 
 /** Choix fait dans la fenêtre du premier lancement. */
-export function pickStartLanguage(l: Lang): void {
-  setLang(l);
+export async function pickStartLanguage(l: Lang): Promise<void> {
+  await setLang(l);
   ui.set({ dialog: null });
   chosen?.();
   chosen = null;
