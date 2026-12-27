@@ -68,6 +68,29 @@ pub unsafe extern "C" fn blur(px: *mut u8, len: usize, w: usize, h: usize, sigma
     0
 }
 
+/// Affine un masque de sélection (opacité des pixels RGBA) sur place : lissage, agrandir/réduire,
+/// adoucir (voir `poulpe_engine::refine`).
+///
+/// # Safety
+/// La zone doit avoir été réservée par `alloc` avec au moins `len` octets.
+#[no_mangle]
+pub unsafe extern "C" fn refine(
+    px: *mut u8,
+    len: usize,
+    w: usize,
+    h: usize,
+    adjust: f64,
+    smooth: f64,
+    feather: f64,
+) -> u32 {
+    if w.checked_mul(h).and_then(|n| n.checked_mul(4)) != Some(len) {
+        return 2;
+    }
+    let data = std::slice::from_raw_parts_mut(px, len);
+    poulpe_engine::refine::apply(data, w, h, adjust, smooth, feather);
+    0
+}
+
 /// Correcteur : écrit dans `dest` la texture de `src` avec la lumière de `dest` (voir
 /// `poulpe_engine::retouch::heal_blend`).
 ///

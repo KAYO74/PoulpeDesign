@@ -16,6 +16,7 @@ pub mod fusion;
 pub mod inpaint;
 pub mod js;
 pub mod par;
+pub mod refine;
 pub mod retouch;
 pub mod seam;
 pub mod stats;

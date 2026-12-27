@@ -25,6 +25,7 @@ import {
   startEngine,
   stopEngine,
 } from '../src/index';
+import { refineMask, refineMaskTs } from '@poulpe/core/src/brushTools';
 import { findSeams, findSeamsTs } from '@poulpe/core/src/seamCarve';
 import { alignPair, nccScanTs, type Gray } from '@poulpe/core/src/panorama';
 import { engineInpaint, startInpaintEngine } from '../src/inpaint';
@@ -172,6 +173,27 @@ describe('moteur Rust (WebAssembly)', () => {
         for (let i = 0; i < ts.length; i++) if (ts[i] !== rs[i]) diff++;
         expect(diff).toBe(0);
       });
+
+  it('affinage de sélection identique au TypeScript', async () => {
+    await startEngine(wasm);
+    for (const o of [
+      { adjust: 6, smooth: 8, feather: 6 },
+      { adjust: -5, smooth: 0, feather: 0 },
+      { adjust: 0, smooth: 12, feather: 3 },
+      { adjust: 0, smooth: 0, feather: 9 },
+      { adjust: 0.4, smooth: 0.2, feather: 0.1 },
+    ]) {
+      const src = image(97, 61);
+      for (let i = 3; i < src.data.length; i += 4) src.data[i] = src.data[i] > 128 ? 255 : 0;
+      const ts = { ...src, data: new Uint8ClampedArray(src.data) };
+      const rs = { ...src, data: new Uint8ClampedArray(src.data) };
+      refineMaskTs(ts, o);
+      const before = engineStats().calls;
+      refineMask(rs, o);
+      expect(engineStats().calls).toBe(before + 1);
+      expect(rs.data).toEqual(ts.data);
+    }
+  });
 
   it('flou de sélection identique', async () => {
     const src = image(64, 40);
