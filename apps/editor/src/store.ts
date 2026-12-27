@@ -32,6 +32,7 @@ export type ToolId =
   | 'eyedropper'
   | 'rotateView'
   | 'colorSampler'
+  | 'note'
   | 'perspectiveGrid'
   | 'dimension'
   | 'counter'
