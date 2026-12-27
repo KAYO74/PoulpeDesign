@@ -4573,3 +4573,21 @@ svg.i.lucide {
   border: 1px solid var(--line-2);
   border-radius: 6px;
 }
+
+/* Barre contextuelle : fondu aux bords quand des réglages sont cachés, listes à la largeur de leur texte. */
+.contextbar[data-more-end='true'] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.contextbar[data-more-start='true'] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+}
+.contextbar[data-more-start='true'][data-more-end='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.contextbar .select-field {
+  width: auto !important;
+  min-width: 120px;
+}
