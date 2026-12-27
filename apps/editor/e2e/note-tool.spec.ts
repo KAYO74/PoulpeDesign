@@ -66,3 +66,18 @@ test('Note : les notes sont gardées dans le document et visibles avec les autre
   const without = await canvas.screenshot();
   expect(without.equals(withNote)).toBe(false);
 });
+
+test('Note : le texte est écrit tout de suite après le clic et reste dans sa note', async ({ page }) => {
+  // Le focus passe au champ : on peut taper sans cliquer dedans (« e » ne change pas d'outil).
+  await page.mouse.click(...(await screen(page, 200, 300)));
+  await page.keyboard.type('Premiere');
+  expect(await page.evaluate(() => (window as any).poulpe.ui.get().tool)).toBe('note');
+  // Sans Entrée : un clic sur l'image pose une 2e note, la 1re garde son texte.
+  await page.mouse.click(...(await screen(page, 500, 300)));
+  await page.keyboard.type('Seconde');
+  // Un clic sur la 1re note garde le texte de la 2e dans la 2e.
+  await page.mouse.click(...(await screen(page, 206, 306)));
+  const list = await notes(page);
+  expect(list.map((n: any) => n.text)).toEqual(['Premiere', 'Seconde']);
+  await expect(page.getByTestId('note-text')).toHaveValue('Premiere');
+});

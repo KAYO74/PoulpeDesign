@@ -3,7 +3,7 @@ import type { CanvasController } from '../../canvas/controller';
 import { editor, ui } from '../../store';
 import type { ToolDelegate, ToolModule } from '../types';
 import { NoteContext } from './context';
-import { deleteNote, noteStore } from './store';
+import { deleteNote, flushDraft, focusNoteField, noteStore } from './store';
 
 /*
  * Note : un clic pose une note, qu'on écrit dans la barre du haut ; glisser une note la déplace,
@@ -33,6 +33,8 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
 function noteDelegate(c: CanvasController): ToolDelegate {
   type Drag = { id: string; start: Vec; moved: boolean };
   let drag: Drag | null = null;
+  /** Une note vient d'être posée : le champ de texte prend le focus au relâchement (le canevas le reprend avant). */
+  let fresh = false;
   const unsub = noteStore.subscribe(() => c.requestDraw());
   const unsubDoc = editor.subscribe(() => c.requestDraw());
   const active = () => ui.get().tool === 'note';
@@ -49,6 +51,7 @@ function noteDelegate(c: CanvasController): ToolDelegate {
     },
     pointerDown(e, p, s) {
       if (!active()) return false;
+      flushDraft();
       const hit = at(s);
       if (hit) {
         if (e.altKey) {
@@ -66,6 +69,7 @@ function noteDelegate(c: CanvasController): ToolDelegate {
         return [];
       });
       noteStore.set({ selected: id });
+      fresh = true;
       return true;
     },
     pointerMove(_e, p) {
@@ -85,11 +89,19 @@ function noteDelegate(c: CanvasController): ToolDelegate {
       return true;
     },
     pointerUp() {
+      if (fresh) {
+        fresh = false;
+        focusNoteField();
+        return true;
+      }
       if (!drag) return false;
       const d = drag;
       drag = null;
       if (d.moved) editor.commit('history.noteMove');
-      else editor.cancel();
+      else {
+        editor.cancel();
+        focusNoteField();
+      }
       return true;
     },
     cancel() {
