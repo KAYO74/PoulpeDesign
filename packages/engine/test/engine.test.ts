@@ -152,6 +152,17 @@ const CASES: Adjustment[] = [
   { kind: 'vignette', amount: 70, size: 40, softness: 60 },
   { kind: 'vignette', amount: -50, size: 30, softness: 20 },
   { kind: 'pixelate', size: 7 },
+  { kind: 'motionBlur', distance: 14, angle: 30 },
+  { kind: 'radialBlur', amount: 40, zoom: false },
+  { kind: 'radialBlur', amount: 40, zoom: true },
+  { kind: 'twirl', angle: 120, radius: 90 },
+  { kind: 'wave', amplitude: 5, wavelength: 23 },
+  { kind: 'oilPaint', radius: 3, levels: 12 },
+  { kind: 'findEdges', strength: 80 },
+  { kind: 'emboss', angle: 135, depth: 70 },
+  { kind: 'halftone', size: 9 },
+  { kind: 'crystallize', size: 11 },
+  { kind: 'glow', amount: 60, radius: 8 },
 ];
 
 describe('moteur Rust (WebAssembly)', () => {
