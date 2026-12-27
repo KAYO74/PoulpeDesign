@@ -54,7 +54,45 @@ import { en as en_text, fr as fr_text } from './tools/text/i18n';
 import { en as en_textFlow, fr as fr_textFlow } from './tools/textFlow/i18n';
 import { en as en_frames, fr as fr_frames } from './tools/frames/i18n';
 
-export type Lang = 'fr' | 'en';
+/** Langues de l'interface. Français et anglais sont dans l'appli ; les autres sont chargées à la demande. */
+export const LANGS = [
+  { code: 'fr', name: 'Français' },
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
+] as const;
+export type Lang = (typeof LANGS)[number]['code'];
+
+export function isLang(v: unknown): v is Lang {
+  return LANGS.some((l) => l.code === v);
+}
+
+/** Langue des catalogues bilingues (modèles, préréglages) : français, sinon anglais. */
+export function baseLang(): 'fr' | 'en' {
+  return lang === 'fr' ? 'fr' : 'en';
+}
+
+/** Dictionnaires des langues chargées à la demande (clés manquantes : l'anglais s'affiche). */
+const extra: Partial<Record<Lang, Record<string, string>>> = {};
+const loaders: Partial<Record<Lang, () => Promise<{ default: Record<string, string> }>>> = {
+  es: () => import('./locales/es'),
+  de: () => import('./locales/de'),
+  it: () => import('./locales/it'),
+  pt: () => import('./locales/pt'),
+};
+
+/** Charge le dictionnaire d'une langue (rien à faire pour le français et l'anglais). */
+export async function loadLang(l: Lang): Promise<void> {
+  if (extra[l] || !loaders[l]) return;
+  try {
+    extra[l] = (await loaders[l]!()).default;
+  } catch {
+    /* hors ligne ou fichier absent : l'anglais s'affiche */
+  }
+  if (l === lang) listeners.forEach((fn) => fn());
+}
 
 const fr = {
   'app.name': 'Poulpe Design',
@@ -2064,7 +2102,7 @@ const en: Record<
   'char.columnsFixed': 'Columns need a fixed-width frame.',
 };
 
-const dictionaries: Record<Lang, Record<string, string>> = {
+const dictionaries: Record<'fr' | 'en', Record<string, string>> = {
   fr: {
     ...fr,
     ...frV1,
@@ -2194,11 +2232,12 @@ const dictionaries: Record<Lang, Record<string, string>> = {
 function initialLang(): Lang {
   try {
     const saved = localStorage.getItem('poulpe.lang');
-    if (saved === 'fr' || saved === 'en') return saved;
+    if (isLang(saved)) return saved;
   } catch {
     /* stockage indisponible */
   }
-  return typeof navigator !== 'undefined' && navigator.language?.startsWith('fr') ? 'fr' : 'en';
+  const nav = typeof navigator !== 'undefined' ? (navigator.language ?? '').slice(0, 2).toLowerCase() : '';
+  return isLang(nav) ? nav : 'en';
 }
 
 let lang: Lang = initialLang();
@@ -2206,8 +2245,7 @@ let lang: Lang = initialLang();
 /** Vrai si une langue a déjà été choisie (installeur, premier lancement ou Préférences). */
 export function hasSavedLang(): boolean {
   try {
-    const saved = localStorage.getItem('poulpe.lang');
-    return saved === 'fr' || saved === 'en';
+    return isLang(localStorage.getItem('poulpe.lang'));
   } catch {
     return false;
   }
@@ -2218,7 +2256,9 @@ export function getLang(): Lang {
   return lang;
 }
 
-export function setLang(next: Lang): void {
+/** Change la langue ; une langue pas encore chargée est d'abord téléchargée (l'anglais en attendant). */
+export async function setLang(next: Lang): Promise<void> {
+  await loadLang(next);
   lang = next;
   try {
     localStorage.setItem('poulpe.lang', next);
@@ -2230,8 +2270,10 @@ export function setLang(next: Lang): void {
 }
 
 export function t(key: MessageKey | string, vars?: Record<string, string | number>): string {
+  const d = lang === 'fr' || lang === 'en' ? dictionaries[lang] : extra[lang];
   let s =
-    (dictionaries[lang] as Record<string, string>)[key] ??
+    (d as Record<string, string> | undefined)?.[key] ??
+    (lang === 'fr' ? undefined : (dictionaries.en as Record<string, string>)[key]) ??
     (dictionaries.fr as Record<string, string>)[key] ??
     key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));

@@ -6,7 +6,7 @@ import { startDrafts } from './drafts';
 import { chooseStartLanguage } from './startLanguage';
 import { startRustEngine } from './engine';
 import { loadSystemFonts } from './fonts';
-import { getLang } from './i18n';
+import { getLang, loadLang, setLang, t } from './i18n';
 import { isMac } from './commands';
 import { isDesktop, openPath, openPhotoBytes } from './io';
 import * as library from './libraryActions';
@@ -30,6 +30,7 @@ import { editor, ui, watchNarrowLibrary } from './store';
 import './styles.css';
 
 document.documentElement.lang = getLang();
+void loadLang(getLang());
 watchNarrowLibrary();
 
 // La taille des textes dépend des polices : elle est recalculée après chaque modification.
@@ -74,6 +75,7 @@ if (isDesktop()) {
 (window as unknown as { poulpe: unknown }).poulpe = {
   editor,
   ui,
+  i18n: { t, setLang },
   library,
   vector,
   symbols,

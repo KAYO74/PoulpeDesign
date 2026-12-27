@@ -111,7 +111,7 @@ export function useExtensions(): InstalledExtension[] {
 export function localized(v: Localized | undefined): string {
   if (!v) return '';
   if (typeof v === 'string') return v;
-  return v[getLang()] ?? v.fr ?? v.en ?? '';
+  return (v as Record<string, string | undefined>)[getLang()] ?? v.en ?? v.fr ?? '';
 }
 
 async function engine(): Promise<QuickJSWASMModule> {

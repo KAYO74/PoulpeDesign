@@ -8,7 +8,7 @@ import {
   type DiagnosticReport,
   type GpuInfo,
 } from '../diagnostics';
-import { getLang, setLang, useT } from '../i18n';
+import { getLang, LANGS, setLang, useT } from '../i18n';
 import { isDesktop, pickFile, saveBytes } from '../io';
 import { resetPanels } from '../panels/panelLayout';
 import {
@@ -146,11 +146,8 @@ function GeneralPane() {
           value={getLang()}
           width={200}
           testId="prefs-language"
-          options={[
-            { value: 'fr', label: 'Français' },
-            { value: 'en', label: 'English' },
-          ]}
-          onChange={(l) => setLang(l)}
+          options={LANGS.map((l) => ({ value: l.code, label: l.name }))}
+          onChange={(l) => void setLang(l)}
         />
       </Section>
       <Section title={t('prefs.tab.general')}>

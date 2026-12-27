@@ -42,7 +42,7 @@ import {
   type TemplateDef,
   type TextPreset,
 } from '@poulpe/library';
-import { getLang, t } from './i18n';
+import { baseLang, t } from './i18n';
 import { normalizeTexts } from './normalize';
 import { editor, toast, ui } from './store';
 
@@ -92,7 +92,7 @@ export type ElementKind = 'shape' | 'frame' | 'icon' | 'illustration' | 'text';
 
 /** Fabrique un élément de la bibliothèque, prêt à être placé. */
 function buildElement(kind: ElementKind, id: string): { node: SceneNode; share: number } | null {
-  const lang = getLang();
+  const lang = baseLang();
   if (kind === 'shape') {
     const def = SHAPES.find((s) => s.id === id);
     return def ? { node: def.build(currentColor()), share: 0.4 } : null;
@@ -131,10 +131,10 @@ export function addTextPreset(preset: TextPreset, at?: Vec): void {
   const ab = activeArtboard();
   if (!ab) return;
   const k = Math.min(ab.width, ab.height) / 1080;
-  const node = text(0, 0, 100, preset.name[getLang()], '#1a1a1d', {
+  const node = text(0, 0, 100, preset.name[baseLang()], '#1a1a1d', {
     size: Math.round(preset.size * k),
     weight: preset.weight,
-    name: preset.name[getLang()],
+    name: preset.name[baseLang()],
   });
   measureNow(node);
   const c = at ?? boxCenter(ab);
@@ -159,7 +159,7 @@ function measureNow(node: SceneNode) {
  * modèle), sinon il arrive dans un nouveau plan de travail à droite des autres.
  */
 export function applyTemplate(def: TemplateDef): void {
-  const lang = getLang();
+  const lang = baseLang();
   const doc = editor.doc;
   const ab = activeArtboard(doc);
   const tpl = templateDocument(def, lang).artboards[0];
@@ -197,7 +197,7 @@ export function applyTemplate(def: TemplateDef): void {
 /** Nouveau document à partir d'un modèle. */
 export function newFromTemplate(def: TemplateDef): void {
   makeRoomForDocument();
-  editor.load(templateDocument(def, getLang()));
+  editor.load(templateDocument(def, baseLang()));
   ui.set({ filePath: null, dialog: null });
   fit();
 }
@@ -295,7 +295,7 @@ export function applyFontPairing(p: FontPairing): void {
 }
 
 function insertPairing(p: FontPairing, ab: Artboard) {
-  const lang = getLang();
+  const lang = baseLang();
   const k = Math.min(ab.width, ab.height) / 1080;
   const titleSize = Math.round(96 * k),
     bodySize = Math.round(40 * k);

@@ -18,7 +18,7 @@ import {
 } from '@poulpe/library';
 import { Icon } from '../components/Icon';
 import { DocThumb, NodeSvg, nodeDocument } from '../components/Thumb';
-import { getLang, useT } from '../i18n';
+import { baseLang, useT } from '../i18n';
 import { importImage } from '../io';
 import {
   addElement,
@@ -79,7 +79,7 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
 
 export function TemplateCard({ def, onPick }: { def: TemplateDef; onPick: (d: TemplateDef) => void }) {
   const t = useT();
-  const lang = getLang();
+  const lang = baseLang();
   const f = findFormat(def.format)!;
   return (
     <button
@@ -148,7 +148,7 @@ function Section({ title, children, hint }: { title: string; children: React.Rea
 
 function ElementsTab() {
   const t = useT();
-  const lang = getLang();
+  const lang = baseLang();
   const [q, setQ] = useState('');
   const match = (s: string) =>
     fold(q)
@@ -353,7 +353,7 @@ function DocumentAssets() {
 
 function StylesTab() {
   const t = useT();
-  const lang = getLang();
+  const lang = baseLang();
   return (
     <div className="lib-body">
       <DocumentAssets />
