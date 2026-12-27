@@ -1,6 +1,7 @@
 import {
   Stabilizer,
   applyAdjustment,
+  dabDynamics,
   dodgeBurnPixels,
   gaussianBlurred,
   healBlend,
@@ -109,7 +110,9 @@ export class BrushEngine {
     const buf = makeCanvas(w, h);
     const sel = redirect ? null : selectionIn(w, h, toPx);
     const color = ui.get().brushColor;
-    const erase = tool === 'eraser' || !!ext?.erase;
+    // Le bout gomme du stylet (bouton 5) efface avec le pinceau.
+    const penEraser = tool === 'brush' && e.pointerType === 'pen' && (e.buttons & 32) !== 0;
+    const erase = tool === 'eraser' || !!ext?.erase || penEraser;
     const maskValue = erase ? 0 : luminance(color);
     const radius = (settings.size / 2) * pxScale;
     const stampColor = which === 'pixels' && tool === 'brush' ? color : '#ffffff';
@@ -227,6 +230,8 @@ export class BrushEngine {
     };
     if (tool !== 'magicEraser') this.showLive(this.stroke, work);
     const pressure = e.pointerType === 'pen' ? e.pressure : 1;
+    this.pen =
+      e.pointerType === 'pen' ? { tiltX: e.tiltX || 0, tiltY: e.tiltY || 0 } : { tiltX: 0, tiltY: 0 };
     this.dab(start.x, start.y, pressure);
     if (prev) this.strokeTo(p, pressure);
     stab?.start({ ...p, pressure });
@@ -272,16 +277,22 @@ export class BrushEngine {
 
   dirty: Rect | null = null;
 
-  private dab(x: number, y: number, pressure: number) {
+  /** Inclinaison du stylet au dernier point (degrés) ; 0 pour la souris. */
+  pen = { tiltX: 0, tiltY: 0 };
+
+  private dab(x: number, y: number, pressure: number, direction?: number) {
     const s = this.stroke!;
     if (s.tool === 'smudge') return dabSmudge(this, x, y);
     if (s.tool === 'mixer') return dabMixer(this, x, y);
     if (s.tool === 'liquify') return dabLiquify(this, x, y);
     if (s.similar) return dabSimilar(this, x, y, pressure);
     const b = s.settings;
-    let r = (b.size / 2) * s.pxScale * Math.max(0.05, pressure);
+    // Pression, inclinaison et sens du trait (version 1.14) : taille, flux, angle, rondeur.
+    const dyn = dabDynamics(b, { pressure, tiltX: this.pen.tiltX, tiltY: this.pen.tiltY, direction });
+    let r = (b.size / 2) * s.pxScale * dyn.sizeK;
     const ctx = s.buf.getContext('2d')!;
-    ctx.globalAlpha = s.tool === 'magicEraser' ? 1 : Math.max(0.01, b.flow / 100);
+    const flowJitter = b.flowJitter ? 1 - (Math.random() * b.flowJitter) / 100 : 1;
+    ctx.globalAlpha = s.tool === 'magicEraser' ? 1 : Math.max(0.01, (b.flow / 100) * dyn.flowK * flowJitter);
     // Forme créée (version 1.2.8) : variations au hasard, angle et rondeur de la touche.
     if (b.sizeJitter) r *= Math.max(0.05, 1 - (Math.random() * b.sizeJitter) / 100);
     if (b.scatter) {
@@ -292,8 +303,8 @@ export class BrushEngine {
     }
     const k = r / ((s.stamp.width - 2) / 2);
     const size = s.stamp.width * k;
-    const angle = (b.angle ?? 0) + (b.angleJitter ? (Math.random() * 2 - 1) * b.angleJitter : 0);
-    const round = Math.max(0.01, (b.roundness ?? 100) / 100);
+    const angle = dyn.angle + (b.angleJitter ? (Math.random() * 2 - 1) * b.angleJitter : 0);
+    const round = dyn.roundness;
     if (angle || round !== 1) {
       ctx.save();
       ctx.translate(x, y);
@@ -340,10 +351,11 @@ export class BrushEngine {
     const spacing = Math.max(0.75, s.settings.size * s.pxScale * k);
     let tpos = spacing - s.carry;
     const from = s.last;
+    const direction = dist > 0 ? (Math.atan2(dy, dx) * 180) / Math.PI : undefined;
     while (tpos <= dist) {
       const f = tpos / dist;
       const pt = { x: from.x + dx * f, y: from.y + dy * f };
-      this.dab(pt.x, pt.y, pressure);
+      this.dab(pt.x, pt.y, pressure, direction);
       tpos += spacing;
     }
     s.carry = dist - (tpos - spacing);

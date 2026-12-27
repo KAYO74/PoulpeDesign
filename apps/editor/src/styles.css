@@ -4537,3 +4537,9 @@ svg.i.lucide {
 .lang-grid .btn {
   justify-content: center;
 }
+
+.tablet-pad {
+  touch-action: none;
+  cursor: crosshair;
+  color: var(--text);
+}
