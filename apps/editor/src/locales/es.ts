@@ -2010,6 +2010,9 @@ const es: Record<string, string> = {
   'tf.ignoreWrap': 'Ignorar el ajuste',
   'tf.autoFlow': 'Flujo automático',
   'tf.toTextFrame': 'Convertir en marco de texto',
+  'brushEditor.secTip': 'Punta',
+  'brushEditor.secAngle': 'Ángulo y redondez',
+  'brushEditor.secPaint': 'Pintura',
 };
 
 export default es;

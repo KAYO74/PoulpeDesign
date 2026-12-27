@@ -183,6 +183,7 @@ export function BrushEditor() {
                 </button>
               )}
             </div>
+            <h4 className="sub">{t('brushEditor.secTip')}</h4>
             <Slider
               label={t('ctx.size')}
               value={b.size}
@@ -210,6 +211,7 @@ export function BrushEditor() {
               testId="brush-spacing"
               onChange={(spacing) => setBrush({ spacing })}
             />
+            <h4 className="sub">{t('brushEditor.secAngle')}</h4>
             <Slider
               label={t('brushEditor.angle')}
               value={b.angle ?? 0}
@@ -248,6 +250,23 @@ export function BrushEditor() {
                 </button>
               ))}
             </div>
+            <h4 className="sub">{t('brushEditor.secPaint')}</h4>
+            <Slider
+              label={t('ctx.opacity')}
+              value={b.opacity}
+              min={1}
+              max={100}
+              unit="%"
+              onChange={(opacity) => setBrush({ opacity })}
+            />
+            <Slider
+              label={t('ctx.flow')}
+              value={b.flow}
+              min={1}
+              max={100}
+              unit="%"
+              onChange={(flow) => setBrush({ flow })}
+            />
             <h4 className="sub">{t('brushEditor.dynamics')}</h4>
             <Slider
               label={t('brushEditor.sizeJitter')}
@@ -284,22 +303,6 @@ export function BrushEditor() {
               unit="%"
               testId="brush-flow-jitter"
               onChange={(flowJitter) => setBrush({ flowJitter })}
-            />
-            <Slider
-              label={t('ctx.opacity')}
-              value={b.opacity}
-              min={1}
-              max={100}
-              unit="%"
-              onChange={(opacity) => setBrush({ opacity })}
-            />
-            <Slider
-              label={t('ctx.flow')}
-              value={b.flow}
-              min={1}
-              max={100}
-              unit="%"
-              onChange={(flow) => setBrush({ flow })}
             />
             <h4 className="sub">{t('brushEditor.pen')}</h4>
             <Slider

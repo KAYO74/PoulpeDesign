@@ -4543,3 +4543,33 @@ svg.i.lucide {
   cursor: crosshair;
   color: var(--text);
 }
+
+/* Création de pinceau : colonnes alignées d'une ligne à l'autre, zone d'essai bien visible. */
+.brush-editor-body .pslider {
+  display: grid;
+  grid-template-columns: 112px 1fr 76px;
+}
+.brush-editor-body .pslider input[type='range'] {
+  width: 100%;
+}
+.brush-editor-body .pslider .field {
+  width: 100%;
+  justify-content: space-between;
+}
+.brush-editor-body .pslider .field .num {
+  flex: 1;
+  min-width: 0;
+}
+.brush-editor-body h4.sub {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.brush-editor-body .note {
+  font-size: 11px;
+  margin-top: 6px;
+}
+.brush-editor-body .tablet-pad {
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+}
