@@ -71,5 +71,5 @@ test('le premier lancement (bureau) propose les six langues', async ({ page }) =
   for (const l of ['fr', 'en', 'de', 'it', 'pt'])
     await expect(page.getByTestId(`start-lang-${l}`)).toBeVisible();
   await page.getByTestId('start-lang-de').click();
-  expect(await page.evaluate(() => localStorage.getItem('poulpe.lang'))).toBe('de');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('poulpe.lang'))).toBe('de');
 });
