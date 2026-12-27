@@ -30,6 +30,7 @@ export const ICON_PATHS = {
   perspectiveGrid: 'M1.5 6h13 M8 6l-5.5 8.5 M8 6v8.5 M8 6l5.5 8.5',
   dimension: 'M2 4.5h12 M2 3v3 M14 3v3 M2 8.5h12v4H2z M5 10.5v2 M8 10.5v2 M11 10.5v2',
   counter: 'M2.5 6h11 M2.5 10h11 M6.5 2l-1 12 M10.5 2l-1 12',
+  note: 'M3 2.5h10v8l-3.5 3H3z M9.5 13.5v-3h3.5 M5.5 5.5h5 M5.5 8h5',
   colorSampler: 'M8 2.5v3 M8 10.5v3 M2.5 8h3 M10.5 8h3 M8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z',
   undo: 'M5.5 3.5L2.5 6.5l3 3 M2.5 6.5h7a4 4 0 0 1 0 8h-2',
   redo: 'M10.5 3.5l3 3-3 3 M13.5 6.5h-7a4 4 0 0 0 0 8h2',

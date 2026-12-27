@@ -806,7 +806,7 @@ export const TOOL_KEYS: Record<string, ToolId[]> = {
   y: ['transparency'],
   r: ['vectorFill'],
   t: ['text', 'frameText'],
-  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid'],
+  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'note'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -823,7 +823,7 @@ export const LAYOUT_TOOL_KEYS: Record<string, ToolId[]> = {
   l: ['line'],
   g: ['gradient'],
   y: ['transparency'],
-  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid'],
+  i: ['eyedropper', 'stylePicker', 'dimension', 'perspectiveGrid', 'note'],
   h: ['hand'],
   z: ['zoom'],
 };
@@ -845,7 +845,7 @@ export const PHOTO_TOOL_KEYS: Record<string, ToolId[]> = {
   s: ['smudge', 'mixer'],
   o: ['dodge', 'burn', 'sponge'],
   t: ['text', 'frameText'],
-  i: ['eyedropper', 'colorSampler', 'ruler', 'counter'],
+  i: ['eyedropper', 'colorSampler', 'ruler', 'counter', 'note'],
   h: ['hand'],
   z: ['zoom'],
 };

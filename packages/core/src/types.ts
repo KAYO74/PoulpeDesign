@@ -837,6 +837,16 @@ export interface PoulpeDocument {
   channels?: AlphaChannel[];
   /** Variantes de calques : états enregistrés (visibilité, opacité, position) à rappeler en un clic. */
   comps?: LayerComp[];
+  /** Notes posées sur le document (outil Note) : des commentaires à l'écran, jamais exportés. */
+  notes?: DocNote[];
+}
+
+/** Note posée à un point du document. */
+export interface DocNote {
+  id: string;
+  x: number;
+  y: number;
+  text: string;
 }
 
 /** État d'un calque dans une variante. */

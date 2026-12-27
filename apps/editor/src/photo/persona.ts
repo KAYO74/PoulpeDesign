@@ -13,6 +13,7 @@ const SHARED: ToolId[] = [
   'colorSampler',
   'ruler',
   'counter',
+  'note',
   'hand',
   'rotateView',
   'zoom',
