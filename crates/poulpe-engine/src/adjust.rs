@@ -7,6 +7,7 @@
 
 use serde::Deserialize;
 
+use crate::art::Art;
 use crate::blur::gaussian_blurred;
 use crate::js::{clamp01, clamp_u8, frac, luma, max3, min3, round};
 use crate::par::{each_block, each_pixel, each_row};
@@ -109,6 +110,44 @@ pub enum Adjustment {
     },
     Pixelate {
         size: f64,
+    },
+    // Filtres de la galerie (voir art.rs).
+    MotionBlur {
+        distance: f64,
+        angle: f64,
+    },
+    RadialBlur {
+        amount: f64,
+        zoom: bool,
+    },
+    Twirl {
+        angle: f64,
+        radius: f64,
+    },
+    Wave {
+        amplitude: f64,
+        wavelength: f64,
+    },
+    OilPaint {
+        radius: f64,
+        levels: f64,
+    },
+    FindEdges {
+        strength: f64,
+    },
+    Emboss {
+        angle: f64,
+        depth: f64,
+    },
+    Halftone {
+        size: f64,
+    },
+    Crystallize {
+        size: f64,
+    },
+    Glow {
+        amount: f64,
+        radius: f64,
     },
 }
 
@@ -658,6 +697,94 @@ pub fn apply(data: &mut [u8], w: usize, h: usize, adj: &Adjustment, opts: &Optio
             });
         }
         Adjustment::Pixelate { size } => pixelate(data, w, h, (size * scale).max(1.0), opts.origin),
+        Adjustment::MotionBlur { distance, angle } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::MotionBlur {
+                distance: *distance,
+                angle: *angle,
+            },
+            opts,
+        ),
+        Adjustment::RadialBlur { amount, zoom } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::RadialBlur {
+                amount: *amount,
+                zoom: *zoom,
+            },
+            opts,
+        ),
+        Adjustment::Twirl { angle, radius } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::Twirl {
+                angle: *angle,
+                radius: *radius,
+            },
+            opts,
+        ),
+        Adjustment::Wave {
+            amplitude,
+            wavelength,
+        } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::Wave {
+                amplitude: *amplitude,
+                wavelength: *wavelength,
+            },
+            opts,
+        ),
+        Adjustment::OilPaint { radius, levels } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::OilPaint {
+                radius: *radius,
+                levels: *levels,
+            },
+            opts,
+        ),
+        Adjustment::FindEdges { strength } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::FindEdges {
+                strength: *strength,
+            },
+            opts,
+        ),
+        Adjustment::Emboss { angle, depth } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::Emboss {
+                angle: *angle,
+                depth: *depth,
+            },
+            opts,
+        ),
+        Adjustment::Halftone { size } => {
+            crate::art::apply(data, w, h, &Art::Halftone { size: *size }, opts)
+        }
+        Adjustment::Crystallize { size } => {
+            crate::art::apply(data, w, h, &Art::Crystallize { size: *size }, opts)
+        }
+        Adjustment::Glow { amount, radius } => crate::art::apply(
+            data,
+            w,
+            h,
+            &Art::Glow {
+                amount: *amount,
+                radius: *radius,
+            },
+            opts,
+        ),
         _ => {}
     }
 }
