@@ -6,7 +6,7 @@ authors = ["Contributeurs de Poulpe Design"]
 license = "MPL-2.0"
 repository = "https://github.com/KAYO74/PoulpeDesign"
 edition = "2021"
-rust-version = "1.77"
+rust-version = "1.89"
 
 [lib]
 name = "poulpe_lib"
@@ -30,7 +30,18 @@ serde_json = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 base64 = "0.22"
-keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+# Trousseau du système : keyring-core et les magasins de chaque plateforme (mêmes entrées que l'ancien
+# keyring 3, donc les clés déjà enregistrées restent lisibles). Sous Linux, zbus 6 (RUSTSEC-2026-0724).
+keyring-core = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", default-features = false, features = ["keychain"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1"
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+zbus-secret-service-keyring-store = { version = "2", features = ["crypto-rust"] }
 
 # Mises à jour automatiques (pas sur les plateformes mobiles).
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]

@@ -17,8 +17,33 @@ struct Secret {
     key: String,
 }
 
-fn entry(id: &str) -> Result<keyring::Entry, String> {
-    keyring::Entry::new(SERVICE, id).map_err(|e| e.to_string())
+/// Branche le trousseau du système, une seule fois (comme l'ancien `keyring` 3 : même service, même
+/// utilisateur, mêmes noms d'entrée, donc les clés déjà enregistrées se relisent).
+fn init_store() -> &'static Result<(), String> {
+    static STORE: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
+    STORE.get_or_init(|| {
+        #[cfg(target_os = "macos")]
+        let store = apple_native_keyring_store::keychain::Store::new();
+        #[cfg(target_os = "windows")]
+        let store = windows_native_keyring_store::Store::new();
+        #[cfg(all(
+            unix,
+            not(any(target_os = "macos", target_os = "ios", target_os = "android"))
+        ))]
+        let store = zbus_secret_service_keyring_store::Store::new();
+        #[cfg(any(unix, windows))]
+        {
+            keyring_core::set_default_store(store.map_err(|e| e.to_string())?);
+            Ok(())
+        }
+        #[cfg(not(any(unix, windows)))]
+        Err("trousseau indisponible sur cette plateforme".to_string())
+    })
+}
+
+fn entry(id: &str) -> Result<keyring_core::Entry, String> {
+    init_store().as_ref().map_err(|e| e.clone())?;
+    keyring_core::Entry::new(SERVICE, id).map_err(|e| e.to_string())
 }
 
 fn read_secret(id: &str) -> Option<Secret> {
@@ -41,7 +66,7 @@ pub fn ai_key_has(id: String) -> bool {
 #[tauri::command]
 pub fn ai_key_delete(id: String) -> Result<(), String> {
     match entry(&id)?.delete_credential() {
-        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
+        Ok(()) | Err(keyring_core::Error::NoEntry) => Ok(()),
         Err(e) => Err(e.to_string()),
     }
 }
