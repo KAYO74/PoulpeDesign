@@ -2010,6 +2010,9 @@ const de: Record<string, string> = {
   'tf.ignoreWrap': 'Umfluss ignorieren',
   'tf.autoFlow': 'Automatischer Textfluss',
   'tf.toTextFrame': 'In Textrahmen umwandeln',
+  'brushEditor.secTip': 'Spitze',
+  'brushEditor.secAngle': 'Winkel und Rundheit',
+  'brushEditor.secPaint': 'Farbauftrag',
   'file.recentMissing':
     '{path} kann nicht geöffnet werden. Die Datei wurde vielleicht verschoben oder gelöscht; sie wird aus der Liste entfernt.',
   'file.unsaved': 'Das Dokument hat nicht gespeicherte Änderungen. Trotzdem fortfahren?',

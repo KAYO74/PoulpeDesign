@@ -2010,6 +2010,9 @@ const it: Record<string, string> = {
   'tf.ignoreWrap': 'Ignora la disposizione',
   'tf.autoFlow': 'Flusso automatico',
   'tf.toTextFrame': 'Converti in riquadro di testo',
+  'brushEditor.secTip': 'Punta',
+  'brushEditor.secAngle': 'Angolo e rotondità',
+  'brushEditor.secPaint': 'Pittura',
   'file.recentMissing':
     "Impossibile aprire {path}. Il file potrebbe essere stato spostato o eliminato; viene rimosso dall'elenco.",
   'file.unsaved': 'Il documento ha modifiche non salvate. Continuare comunque?',
