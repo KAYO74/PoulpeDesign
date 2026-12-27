@@ -264,11 +264,22 @@ export class PhotoTools {
             p: this.c.toWorld(ev.clientX - rect.left, ev.clientY - rect.top),
             pressure: ev.pressure,
             pen: ev.pointerType === 'pen',
+            tiltX: ev.tiltX || 0,
+            tiltY: ev.tiltY || 0,
           }))
-        : [{ p, pressure: e.pressure, pen: e.pointerType === 'pen' }];
+        : [
+            {
+              p,
+              pressure: e.pressure,
+              pen: e.pointerType === 'pen',
+              tiltX: e.tiltX || 0,
+              tiltY: e.tiltY || 0,
+            },
+          ];
       const stab = this.brush.stroke.stab;
       for (const q of pts) {
         const pressure = q.pen ? q.pressure : 1;
+        this.brush.pen = q.pen ? { tiltX: q.tiltX, tiltY: q.tiltY } : { tiltX: 0, tiltY: 0 };
         if (!stab) this.brush.strokeTo(q.p, pressure);
         else for (const r of stab.push({ ...q.p, pressure })) this.brush.strokeTo(r, r.pressure);
       }
