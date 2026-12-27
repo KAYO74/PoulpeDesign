@@ -64,6 +64,7 @@ export * from './textWrap';
 export * from './autoFlow';
 export * from './moveTools';
 export * from './brushTools';
+export * from './penDynamics';
 export * from './fusion';
 export * from './panorama';
 export * from './homography';

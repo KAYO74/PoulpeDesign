@@ -14,12 +14,13 @@ import {
 import { brushSettings, isBrushTool, setBrush, toast, useStore, useUi } from '../../store';
 import { saveCurrentPreset } from './presets';
 import { drawStrokePreview } from './preview';
+import { TabletTest } from './TabletTest';
 import { addTips, brushTips, deleteTip, importAbr, preloadTips, tipFromImageFile } from './tips';
 
 /** Fenêtre de création de pinceau : toujours flottante, on peint sur le document pendant qu'elle est ouverte. */
 export const BRUSH_EDITOR: PanelId = 'brush-editor';
 
-const SIZE = { w: 300, h: 600 };
+const SIZE = { w: 300, h: 640 };
 
 export function openBrushEditor(anchor?: Element | null): void {
   if (panels.get().floating[BRUSH_EDITOR]) return;
@@ -227,6 +228,26 @@ export function BrushEditor() {
               testId="brush-roundness"
               onChange={(roundness) => setBrush({ roundness })}
             />
+            <div className="picker-row" role="group" aria-label={t('brushEditor.angleMode')}>
+              {(['fixed', 'direction', 'tilt'] as const).map((m) => (
+                <button
+                  key={m}
+                  className="chip-btn"
+                  aria-pressed={(b.angleMode ?? 'fixed') === m}
+                  data-testid={`brush-angle-${m}`}
+                  title={t('brushEditor.angleMode')}
+                  onClick={() => setBrush({ angleMode: m })}
+                >
+                  {t(
+                    m === 'fixed'
+                      ? 'brushEditor.angleFixed'
+                      : m === 'direction'
+                        ? 'brushEditor.angleDirection'
+                        : 'brushEditor.angleTilt',
+                  )}
+                </button>
+              ))}
+            </div>
             <h4 className="sub">{t('brushEditor.dynamics')}</h4>
             <Slider
               label={t('brushEditor.sizeJitter')}
@@ -256,6 +277,15 @@ export function BrushEditor() {
               onChange={(scatter) => setBrush({ scatter })}
             />
             <Slider
+              label={t('brushEditor.flowJitter')}
+              value={b.flowJitter ?? 0}
+              min={0}
+              max={100}
+              unit="%"
+              testId="brush-flow-jitter"
+              onChange={(flowJitter) => setBrush({ flowJitter })}
+            />
+            <Slider
               label={t('ctx.opacity')}
               value={b.opacity}
               min={1}
@@ -271,6 +301,53 @@ export function BrushEditor() {
               unit="%"
               onChange={(flow) => setBrush({ flow })}
             />
+            <h4 className="sub">{t('brushEditor.pen')}</h4>
+            <Slider
+              label={t('brushEditor.pressureSize')}
+              value={b.pressureSize ?? 100}
+              min={0}
+              max={100}
+              unit="%"
+              testId="brush-pressure-size"
+              onChange={(pressureSize) => setBrush({ pressureSize })}
+            />
+            <Slider
+              label={t('brushEditor.pressureFlow')}
+              value={b.pressureFlow ?? 0}
+              min={0}
+              max={100}
+              unit="%"
+              testId="brush-pressure-flow"
+              onChange={(pressureFlow) => setBrush({ pressureFlow })}
+            />
+            <Slider
+              label={t('brushEditor.pressureCurve')}
+              value={b.pressureCurve ?? 0}
+              min={-100}
+              max={100}
+              testId="brush-pressure-curve"
+              onChange={(pressureCurve) => setBrush({ pressureCurve })}
+            />
+            <Slider
+              label={t('brushEditor.minSize')}
+              value={b.minSize ?? 5}
+              min={1}
+              max={100}
+              unit="%"
+              testId="brush-min-size"
+              onChange={(minSize) => setBrush({ minSize })}
+            />
+            <Slider
+              label={t('brushEditor.tiltFlatten')}
+              value={b.tiltFlatten ?? 0}
+              min={0}
+              max={100}
+              unit="%"
+              testId="brush-tilt-flatten"
+              onChange={(tiltFlatten) => setBrush({ tiltFlatten })}
+            />
+            <TabletTest />
+            <p className="note">{t('brushEditor.penEraser')}</p>
             <p className="note">{t('brushEditor.tryHint')}</p>
             <div className="brushes-save">
               <input

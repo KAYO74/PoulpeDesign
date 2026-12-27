@@ -120,6 +120,19 @@ export interface BrushSettings {
   sizeJitter?: number;
   angleJitter?: number;
   scatter?: number;
+  /** Stylet : la pression change la taille (%, 100 par défaut) et le flux (%, 0 par défaut). */
+  pressureSize?: number;
+  pressureFlow?: number;
+  /** Courbe de réponse de la pression, de -100 (plus dure) à 100 (plus douce). */
+  pressureCurve?: number;
+  /** Taille minimale (% de la taille) à pression nulle. */
+  minSize?: number;
+  /** D'où vient l'angle de la touche : fixe, sens du trait, inclinaison du stylet. */
+  angleMode?: 'fixed' | 'direction' | 'tilt';
+  /** L'inclinaison du stylet aplatit la touche (%). */
+  tiltFlatten?: number;
+  /** Variation au hasard du flux à chaque touche (%). */
+  flowJitter?: number;
 }
 
 export type Side = 'left' | 'right';
