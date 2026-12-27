@@ -1,4 +1,4 @@
-import { gaussianBlurred, luma, type Pixels } from './adjust';
+import { adjustmentEngine, gaussianBlurred, luma, type Pixels } from './adjust';
 import type { Vec } from './geometry';
 import type { PoulpeDocument, SceneNode } from './types';
 
@@ -376,6 +376,12 @@ export interface RefineOptions {
  * réduire, puis adoucir.
  */
 export function refineMask(px: Pixels, o: RefineOptions): void {
+  if (px.width * px.height > 0 && adjustmentEngine()?.refine?.(px, o)) return;
+  refineMaskTs(px, o);
+}
+
+/** `refineMask` en TypeScript (repli, et référence des tests du moteur Rust). */
+export function refineMaskTs(px: Pixels, o: RefineOptions): void {
   const d = px.data;
   const blurAlpha = (sigma: number) => {
     if (sigma < 0.3) return;

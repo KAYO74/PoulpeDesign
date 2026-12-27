@@ -24,6 +24,15 @@ interface Exports {
   apply(px: number, len: number, w: number, h: number, json: number, jsonLen: number): number;
   blur(px: number, len: number, w: number, h: number, sigma: number): number;
   heal?(dest: number, src: number, len: number, w: number, h: number, sigma: number): number;
+  refine?(
+    px: number,
+    len: number,
+    w: number,
+    h: number,
+    adjust: number,
+    smooth: number,
+    feather: number,
+  ): number;
   proof?(px: number, len: number, lut: number, lutLen: number, grid: number): number;
   seam_begin?(px: number, w: number, h: number, protect: number): number;
   seam_next?(count: number, h: number, out: number): number;
@@ -189,6 +198,12 @@ export function engineBlur(px: Pixels, sigma: number): boolean {
   return run(px, (ptr, len) => wasm!.blur(ptr, len, px.width, px.height, sigma));
 }
 
+/** Affinage d'un masque de sélection (sur place) avec le moteur Rust : faux si le moteur n'est pas là ou trop ancien. */
+export function engineRefine(px: Pixels, o: { adjust: number; smooth: number; feather: number }): boolean {
+  if (!wasm?.refine) return false;
+  return run(px, (ptr, len) => wasm!.refine!(ptr, len, px.width, px.height, o.adjust, o.smooth, o.feather));
+}
+
 /** Correcteur avec le moteur Rust : null si le moteur n'est pas là ou trop ancien. */
 export function engineHeal(dest: Pixels, src: Pixels, sigma: number): Uint8ClampedArray | null {
   if (!wasm?.heal || src.data.length !== dest.data.length) return null;
@@ -305,6 +320,7 @@ export async function startEngine(source: BufferSource | Response | Promise<Resp
       apply: engineApply,
       blur: engineBlur,
       heal: engineHeal,
+      refine: engineRefine,
       proof: engineProof,
       nccScan: engineNccScan,
       carve: engineCarve,
