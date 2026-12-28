@@ -66,7 +66,6 @@ await shot('nouveautes');
 await page.keyboard.press('Escape');
 
 // Création de pinceau avancée : la fenêtre « Nouveau pinceau » sur le modèle ouvert.
-await page.setViewportSize({ width: 1600, height: 1160 });
 await page.getByTestId('persona-photo').click();
 await page.keyboard.press('b');
 await page.getByTestId('studio').getByTestId('tab-brush').click();
@@ -74,9 +73,17 @@ await page.getByTestId('brush-create').click();
 await page.getByTestId('float-brush-editor').waitFor();
 await page.waitForTimeout(600);
 await shot('pinceau-creation');
+// Le bas de la fenêtre : valeurs aléatoires, stylet (pression, inclinaison) et zone d'essai.
+await page
+  .getByTestId('float-brush-editor')
+  .locator('.brush-editor-body')
+  .evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+await page.waitForTimeout(400);
+await shot('pinceau-stylet');
 await page.getByTestId('brush-editor-close').click();
 await page.getByTestId('persona-draw').click();
-await page.setViewportSize({ width: 1600, height: 900 });
 
 // Nouvelles langues : la même appli en allemand (le choix se fait dans Préférences).
 const ctxDe = await browser.newContext({
@@ -95,8 +102,18 @@ await ctxDe.addInitScript(
 const pageDe = await ctxDe.newPage();
 await pageDe.goto(url);
 await pageDe.getByTestId('canvas').waitFor();
-await pageDe.getByTestId('template-summerSale').click();
-await pageDe.waitForTimeout(1200);
+await pageDe.getByRole('tab', { name: 'Stile' }).click();
+// Un document sans texte anglais : trois formes, aux noms de calques traduits.
+const box = await pageDe.getByTestId('canvas').boundingBox();
+for (const [i, key] of ['u', 'u', 'u'].entries()) {
+  await pageDe.keyboard.press(key);
+  const x = box.x + box.width / 2 - 225 + i * 170;
+  await pageDe.mouse.move(x, box.y + 200);
+  await pageDe.mouse.down();
+  await pageDe.mouse.move(x + 130, box.y + 340, { steps: 6 });
+  await pageDe.mouse.up();
+}
+await pageDe.waitForTimeout(800);
 await pageDe.screenshot({ path: `${out}/langues.png` });
 await ctxDe.close();
 
