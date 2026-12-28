@@ -82,6 +82,17 @@ L'appli n'est pas encore signée : au premier lancement, Windows et macOS affich
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/images/pinceau-creation.png" alt="La fenêtre de création de pinceau : pointe, angle, peinture, variations et stylet, avec la zone d'essai"></td>
+    <td width="50%"><img src="docs/images/langues.png" alt="Poulpe Design en allemand"></td>
+  </tr>
+  <tr>
+    <td align="center">Créer son pinceau, avec pression du stylet et test de tablette</td>
+    <td align="center">Six langues, au choix dans les Préférences</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td width="50%"><img src="docs/images/formes.png" alt="Neuf des nouvelles formes de la version 1.2 sur un plan de travail ; l'engrenage sélectionné montre ses poignées rouges"></td>
     <td width="50%"><img src="docs/images/habillage.png" alt="La Persona Mise en page : un cadre de texte contourne une ellipse rose"></td>
   </tr>
