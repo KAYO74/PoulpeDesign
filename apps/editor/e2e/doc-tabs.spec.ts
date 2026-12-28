@@ -43,3 +43,43 @@ test('le « + » ouvre un nouvel onglet, chaque document garde son contenu', asy
   await expect(page.getByTestId('doc-tab')).toHaveCount(1);
   expect(await nodes(page)).toBe(1);
 });
+
+test('double-clic sur un onglet : renomme le document, partout, tout de suite', async ({ page }) => {
+  const tab = page.getByTestId('doc-tab').first();
+  await tab.locator('.doc-tab-name').dblclick();
+  const input = page.getByTestId('doc-tab-input');
+  await expect(input).toBeFocused();
+  await input.fill('Mon affiche');
+  await input.press('Enter');
+  await expect(tab).toContainText('Mon affiche');
+  expect(await page.title()).toContain('Mon affiche');
+  expect(await page.evaluate(() => (window as any).poulpe.editor.doc.name)).toBe('Mon affiche');
+  // Annulable, et Échap ne change rien.
+  await page.keyboard.press('Control+z');
+  await expect(tab).not.toContainText('Mon affiche');
+  await tab.locator('.doc-tab-name').dblclick();
+  await page.getByTestId('doc-tab-input').fill('Autre');
+  await page.getByTestId('doc-tab-input').press('Escape');
+  await expect(page.getByTestId('doc-tab-input')).toHaveCount(0);
+  await expect(tab).not.toContainText('Autre');
+  // Un nom vide est ignoré.
+  await tab.locator('.doc-tab-name').dblclick();
+  await page.getByTestId('doc-tab-input').fill('   ');
+  await page.getByTestId('doc-tab-input').press('Enter');
+  await expect(tab.locator('.doc-tab-name')).not.toHaveText('');
+});
+
+test('le nom d’un onglet se change aussi quand plusieurs documents sont ouverts', async ({ page }) => {
+  await page.getByTestId('doc-tab-new').click();
+  await page.keyboard.press('Escape');
+  const tabs = page.getByTestId('doc-tab');
+  await expect(tabs).toHaveCount(2);
+  await tabs.nth(1).locator('.doc-tab-name').dblclick();
+  await page.getByTestId('doc-tab-input').fill('Second');
+  await page.getByTestId('doc-tab-input').press('Enter');
+  await expect(tabs.nth(1)).toContainText('Second');
+  await tabs.nth(0).click();
+  await expect(tabs.nth(0)).not.toContainText('Second');
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toContainText('Second');
+});

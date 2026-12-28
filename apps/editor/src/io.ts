@@ -315,6 +315,17 @@ export async function thumbnail(doc: PoulpeDocument): Promise<Uint8Array | undef
   }
 }
 
+/** « Enregistrer sous » un autre nom : le document prend le nom du fichier (sans nouvelle modification). */
+function syncNameToFile(live: PoulpeDocument, path: string): void {
+  const name = baseName(path);
+  if (!name || name === editor.doc.name || editor.doc !== live) return;
+  editor.apply('history.renameDoc', (d) => {
+    d.name = name;
+    return [];
+  });
+  editor.markSaved();
+}
+
 export async function saveDocument(saveAs = false): Promise<void> {
   // Un projet ouvert ou enregistré en PSD se réenregistre en PSD (Ctrl+S).
   if (!saveAs && /\.psd$/i.test(ui.get().filePath ?? '')) return savePsdDocument(false);
@@ -330,6 +341,7 @@ export async function saveDocument(saveAs = false): Promise<void> {
   if (!path) return;
   // Marque enregistré le document tel qu'il était au moment de l'enregistrement.
   if (editor.doc === live) editor.markSaved();
+  syncNameToFile(live, path);
   ui.set({ filePath: path });
   rememberRecent(path);
   toast(t('file.saved'));
@@ -356,6 +368,7 @@ export async function savePsdDocument(saveAs = true): Promise<void> {
   const path = await saveBytes(bytes, 'psd', doc.name, existing);
   if (!path) return;
   if (editor.doc === live) editor.markSaved();
+  syncNameToFile(live, path);
   ui.set({ filePath: path });
   rememberRecent(path);
   toast(t(live.artboards.length > 1 ? 'psdSave.savedActive' : 'file.saved'));

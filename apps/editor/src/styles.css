@@ -4599,3 +4599,13 @@ svg.i.lucide {
   width: auto !important;
   min-width: 120px;
 }
+.doc-tab-input {
+  font: inherit;
+  color: inherit;
+  background: var(--panel-2, transparent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 0 4px;
+  min-width: 0;
+  outline: none;
+}

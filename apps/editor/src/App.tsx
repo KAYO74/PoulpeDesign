@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { baseName, isDesktop } from './io';
+import { isDesktop } from './io';
 import { dropFiles, hasFiles } from './dropFiles';
 import { handleKeyDown, handleKeyUp, isMac } from './commands';
 import { ContextBar } from './components/ContextBar';
@@ -58,7 +58,7 @@ export function App() {
   }, [settings.uiScale]);
 
   useEffect(() => {
-    const name = filePath ? baseName(filePath) : doc.name;
+    const name = doc.name;
     document.title = `${dirty ? '• ' : ''}${name} — Poulpe Design`;
     if (isDesktop()) {
       import('@tauri-apps/api/window')
@@ -98,7 +98,7 @@ export function App() {
     };
   }, []);
 
-  const name = filePath ? baseName(filePath) : doc.name;
+  const name = doc.name;
   return (
     <div
       className={`app${nativeMenus ? ' native-menus' : ''} tools-${settings.toolsSide} studio-${settings.studioSide} persona-${persona}${panelsHidden ? ' panels-hidden' : ''}${photoLibrary ? ' plib-open' : ''}`}
