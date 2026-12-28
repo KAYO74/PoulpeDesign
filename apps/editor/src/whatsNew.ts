@@ -13,6 +13,23 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.14.0',
+    fr: [
+      'Création de pinceau avancée : pointe, angle, peinture, variations et stylet, avec une zone d’essai.',
+      'Pression du stylet et tablettes graphiques.',
+      'Quatre nouvelles langues : espagnol, allemand, italien et portugais (dans Préférences).',
+      'Filtres artistiques et affinage de la sélection plus rapides grâce à Rust.',
+      'Barre d’options : elle s’estompe quand elle déborde et les listes ne coupent plus le texte.',
+    ],
+    en: [
+      'Advanced brush creation: tip, angle, painting, variations and stylus, with a test area.',
+      'Pen pressure and graphics tablets.',
+      'Four new languages: Spanish, German, Italian and Portuguese (in Preferences).',
+      'Artistic filters and selection refinement are faster thanks to Rust.',
+      'Options bar: it fades when it overflows and lists no longer cut the text.',
+    ],
+  },
+  {
     version: '1.13.0',
     fr: [
       'Pinceau mélangeur : il peint la couleur principale et la mélange au calque.',
