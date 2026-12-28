@@ -61,7 +61,7 @@ if (isDesktop()) {
   linked.watchLinkedImages();
   // Sur Mac, les menus passent dans la barre du haut de l'écran, à côté de la pomme.
   if (isMac) void import('./nativeMenu').then((m) => m.installMacMenu());
-  // Fichier passé au lancement (double-clic sur un .poulpe) ou ouvert pendant que l'appli tourne.
+  // Fichier passé au lancement (double-clic sur un .poulpe ou un .psd) ou ouvert pendant que l'appli tourne.
   import('@tauri-apps/api/core').then(async ({ invoke }) => {
     const path = await invoke<string | null>('opened_file').catch(() => null);
     if (path) await openPath(path);

@@ -52,6 +52,13 @@
         "description": "Document Poulpe Design",
         "mimeType": "application/x-poulpe",
         "role": "Editor"
+      },
+      {
+        "ext": ["psd"],
+        "name": "Document Photoshop",
+        "description": "Document Photoshop",
+        "mimeType": "image/vnd.adobe.photoshop",
+        "role": "Editor"
       }
     ],
     "windows": {

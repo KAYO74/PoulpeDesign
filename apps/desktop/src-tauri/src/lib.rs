@@ -16,19 +16,22 @@ use std::sync::Mutex;
 use tauri::Emitter;
 use tauri::Manager;
 
-/// Fichier passé au lancement de l'appli (double-clic sur un `.poulpe`), en attente d'être ouvert.
+/// Fichier passé au lancement de l'appli (double-clic sur un `.poulpe` ou un `.psd`), en attente d'être ouvert.
 #[derive(Default)]
 struct OpenedFile(Mutex<Option<String>>);
 
-/// Premier argument de la ligne de commande qui désigne un fichier `.poulpe` existant.
+/// Types de fichiers que l'appli ouvre au double-clic (voir `fileAssociations` dans tauri.conf.json).
+const LAUNCH_EXTENSIONS: &[&str] = &["poulpe", "psd"];
+
+/// Premier argument de la ligne de commande qui désigne un fichier `.poulpe` ou `.psd` existant.
 fn poulpe_file_from_args<I: IntoIterator<Item = String>>(args: I) -> Option<String> {
     args.into_iter()
         .skip(1)
         .map(PathBuf::from)
         .find(|p| {
             p.extension()
-                .map(|e| e.eq_ignore_ascii_case("poulpe"))
-                .unwrap_or(false)
+                .and_then(|e| e.to_str())
+                .is_some_and(|e| LAUNCH_EXTENSIONS.iter().any(|x| e.eq_ignore_ascii_case(x)))
                 && p.is_file()
         })
         .map(|p| p.to_string_lossy().into_owned())
@@ -270,6 +273,19 @@ mod tests {
         ];
         assert_eq!(poulpe_file_from_args(args), Some(file.to_string_lossy().into_owned()));
         assert_eq!(poulpe_file_from_args(vec!["poulpe".to_string(), "absent.poulpe".to_string()]), None);
+        // Les fichiers Photoshop s'ouvrent aussi au double-clic ; les autres types non.
+        let psd = dir.join("photo.PSD");
+        std::fs::write(&psd, b"x").unwrap();
+        let other = dir.join("notes.txt");
+        std::fs::write(&other, b"x").unwrap();
+        assert_eq!(
+            poulpe_file_from_args(vec!["poulpe".to_string(), psd.to_string_lossy().into_owned()]),
+            Some(psd.to_string_lossy().into_owned())
+        );
+        assert_eq!(
+            poulpe_file_from_args(vec!["poulpe".to_string(), other.to_string_lossy().into_owned()]),
+            None
+        );
     }
 
     #[test]
