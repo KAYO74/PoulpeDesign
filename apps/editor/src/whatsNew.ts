@@ -13,6 +13,17 @@ export interface ReleaseNotes {
 
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '1.15.0',
+    fr: [
+      'Renommer un projet directement dans son onglet.',
+      'Ouvrir les fichiers .psd (Photoshop) avec Poulpe Design, d’un double-clic.',
+    ],
+    en: [
+      'Rename a project right in its tab.',
+      'Open .psd (Photoshop) files with Poulpe Design by double-clicking them.',
+    ],
+  },
+  {
     version: '1.14.0',
     fr: [
       'Création de pinceau avancée : pointe, angle, peinture, variations et stylet, avec une zone d’essai.',
