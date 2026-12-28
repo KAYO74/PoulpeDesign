@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import { useT } from '../i18n';
 import { closeTab, openTab, switchTab, tabInfo, useTabs } from '../docTabs';
-import { baseName } from '../io';
-import { ui, useEditor, useUi } from '../store';
+import { editor, ui, useEditor, useUi } from '../store';
 import { Icon } from './Icon';
 
 /** Onglets des documents ouverts, avec « + » pour en ouvrir un nouveau. */
@@ -11,11 +11,22 @@ export function DocTabs() {
   // Relit l'onglet actif quand son nom, son fichier ou son état « modifié » changent.
   useEditor();
   useUi((s) => s.filePath);
+  // Onglet dont le nom est en cours de modification (toujours l'onglet actif).
+  const [renaming, setRenaming] = useState<string | null>(null);
+  const finish = (value: string | null) => {
+    setRenaming(null);
+    const name = value?.trim().replace(/\s+/g, ' ').slice(0, 120);
+    if (name && name !== editor.doc.name)
+      editor.apply('history.renameDoc', (d) => {
+        d.name = name;
+        return [];
+      });
+  };
   return (
     <div className="doc-tabs" role="tablist">
       {tabs.map((tab) => {
         const info = tabInfo(tab);
-        const name = info.filePath ? baseName(info.filePath) : info.name;
+        const name = info.name;
         const active = tab.id === activeId;
         return (
           <span
@@ -30,7 +41,36 @@ export function DocTabs() {
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && switchTab(tab.id)}
           >
             {info.dirty && <span className="dot" aria-hidden="true" />}
-            <span className="doc-tab-name">{name}</span>
+            {renaming === tab.id && active ? (
+              <input
+                className="doc-tab-input"
+                data-testid="doc-tab-input"
+                defaultValue={name}
+                maxLength={120}
+                autoFocus
+                aria-label={t('tabs.rename')}
+                size={Math.max(8, Math.min(40, name.length + 2))}
+                onFocus={(e) => e.currentTarget.select()}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => {
+                  e.stopPropagation();
+                  if (e.key === 'Enter') finish(e.currentTarget.value);
+                  else if (e.key === 'Escape') finish(null);
+                }}
+                onBlur={(e) => finish(e.currentTarget.value)}
+              />
+            ) : (
+              <span
+                className="doc-tab-name"
+                title={t('tabs.rename')}
+                onDoubleClick={() => {
+                  switchTab(tab.id);
+                  setRenaming(tab.id);
+                }}
+              >
+                {name}
+              </span>
+            )}
             <button
               className="doc-tab-close"
               aria-label={t('tabs.close')}
