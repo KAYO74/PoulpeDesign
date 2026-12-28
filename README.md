@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KAYO74/PoulpeDesign/releases/latest"><img src="https://img.shields.io/badge/version-1.13.0-FF5F86" alt="Version 1.13.0"></a>
+  <a href="https://github.com/KAYO74/PoulpeDesign/releases/latest"><img src="https://img.shields.io/badge/version-1.14.0-FF5F86" alt="Version 1.14.0"></a>
   <a href="https://github.com/KAYO74/PoulpeDesign/actions/workflows/ci.yml"><img src="https://github.com/KAYO74/PoulpeDesign/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MPL--2.0-7B61FF" alt="Licence MPL-2.0"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2BA59A" alt="Windows, macOS, Linux">
@@ -45,7 +45,7 @@
 </details>
 
 > [!NOTE]
-> **Nouveautés de la 1.13.0.** Pinceau mélangeur, outils Compteur, Cote et Note, grille de perspective, colonne d'outils à gauche comme Photoshop et Affinity, fichiers récents, flous plus rapides. Dans la 1.12 : Galerie de filtres, déformation d'enveloppe et répétition, styles de calque (contour, superpositions, satin), variables de couleur, ligne de commande pour exporter par lots, rotation de la vue, Échantillonneur de couleur et Règle. Avant, dans la 1.11 : Sélection d'objet d'un clic, agrandir l'image et flou d'objectif par IA (sur votre ordinateur), mise à l'échelle d'après le contenu, réduction du bruit, moteur Rust plus rapide, petits écrans sans débordement. Avant, dans la 1.10 : Onglet Développer façon Lightroom, 119 pinceaux libres, nouvelles icônes, panorama cylindrique. Dans la 1.9 : HDR, panorama, animation et export GIF, photos HEIC. Et depuis la 1.5 : Photothèque façon Lightroom, onglets Vectoriel / Pixel / Mise en page / Export en haut, plusieurs projets ouverts à la fois, recherche de commande avec Ctrl+K, développement RAW (retouches locales, avant/après), préréglages de touches Affinity, Photoshop et Illustrator, et une fenêtre Nouveautés après chaque mise à jour. Tout est dans la [feuille de route](#feuille-de-route).
+> **Nouveautés de la 1.14.0.** Création de pinceau avancée, pression du stylet et tablettes graphiques, interface en espagnol, allemand, italien et portugais, filtres artistiques plus rapides. Dans la 1.13 : pinceau mélangeur, outils Compteur, Cote et Note, grille de perspective, outils à gauche. Dans la 1.12 : Galerie de filtres, déformation d'enveloppe et répétition, styles de calque (contour, superpositions, satin), variables de couleur, ligne de commande pour exporter par lots, rotation de la vue, Échantillonneur de couleur et Règle. Avant, dans la 1.11 : Sélection d'objet d'un clic, agrandir l'image et flou d'objectif par IA (sur votre ordinateur), mise à l'échelle d'après le contenu, réduction du bruit, moteur Rust plus rapide, petits écrans sans débordement. Avant, dans la 1.10 : Onglet Développer façon Lightroom, 119 pinceaux libres, nouvelles icônes, panorama cylindrique. Dans la 1.9 : HDR, panorama, animation et export GIF, photos HEIC. Et depuis la 1.5 : Photothèque façon Lightroom, onglets Vectoriel / Pixel / Mise en page / Export en haut, plusieurs projets ouverts à la fois, recherche de commande avec Ctrl+K, développement RAW (retouches locales, avant/après), préréglages de touches Affinity, Photoshop et Illustrator, et une fenêtre Nouveautés après chaque mise à jour. Tout est dans la [feuille de route](#feuille-de-route).
 
 > [!TIP]
 > **Fait avec l'IA.** Poulpe Design est un projet personnel, construit avec l'intelligence artificielle : le code, la documentation et les images de cette page ont été écrits par Claude (Anthropic) à partir des demandes de son créateur, pour offrir à tous une vraie application de design, libre et gratuite. Rien n'est repris de logiciels propriétaires ; voir [Licences et origine du contenu](docs/licences.md).
@@ -58,7 +58,7 @@
 - **Tout-en-un** : dessin vectoriel, retouche photo, développement RAW et mise en page dans la même appli, avec des espaces de travail façon Affinity.
 - **Simple comme Canva** : modèles prêts à l'emploi, bibliothèque d'éléments, redimensionnement d'un format à l'autre.
 - **Compatible** : ouvre et enregistre les fichiers Photoshop (PSD, avec calques), ouvre PDF et Illustrator, exporte en SVG, PDF, PNG et JPEG.
-- **Pour tous les systèmes** : Windows, macOS et Linux, en français et en anglais, avec mises à jour automatiques.
+- **Pour tous les systèmes** : Windows, macOS et Linux, en français, anglais, espagnol, allemand, italien et portugais, avec mises à jour automatiques.
 
 ## Installer Poulpe Design
 
@@ -74,7 +74,7 @@ Choisissez votre système, le téléchargement démarre directement.
 
 Toutes les versions et l'installeur Windows `.msi` sont sur la page [Versions](https://github.com/KAYO74/PoulpeDesign/releases).
 
-Le français ou l'anglais se choisit au moment de l'installation sur Windows, et au premier lancement sur macOS et Linux. On peut changer d'avis ensuite dans **Édition > Préférences**, où se règle aussi le thème sombre ou clair.
+Le français ou l'anglais se choisit au moment de l'installation sur Windows, et au premier lancement sur macOS et Linux. On peut changer ensuite dans **Édition > Préférences**, qui propose aussi l'espagnol, l'allemand, l'italien et le portugais, et où se règle le thème sombre ou clair.
 
 L'appli n'est pas encore signée : au premier lancement, Windows et macOS affichent un avertissement. Le [guide d'installation](docs/installer.md) explique comment l'ouvrir quand même, en deux clics.
 
@@ -165,7 +165,7 @@ Trois espaces de travail, comme dans Affinity, qu'on change d'un clic en haut à
 
 - Format ouvert `.poulpe`, export PNG, JPEG, SVG, PDF et PSD, export par lots.
 - **Ouverture des fichiers Photoshop (.psd), PDF et Illustrator (.ai)**, import SVG.
-- Vos fichiers restent sur votre ordinateur, l'appli fonctionne sans connexion, en français ou en anglais (choisi à l'installation, modifiable dans les Préférences).
+- Vos fichiers restent sur votre ordinateur, l'appli fonctionne sans connexion, en six langues (français et anglais à l'installation, les autres dans les Préférences).
 
 **Gagner du temps**
 
@@ -178,7 +178,7 @@ Trois espaces de travail, comme dans Affinity, qu'on change d'un clic en haut à
 
 ## Feuille de route
 
-Chaque version sort seule, avec ses tests, sans casser ce qui marche déjà. La version actuelle est la **1.13.0**. Le détail de chaque version est sur la page [Versions](https://github.com/KAYO74/PoulpeDesign/releases) et dans la [feuille de route](docs/feuille-de-route.md).
+Chaque version sort seule, avec ses tests, sans casser ce qui marche déjà. La version actuelle est la **1.14.0**. Le détail de chaque version est sur la page [Versions](https://github.com/KAYO74/PoulpeDesign/releases) et dans la [feuille de route](docs/feuille-de-route.md).
 
 ### Ce qui reste à faire
 
@@ -200,8 +200,9 @@ Il manque un outil, un bogue vous gêne, une fonction d'Affinity, d'Illustrator 
 ### Déjà disponible
 
 <details>
-<summary><b>Versions 1.2.5 à 1.13.0, en résumé</b></summary>
+<summary><b>Versions 1.2.5 à 1.14.0, en résumé</b></summary>
 
+- **1.14** : création de pinceau avancée, pression du stylet et tablettes, quatre langues de plus (espagnol, allemand, italien, portugais), filtres et sélection plus rapides.
 - **1.13** : pinceau mélangeur, outils Compteur, Cote et Note, grille de perspective, outils à gauche par défaut, fichiers récents, flous plus rapides.
 - **1.12.1** : correctif de la souris décalée dans l'appli de bureau.
 - **1.12** : galerie de filtres, déformation d'enveloppe, styles de calque, variables de couleur, ligne de commande, rotation de la vue, outils de mesure, actions rapides.
