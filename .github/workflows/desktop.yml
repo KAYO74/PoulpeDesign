@@ -49,7 +49,8 @@ jobs:
             os: windows-latest
             args: ''
           - name: macOS (Apple Silicon)
-            os: macos-latest
+            # Autre file que macos-latest (macos-26) : l'Intel, compilé sur macos-latest, ne bloque plus l'Apple Silicon faute de machine Mac libre.
+            os: macos-15
             args: --target aarch64-apple-darwin
           - name: macOS (Intel)
             os: macos-latest
